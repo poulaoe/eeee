@@ -1650,7 +1650,7 @@ window.PATHO_BANK = [
     q: "La dyspraxie se caractérise principalement par :",
     opts: [
       "Un trouble exclusif de la lecture et de l'écriture",
-      "Un trouble de la coordination motrice, de la motricité fine et de la planification du geste",
+      "Un trouble de la coordination motrice, de la motricité fine ",
       "Un déficit du calcul et de la compréhension des nombres",
       "Un trouble du langage oral avec difficultés d'articulation",
     ],
@@ -4394,8 +4394,39 @@ window.PATHO_BANK = [
       "Un EEG et une tomographie par émission de positons uniquement",
     ],
     a: 2,
-    e: "Bilan démence = MULTIDIMENSIONNEL : MMSE + TEST DE L'HORLOGE (fonctions visuo-spatiales) + ANAMNÈSE AVEC LA FAMILLE (indispensable pour recouper) + IMAGERIE CÉRÉBRALE (IRM ou TDM pour éliminer causes traitables). Un seul test ne suffit JAMAIS pour poser le diagnostic de démence.",
-  },
+    e: "Bilan démence = MULTIDIMENSIONNEL : MMSE + TEST DE L'HORLOGE (fonctions visuo-spatiales) + ANAMNÈSE AVEC LA FAMILLE (indispensable pour recouper) + IMAGERIE CÉRÉBRALE (IRM ou TDM pour éliminer causes traitables). Un seul test ne suffit JAMAIS pour poser le diagnostic de démence.",  },
+  
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"direct",
+ q:"Selon le DSM-5, le diagnostic de déficit intellectuel repose sur :",
+ opts:["Le QI uniquement, mesuré par un test standardisé","Des déficits du fonctionnement intellectuel ET du fonctionnement adaptatif, apparus avant 18 ans","Une IRM cérébrale montrant une atrophie corticale","Un retard de langage isolé sans autre atteinte"],
+ a:1,e:"DSM-5 : le QI seul ne suffit PLUS au diagnostic. Il faut 3 critères : déficits intellectuels (raisonnement, jugement, apprentissage) + déficits ADAPTATIFS (autonomie, social, pratique) + apparition avant 18 ans (période développementale)."},
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"vraie",
+ q:"Concernant la sévérité du déficit intellectuel dans le DSM-5, laquelle est vraie ?",
+ opts:["La sévérité est classée uniquement selon le score de QI","La sévérité (léger, moyen, sévère, profond) est définie par le niveau de fonctionnement ADAPTATIF, pas le QI seul","Il n'existe qu'un seul niveau de sévérité","La sévérité ne peut être évaluée qu'après 18 ans"],
+ a:1,e:"Depuis le DSM-5, la sévérité (léger/moyen/sévère/profond) est basée sur le fonctionnement ADAPTATIF (conceptuel, social, pratique) — pas sur le chiffre de QI, contrairement à l'ancienne classification DSM-IV."},
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"direct",
+ q:"Parmi les causes génétiques les plus fréquentes de déficit intellectuel, on retrouve :",
+ opts:["La trisomie 21 et le syndrome de l'X fragile","La sclérose en plaques","La maladie de Parkinson juvénile","Le syndrome de Guillain-Barré"],
+ a:0,e:"TRISOMIE 21 (cause chromosomique la plus fréquente) et SYNDROME DE L'X FRAGILE (cause génétique héréditaire la plus fréquente) sont les 2 causes génétiques classiques à connaître."},
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"fausse",
+ q:"Laquelle de ces affirmations sur le déficit intellectuel est FAUSSE ?",
+ opts:["Il peut coexister avec le TSA chez un même patient","Il implique toujours une absence totale d'apprentissage possible","Les 3 domaines adaptatifs évalués sont conceptuel, social et pratique","La kinésithérapie peut cibler la motricité globale et fine associée"],
+ a:1,e:"FAUX : le déficit intellectuel n'empêche PAS l'apprentissage — il le ralentit ou nécessite des adaptations, mais les personnes concernées apprennent, surtout avec une prise en charge adaptée précoce. Amalgame fréquent à éviter."},
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"direct",
+ q:"Le rôle du kinésithérapeute face à un patient avec déficit intellectuel porte principalement sur :",
+ opts:["Le diagnostic différentiel avec le TSA","La motricité globale, la motricité fine et l'autonomie fonctionnelle","La prescription du traitement médicamenteux","L'évaluation du QI"],
+ a:1,e:"Le kiné n'établit pas le diagnostic (relève du médecin/psychologue) mais intervient sur la MOTRICITÉ GLOBALE, la MOTRICITÉ FINE et l'AUTONOMIE FONCTIONNELLE, souvent en équipe pluridisciplinaire."},
+
+{ch:"T.18",label:"TSA / TDAH / Handicap Intellectuel / DYS",type:"vraie",
+ q:"Quelle affirmation sur la différence entre déficit intellectuel et TSA est correcte ?",
+ opts:["Ce sont deux noms différents pour le même trouble","Le déficit intellectuel touche le fonctionnement cognitif global, le TSA touche la communication et l'interaction sociale — ils peuvent coexister mais sont distincts","Le TSA est toujours accompagné d'un déficit intellectuel", "Le déficit intellectuel est toujours d'origine génétique alors que le TSA ne l'est jamais"],
+ a:1,e:"Déficit intellectuel = atteinte du fonctionnement COGNITIF global + adaptatif. TSA = atteinte de la COMMUNICATION et des INTERACTIONS SOCIALES + comportements restreints. Les 2 sont INDÉPENDANTS mais peuvent coexister chez un même patient (comorbidité fréquente, pas systématique)."},
+
 ];
 
 // =============================================
