@@ -1747,4 +1747,18 @@ opts:["Les comprimés sont moins bien absorbés car ils sont trop gros pour les 
 window.BANK = window.PATHO_BANK;
 window.QCBANK = window.QCPATHO_BANK;
 
+const window.QC.BANK = window.QCPATHO_BANKmap(function (item) {
+  return {
+    ch: item.ch,
+    label: "Proced II - " + item.ch,
+    type: "direct",
+    q: item.q,
+    r: item.response,
+  };
+});
+
+  return 
+
+
+
 console.log("✅ Banque chargée : " + window.PATHO_BANK.length + " QCM + " + window.QCPATHO_BANK.length + " QC");
