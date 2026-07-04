@@ -88,6 +88,8 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
         <div class="subject-chip active" data-val="General">💬 Général</div>
         <div class="subject-chip" data-val="Douleur">😣 Douleur</div>
         <div class="subject-chip" data-val="Anat">🦴 Anatomie</div>
+        <div class="subject-chip" data-val="Biomec">⚙️ Biomec</div>
+        <div class="subject-chip" data-val="Proced">🛠️ Procédure</div>
         <div class="subject-chip" data-val="ProcedII">📋 Proced II</div>
         <div class="subject-chip" data-val="Patho">🏥 Patho</div>
         <div class="subject-chip" data-val="Valo I">🧪 Valo I</div>
@@ -157,6 +159,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
 
 <script src="anat-bank.js"></script>
 <script src="douleur-bank.js"></script>
+<script src="Proced-bank.js"></script>
 <script src="ProcedII-bank.js"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js"></script>
@@ -235,7 +238,9 @@ async function updateRoom(id, patch) {
 function getQuestions(subject, count) {
   var bank = [];
   if (subject === 'Douleur' && window.DOULEUR_BANK) bank = window.DOULEUR_BANK;
-  else if (subject === 'Anat' && window.ANAT_BANK) bank = window.ANAT_BANK;
+  else if ((subject === 'Anat' || subject === 'Anatomie') && window.ANAT_BANK) bank = window.ANAT_BANK;
+  else if ((subject === 'Biomec' || subject === 'Biomécanique') && window.BIOMEC_BANK) bank = window.BIOMEC_BANK;
+  else if ((subject === 'Proced' || subject === 'Procédure' || subject === 'Procedure') && window.PROCED_BANK) bank = window.PROCED_BANK;
   else if (subject === 'ProcedII' && window.ProcedII_BANK) bank = window.ProcedII_BANK;
   else if (subject === 'Patho' && window.PATHO_BANK) bank = window.PATHO_BANK;
    else if (subject === 'Valo I' && window.VALOI_BANK) bank = window.VALOI_BANK;
