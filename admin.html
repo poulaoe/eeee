@@ -240,6 +240,33 @@
       line-height: 1.5;
       margin-bottom: 8px;
     }
+
+    .feedback-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .feedback-actions .btn-edit-question {
+      background: #f39c12;
+      color: #111;
+    }
+
+    .feedback-actions .btn-edit-question:hover {
+      background: #e08f0b;
+    }
     
     .feedback-description {
       background: #f5f5f5;
@@ -493,9 +520,19 @@
               ${f.question ? `<h4>Question signalée:</h4><p>"${escapeHtml(f.question.substring(0, 150))}"</p>` : ''}
               ${f.description ? `<div class="feedback-description"><strong>Problème:</strong> ${escapeHtml(f.description)}</div>` : ''}
               ${f.message ? `<div class="feedback-description"><strong>Message:</strong> ${escapeHtml(f.message)}</div>` : ''}
+              ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">✏️ Modifier cette question</a></div>` : ''}
             </div>
           </div>
         `).join('');
+    }
+
+    function buildEditorLink(feedback) {
+      const f = feedback || {};
+      const params = new URLSearchParams();
+      params.set('subject', String(f.subject || ''));
+      params.set('chapter', String(f.chapter || ''));
+      params.set('question', String(f.question || ''));
+      return `editor-questions.html?${params.toString()}`;
     }
     
     function escapeHtml(text) {

@@ -84,6 +84,7 @@
   <div class="import-zone">
     <h2>Charge ta banque de questions</h2>
     <p>Colle le contenu de ton fichier .js ici (ex: window.PATHO_BANK = [...])</p>
+    <p id="report-context" style="display:none;color:#ffd38a;margin-bottom:14px;font-size:.84rem;line-height:1.5"></p>
     <textarea class="import-input" id="import-input" placeholder="Colle ici le contenu du fichier banque..."></textarea>
     <br>
     <button class="btn-load" onclick="loadBank()">Charger la banque</button>
@@ -126,6 +127,22 @@
 let BANK = [];
 let flagged = new Set();
 let BANK_VAR_NAME = 'PATHO_BANK';
+let REPORT_CONTEXT = null;
+
+const SUBJECT_BANK_FILES = {
+  pathologie: ['Patho-bank.js', 'Patho2-bank.js'],
+  douleur: ['douleur-bank.js'],
+  anatomie: ['anat-bank.js'],
+  biomecanique: ['Biomec-bank.js'],
+  biomec: ['Biomec-bank.js'],
+  procedure: ['Proced-bank.js'],
+  proced: ['Proced-bank.js'],
+  procedureii: ['ProcedII-bank.js'],
+  procedii: ['ProcedII-bank.js'],
+  valorisationi: ['ValoI-Bank.js'],
+  valorisationii: ['ValoII-Bank.js'],
+  valo: ['ValoI-Bank.js', 'ValoII-Bank.js']
+};
 
 function escapeHtml(v) {
   return String(v || '')
@@ -189,6 +206,64 @@ function parseBank(raw) {
   }
 }
 
+function normalizeText(v) {
+  return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function normalizeSubjectKey(v) {
+  const s = normalizeText(v)
+    .replace(/[éèêë]/g, 'e')
+    .replace(/[àâ]/g, 'a')
+    .replace(/[îï]/g, 'i')
+    .replace(/[ô]/g, 'o')
+    .replace(/[^a-z0-9]+/g, '');
+  if (s === 'patho' || s === 'pathologie' || s === 'patho1' || s === 'patho2') return 'pathologie';
+  if (s === 'douleur') return 'douleur';
+  if (s === 'anat' || s === 'anatomie') return 'anatomie';
+  if (s === 'biomec' || s === 'biomecanique') return 'biomecanique';
+  if (s === 'proced' || s === 'procedure') return 'procedure';
+  if (s === 'procedii' || s === 'procedureii') return 'procedureii';
+  if (s === 'valoi' || s === 'valorisationi') return 'valorisationi';
+  if (s === 'valoii' || s === 'valorisationii') return 'valorisationii';
+  if (s === 'valo' || s === 'valorisation') return 'valo';
+  return s;
+}
+
+function getReportContextFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const question = String(params.get('question') || '').trim();
+  const subject = String(params.get('subject') || '').trim();
+  const chapter = String(params.get('chapter') || '').trim();
+  if (!question && !subject && !chapter) return null;
+  return { question, subject, chapter };
+}
+
+function showReportContext() {
+  const node = document.getElementById('report-context');
+  if (!node || !REPORT_CONTEXT) return;
+  node.style.display = 'block';
+  node.textContent = 'Signalement detecte: ' +
+    (REPORT_CONTEXT.subject ? ('matiere ' + REPORT_CONTEXT.subject + ' | ') : '') +
+    (REPORT_CONTEXT.chapter ? ('chapitre ' + REPORT_CONTEXT.chapter + ' | ') : '') +
+    (REPORT_CONTEXT.question ? ('question "' + REPORT_CONTEXT.question.slice(0, 80) + (REPORT_CONTEXT.question.length > 80 ? '…' : '') + '"') : '');
+}
+
+function loadBankFromText(raw) {
+  const loaded = parseBank(raw);
+  BANK = (Array.isArray(loaded) ? loaded : []).map(normalizeQuestion);
+  if (!BANK.length) throw new Error('Banque vide ou format non reconnu.');
+
+  flagged = new Set();
+  document.getElementById('import-section').style.display = 'none';
+  document.getElementById('main-section').style.display = 'block';
+  document.getElementById('header-info').textContent = '- ' + BANK.length + ' questions chargees (' + BANK_VAR_NAME + ')';
+
+  buildFilters();
+  applyReportContextToFilters();
+  renderList();
+  focusBestMatchingQuestion();
+}
+
 function loadBank() {
   const raw = document.getElementById('import-input').value.trim();
   if (!raw) {
@@ -197,26 +272,75 @@ function loadBank() {
   }
 
   try {
-    const loaded = parseBank(raw);
-    BANK = (Array.isArray(loaded) ? loaded : []).map(normalizeQuestion);
+    loadBankFromText(raw);
   } catch (e) {
     alert('Erreur de chargement: ' + e.message);
     return;
   }
 
-  if (!BANK.length) {
-    alert('Banque vide ou format non reconnu.');
+  toast(BANK.length + ' questions chargees.');
+}
+
+function applyReportContextToFilters() {
+  if (!REPORT_CONTEXT) return;
+  const searchInput = document.getElementById('search-input');
+  const chapterSelect = document.getElementById('filter-ch');
+
+  if (searchInput && REPORT_CONTEXT.question) {
+    searchInput.value = REPORT_CONTEXT.question.slice(0, 140);
+  }
+  if (chapterSelect && REPORT_CONTEXT.chapter) {
+    const exists = Array.from(chapterSelect.options).some((o) => o.value === REPORT_CONTEXT.chapter);
+    chapterSelect.value = exists ? REPORT_CONTEXT.chapter : '';
+  }
+}
+
+function findBestMatchingQuestionIndex() {
+  if (!REPORT_CONTEXT || !REPORT_CONTEXT.question) return -1;
+  const target = normalizeText(REPORT_CONTEXT.question);
+  if (!target) return -1;
+
+  let exact = -1;
+  let partial = -1;
+  for (let i = 0; i < BANK.length; i++) {
+    const q = normalizeText(BANK[i] && BANK[i].q);
+    if (!q) continue;
+    if (q === target) { exact = i; break; }
+    if (partial === -1 && (q.includes(target.slice(0, 40)) || target.includes(q.slice(0, 40)))) partial = i;
+  }
+  return exact !== -1 ? exact : partial;
+}
+
+function focusBestMatchingQuestion() {
+  const idx = findBestMatchingQuestionIndex();
+  if (idx < 0) {
+    if (REPORT_CONTEXT && REPORT_CONTEXT.question) {
+      toast('Question signalee non trouvee exactement. Utilise la recherche pour ajuster.');
+    }
     return;
   }
+  openEdit(idx);
+  const card = document.getElementById('card-' + idx);
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
-  flagged = new Set();
-  document.getElementById('import-section').style.display = 'none';
-  document.getElementById('main-section').style.display = 'block';
-  document.getElementById('header-info').textContent = '- ' + BANK.length + ' questions chargees (' + BANK_VAR_NAME + ')';
-
-  buildFilters();
-  renderList();
-  toast(BANK.length + ' questions chargees.');
+async function tryAutoLoadBankFromReportContext() {
+  if (!REPORT_CONTEXT || !REPORT_CONTEXT.subject) return;
+  const subjectKey = normalizeSubjectKey(REPORT_CONTEXT.subject);
+  const candidates = SUBJECT_BANK_FILES[subjectKey] || [];
+  for (let i = 0; i < candidates.length; i++) {
+    const file = candidates[i];
+    try {
+      const res = await fetch(file, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const text = await res.text();
+      loadBankFromText(text);
+      toast('Banque chargee automatiquement depuis ' + file);
+      return;
+    } catch (_) {
+      // essayer le candidat suivant
+    }
+  }
 }
 
 function buildFilters() {
@@ -423,6 +547,10 @@ function toast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
+
+REPORT_CONTEXT = getReportContextFromUrl();
+showReportContext();
+tryAutoLoadBankFromReportContext();
 </script>
 </body>
 </html>
