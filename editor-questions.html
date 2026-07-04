@@ -144,6 +144,17 @@ const SUBJECT_BANK_FILES = {
   valo: ['ValoI-Bank.js', 'ValoII-Bank.js']
 };
 
+const ALL_BANK_FILES = [
+  'Patho-bank.js',
+  'douleur-bank.js',
+  'anat-bank.js',
+  'Biomec-bank.js',
+  'Proced-bank.js',
+  'ProcedII-bank.js',
+  'ValoI-Bank.js',
+  'ValoII-Bank.js'
+];
+
 function escapeHtml(v) {
   return String(v || '')
     .replace(/&/g, '&amp;')
@@ -370,9 +381,13 @@ function focusBestMatchingQuestion() {
 }
 
 async function tryAutoLoadBankFromReportContext() {
-  if (!REPORT_CONTEXT || !REPORT_CONTEXT.subject) return;
-  const subjectKey = normalizeSubjectKey(REPORT_CONTEXT.subject);
-  const candidates = SUBJECT_BANK_FILES[subjectKey] || [];
+  if (!REPORT_CONTEXT) return;
+
+  const subjectKey = normalizeSubjectKey(REPORT_CONTEXT.subject || '');
+  const fromSubject = SUBJECT_BANK_FILES[subjectKey] || [];
+  const candidates = fromSubject.concat(ALL_BANK_FILES.filter((f) => fromSubject.indexOf(f) === -1));
+
+  let loadedAny = false;
   for (let i = 0; i < candidates.length; i++) {
     const file = candidates[i];
     try {
@@ -380,11 +395,20 @@ async function tryAutoLoadBankFromReportContext() {
       if (!res.ok) continue;
       const text = await res.text();
       loadBankFromText(text);
-      toast('Banque chargee automatiquement depuis ' + file);
-      return;
+      loadedAny = true;
+
+      const match = findBestMatchingQuestionIndex();
+      if (match >= 0) {
+        toast('Question chargee automatiquement depuis ' + file);
+        return;
+      }
     } catch (_) {
       // essayer le candidat suivant
     }
+  }
+
+  if (loadedAny) {
+    toast('Banque chargee, mais question non identifiee exactement.');
   }
 }
 
