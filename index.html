@@ -127,6 +127,77 @@ body {
   <span class="badge">Multijoueur</span>
 </a>
 </section>
+<section class="grid" style="margin-top:12px">
+  <a class="card" href="#" onclick="return openAdminWithCode(event)">
+    <h2>Admin</h2>
+    <p>Acces protege par code personnel pour gerer les signalements.</p>
+    <span class="badge">Protege</span>
+  </a>
+</section>
 </main>
+<script>
+const ADMIN_CODE_KEY = 'qcm_admin_code_v1';
+const ADMIN_SESSION_KEY = 'qcm_admin_auth_v1';
+const ADMIN_SESSION_TTL_MS = 6 * 60 * 60 * 1000;
+
+function hasAdminSession() {
+  try {
+    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return !!(parsed && Number(parsed.exp) > Date.now());
+  } catch (_) {
+    return false;
+  }
+}
+
+function setAdminSession() {
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ exp: Date.now() + ADMIN_SESSION_TTL_MS }));
+}
+
+function ensureAdminCode() {
+  let current = String(localStorage.getItem(ADMIN_CODE_KEY) || '');
+  if (current) return current;
+
+  const created = prompt('Cree ton code admin personnel (min 4 caracteres) :');
+  if (created === null) return '';
+  const code = String(created).trim();
+  if (code.length < 4) {
+    alert('Code trop court. Minimum 4 caracteres.');
+    return '';
+  }
+  const confirmCode = prompt('Confirme ton code admin :');
+  if (confirmCode === null) return '';
+  if (String(confirmCode).trim() !== code) {
+    alert('Confirmation differente.');
+    return '';
+  }
+  localStorage.setItem(ADMIN_CODE_KEY, code);
+  alert('Code admin enregistre.');
+  return code;
+}
+
+function openAdminWithCode(e) {
+  if (e) e.preventDefault();
+  if (hasAdminSession()) {
+    window.location.href = 'admin.html';
+    return false;
+  }
+
+  const savedCode = ensureAdminCode();
+  if (!savedCode) return false;
+
+  const input = prompt('Entre ton code admin :');
+  if (input === null) return false;
+  if (String(input).trim() !== savedCode) {
+    alert('Code incorrect.');
+    return false;
+  }
+
+  setAdminSession();
+  window.location.href = 'admin.html';
+  return false;
+}
+</script>
 </body>
 </html>
