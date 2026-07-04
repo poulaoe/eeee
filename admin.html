@@ -7,7 +7,7 @@
   <title>Admin - Signalements QCM</title>
   <script>
     (function () {
-      var ADMIN_CODE_KEY = 'qcm_admin_code_v1';
+      var ADMIN_FIXED_CODE = 'QCM-ADMIN-2026';
       var ADMIN_SESSION_KEY = 'qcm_admin_auth_v1';
       var ADMIN_SESSION_TTL_MS = 6 * 60 * 60 * 1000;
 
@@ -26,35 +26,10 @@
         sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ exp: Date.now() + ADMIN_SESSION_TTL_MS }));
       }
 
-      function ensureAdminCode() {
-        var current = String(localStorage.getItem(ADMIN_CODE_KEY) || '');
-        if (current) return current;
-
-        var created = prompt('Cree ton code admin personnel (min 4 caracteres) :');
-        if (created === null) return '';
-        var code = String(created).trim();
-        if (code.length < 4) {
-          alert('Code trop court. Minimum 4 caracteres.');
-          return '';
-        }
-        var confirmCode = prompt('Confirme ton code admin :');
-        if (confirmCode === null) return '';
-        if (String(confirmCode).trim() !== code) {
-          alert('Confirmation differente.');
-          return '';
-        }
-        localStorage.setItem(ADMIN_CODE_KEY, code);
-        alert('Code admin enregistre.');
-        return code;
-      }
-
       function askAndAuthorize() {
-        var savedCode = ensureAdminCode();
-        if (!savedCode) return false;
-
         var input = prompt('Entre ton code admin :');
         if (input === null) return false;
-        if (String(input).trim() !== savedCode) {
+        if (String(input).trim() !== ADMIN_FIXED_CODE) {
           alert('Code incorrect.');
           return false;
         }
