@@ -25,7 +25,15 @@
   .filter-select { background: #16213e; border: 1px solid #2d2d50; border-radius: 8px; color: #dde; padding: 9px 12px; font-size: .82rem; }
   .btn-export { background: #27ae60; color: #fff; border: none; padding: 9px 20px; border-radius: 8px; font-size: .85rem; font-weight: 700; cursor: pointer; }
   .btn-export:hover { background: #2ecc71; }
+  .btn-export-secondary { background: #1f8d4f; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+  .btn-export-secondary:hover { background: #16663a; }
   .count-info { color: #aaa; font-size: .82rem; margin-left: auto; }
+
+  .history-panel { max-width: 1100px; margin: 0 auto 12px; padding: 0 20px; }
+  .history-box { background:#101b31; border:1px solid #2d2d50; border-radius:10px; padding:12px; }
+  .history-box h3 { font-size:.82rem; color:#a9c7ff; margin-bottom:8px; }
+  .history-list { display:flex; flex-direction:column; gap:6px; max-height:140px; overflow:auto; }
+  .history-item { font-size:.78rem; color:#c9d7ef; line-height:1.4; }
 
   .questions-list { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; display: flex; flex-direction: column; gap: 10px; }
 
@@ -115,7 +123,15 @@
       <option value="flagged">Signalees seulement</option>
     </select>
     <button class="btn-export" onclick="exportBank()">Exporter .js</button>
+    <button class="btn-export-secondary" onclick="exportSourceFile()">Exporter fichier source</button>
     <span class="count-info" id="count-info"></span>
+  </div>
+
+  <div class="history-panel">
+    <div class="history-box">
+      <h3>Historique local des modifications</h3>
+      <div class="history-list" id="history-list"></div>
+    </div>
   </div>
 
   <div class="questions-list" id="questions-list"></div>
@@ -128,6 +144,11 @@ let BANK = [];
 let flagged = new Set();
 let BANK_VAR_NAME = 'PATHO_BANK';
 let REPORT_CONTEXT = null;
+let CURRENT_SOURCE_FILE = '';
+
+const EDIT_HISTORY_KEY = 'qcm_editor_history_v1';
+const RESOLVED_REPORTS_KEY = 'qcm_reports_resolved_v1';
+let EDIT_HISTORY = [];
 
 const SUBJECT_BANK_FILES = {
   pathologie: ['Patho-bank.js', 'Patho2-bank.js'],
@@ -219,6 +240,72 @@ function parseBank(raw) {
   }
 }
 
+function inferSourceFileFromVarName() {
+  const key = String(BANK_VAR_NAME || '').toUpperCase();
+  if (key === 'ANAT_BANK') return 'anat-bank.js';
+  if (key === 'DOULEUR_BANK') return 'douleur-bank.js';
+  if (key === 'BIOMEC_BANK') return 'Biomec-bank.js';
+  if (key === 'PROCED_BANK') return 'Proced-bank.js';
+  if (key === 'PROCEDII_BANK') return 'ProcedII-bank.js';
+  if (key === 'VALOI_BANK') return 'ValoI-Bank.js';
+  if (key === 'VALOII_BANK') return 'ValoII-Bank.js';
+  if (key === 'PATHO_BANK') return 'Patho-bank.js';
+  return 'banque_MODIFIEE.js';
+}
+
+function loadEditHistory() {
+  try {
+    const raw = localStorage.getItem(EDIT_HISTORY_KEY);
+    const parsed = JSON.parse(raw || '[]');
+    EDIT_HISTORY = Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    EDIT_HISTORY = [];
+  }
+}
+
+function saveEditHistory() {
+  try {
+    localStorage.setItem(EDIT_HISTORY_KEY, JSON.stringify(EDIT_HISTORY.slice(0, 100)));
+  } catch (_) {}
+}
+
+function addHistoryEntry(action, payload) {
+  const p = payload || {};
+  EDIT_HISTORY.unshift({
+    at: new Date().toISOString(),
+    action: String(action || 'edit'),
+    ch: String(p.ch || ''),
+    q: String(p.q || '').slice(0, 140)
+  });
+  saveEditHistory();
+  renderHistory();
+}
+
+function renderHistory() {
+  const zone = document.getElementById('history-list');
+  if (!zone) return;
+  if (!EDIT_HISTORY.length) {
+    zone.innerHTML = '<div class="history-item">Aucune modification locale pour le moment.</div>';
+    return;
+  }
+  zone.innerHTML = EDIT_HISTORY.slice(0, 20).map(function (h) {
+    const when = new Date(h.at || Date.now()).toLocaleString('fr-FR');
+    const label = h.action === 'delete' ? 'Suppression' : 'Modification';
+    return '<div class="history-item">' + when + ' • ' + label + ' • ' + escapeHtml(h.ch || 'Sans chapitre') + ' • ' + escapeHtml(h.q || 'Question') + '</div>';
+  }).join('');
+}
+
+function markReportAsResolved(sig) {
+  if (!sig) return;
+  try {
+    const raw = localStorage.getItem(RESOLVED_REPORTS_KEY);
+    const list = JSON.parse(raw || '[]');
+    const arr = Array.isArray(list) ? list : [];
+    if (arr.indexOf(sig) === -1) arr.push(sig);
+    localStorage.setItem(RESOLVED_REPORTS_KEY, JSON.stringify(arr));
+  } catch (_) {}
+}
+
 function normalizeText(v) {
   return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
@@ -259,8 +346,9 @@ function getReportContextFromUrl() {
   const question = String(params.get('question') || '').trim();
   const subject = String(params.get('subject') || '').trim();
   const chapter = String(params.get('chapter') || '').trim();
+  const sig = String(params.get('sig') || '').trim();
   if (!question && !subject && !chapter) return null;
-  return { question, subject, chapter };
+  return { question, subject, chapter, sig };
 }
 
 function showReportContext() {
@@ -273,10 +361,11 @@ function showReportContext() {
     (REPORT_CONTEXT.question ? ('question "' + REPORT_CONTEXT.question.slice(0, 80) + (REPORT_CONTEXT.question.length > 80 ? '…' : '') + '"') : '');
 }
 
-function loadBankFromText(raw) {
+function loadBankFromText(raw, sourceFile) {
   const loaded = parseBank(raw);
   BANK = (Array.isArray(loaded) ? loaded : []).map(normalizeQuestion);
   if (!BANK.length) throw new Error('Banque vide ou format non reconnu.');
+  CURRENT_SOURCE_FILE = sourceFile || inferSourceFileFromVarName();
 
   flagged = new Set();
   document.getElementById('import-section').style.display = 'none';
@@ -297,7 +386,7 @@ function loadBank() {
   }
 
   try {
-    loadBankFromText(raw);
+    loadBankFromText(raw, inferSourceFileFromVarName());
   } catch (e) {
     alert('Erreur de chargement: ' + e.message);
     return;
@@ -394,7 +483,7 @@ async function tryAutoLoadBankFromReportContext() {
       const res = await fetch(file, { cache: 'no-store' });
       if (!res.ok) continue;
       const text = await res.text();
-      loadBankFromText(text);
+      loadBankFromText(text, file);
       loadedAny = true;
 
       const match = findBestMatchingQuestionIndex();
@@ -527,6 +616,8 @@ function saveEdit(i) {
   const q = BANK[i];
   if (!q) return;
 
+  const before = { ch: q.ch, q: q.q };
+
   q.q = String(document.getElementById('eq-' + i).value || '').trim();
   q.type = normalizeType(document.getElementById('et-' + i).value);
   q.e = String(document.getElementById('ee-' + i).value || '').trim();
@@ -543,6 +634,8 @@ function saveEdit(i) {
   }
 
   flagged.delete(i);
+  addHistoryEntry('edit', { ch: q.ch, q: q.q || before.q });
+  if (REPORT_CONTEXT && REPORT_CONTEXT.sig) markReportAsResolved(REPORT_CONTEXT.sig);
   closeEdit(i);
   renderList();
   toast('Question sauvegardee.');
@@ -550,6 +643,7 @@ function saveEdit(i) {
 
 function deleteQ(i) {
   if (!confirm('Supprimer cette question ?')) return;
+  const removed = BANK[i];
   BANK.splice(i, 1);
 
   const nextFlagged = new Set();
@@ -560,6 +654,7 @@ function deleteQ(i) {
   flagged = nextFlagged;
 
   document.getElementById('header-info').textContent = '- ' + BANK.length + ' questions chargees (' + BANK_VAR_NAME + ')';
+  addHistoryEntry('delete', { ch: removed && removed.ch, q: removed && removed.q });
   renderList();
   toast('Question supprimee.');
 }
@@ -610,6 +705,26 @@ function exportBank() {
   toast('Export termine (' + BANK.length + ' questions).');
 }
 
+function exportSourceFile() {
+  const js =
+'// =============================================\n' +
+'// BANQUE MODIFIEE\n' +
+'// ' + BANK.length + ' QCM - Exportee le ' + new Date().toLocaleDateString('fr-FR') + '\n' +
+'// =============================================\n\n' +
+'window.' + BANK_VAR_NAME + ' = ' + JSON.stringify(BANK, null, 2) + ';\n\n' +
+'window.BANK = window.' + BANK_VAR_NAME + ';\n' +
+'console.log("Banque chargee : " + window.' + BANK_VAR_NAME + '.length + " QCM");\n';
+
+  const blob = new Blob([js], { type: 'text/javascript' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = CURRENT_SOURCE_FILE || inferSourceFileFromVarName();
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Export source termine: ' + (CURRENT_SOURCE_FILE || inferSourceFileFromVarName()));
+}
+
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -618,6 +733,8 @@ function toast(msg) {
 }
 
 REPORT_CONTEXT = getReportContextFromUrl();
+loadEditHistory();
+renderHistory();
 showReportContext();
 tryAutoLoadBankFromReportContext();
 </script>

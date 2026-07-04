@@ -356,6 +356,15 @@
         <label for="filter-user">Utilisateur</label>
         <input id="filter-user" type="text" placeholder="Filtrer par nom...">
       </div>
+
+      <div class="control-group">
+        <label for="filter-state">Traitement</label>
+        <select id="filter-state">
+          <option value="">Tous</option>
+          <option value="pending">Signalements non traités</option>
+          <option value="resolved">Signalements traités</option>
+        </select>
+      </div>
       
       <div class="button-group">
         <button onclick="loadFeedback()">🔄 Rafraîchir</button>
@@ -397,6 +406,7 @@
   
   <script>
     let allFeedback = [];
+    const RESOLVED_REPORTS_KEY = 'qcm_reports_resolved_v1';
 
     function loadLocalFeedbackFallback() {
       try {
@@ -476,11 +486,14 @@
       const type = document.getElementById('filter-type').value;
       const subject = document.getElementById('filter-subject').value;
       const user = document.getElementById('filter-user').value.toLowerCase();
+      const state = document.getElementById('filter-state').value;
       
       return allFeedback.filter(f => {
         if (type && f.type !== type) return false;
         if (subject && f.subject !== subject) return false;
         if (user && !String(f.user || '').toLowerCase().includes(user)) return false;
+        if (state === 'pending' && f.type === 'report' && isResolvedReport(f)) return false;
+        if (state === 'resolved' && (f.type !== 'report' || !isResolvedReport(f))) return false;
         return true;
       });
     }
@@ -520,6 +533,7 @@
               ${f.question ? `<h4>Question signalée:</h4><p>"${escapeHtml(f.question.substring(0, 150))}"</p>` : ''}
               ${f.description ? `<div class="feedback-description"><strong>Problème:</strong> ${escapeHtml(f.description)}</div>` : ''}
               ${f.message ? `<div class="feedback-description"><strong>Message:</strong> ${escapeHtml(f.message)}</div>` : ''}
+              ${f.type === 'report' ? `<div style="margin-top:8px;font-size:.78rem;color:${isResolvedReport(f) ? '#2ecc71' : '#f39c12'}">${isResolvedReport(f) ? '✅ Signalement traité (local)' : '🟡 Signalement non traité'}</div>` : ''}
               ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">✏️ Modifier cette question</a></div>` : ''}
             </div>
           </div>
@@ -532,7 +546,35 @@
       params.set('subject', String(f.subject || ''));
       params.set('chapter', String(f.chapter || ''));
       params.set('question', String(f.question || ''));
+      params.set('sig', reportSignature(f));
       return `editor-questions.html?${params.toString()}`;
+    }
+
+    function reportSignature(feedback) {
+      const f = feedback || {};
+      return [
+        String(f.date || ''),
+        String(f.type || ''),
+        String(f.subject || ''),
+        String(f.user || ''),
+        String(f.chapter || ''),
+        String(f.question || '')
+      ].join('|').toLowerCase();
+    }
+
+    function getResolvedSet() {
+      try {
+        const raw = localStorage.getItem(RESOLVED_REPORTS_KEY);
+        const parsed = JSON.parse(raw || '[]');
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function isResolvedReport(feedback) {
+      const set = getResolvedSet();
+      return set.has(reportSignature(feedback));
     }
     
     function escapeHtml(text) {
@@ -574,6 +616,7 @@
     document.getElementById('filter-type').addEventListener('change', renderFeedback);
     document.getElementById('filter-subject').addEventListener('change', renderFeedback);
     document.getElementById('filter-user').addEventListener('input', renderFeedback);
+    document.getElementById('filter-state').addEventListener('change', renderFeedback);
     
     // Charger au démarrage
     loadFeedback();
