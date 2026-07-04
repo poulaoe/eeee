@@ -1797,8 +1797,8 @@ function showResults() {
             var entry = {
               key: key,
               q: q.q,
-              o: o,
-              a: a,
+              o: opts,
+              a: ca,
               e: q.e || "",
               ch: q.ch,
               count: 1,
