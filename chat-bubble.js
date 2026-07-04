@@ -75,7 +75,9 @@
         })
         .join("");
       container.scrollTop = container.scrollHeight;
-    } catch (e) {}
+    } catch (e) {
+      console.error("chat mini load error:", e);
+    }
   }
   window.sendMiniChatMessage = async function () {
     var input = document.getElementById("chat-mini-input");
