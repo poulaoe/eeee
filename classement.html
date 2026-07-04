@@ -103,17 +103,29 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
 let cachedEntries = [];
 let remoteStatus = 'idle';
 
+const KNOWN_SUBJECTS = [
+  'Anatomie',
+  'Biomécanique',
+  'Douleur',
+  'Pathologie',
+  'Procédure',
+  'Procédure II',
+  'Valorisation I',
+  'Valorisation II',
+  'Général'
+];
+
 function normalizeSubjectName(value) {
   const subject = String(value || 'Inconnu').trim().toLowerCase();
-  if (subject === 'patho' || subject === 'pathologie') return 'Pathologie';
-  if (subject === 'anat' || subject === 'anatomie') return 'Anat';
+  if (subject === 'patho' || subject === 'pathologie' || subject === 'patho1' || subject === 'patho 1' || subject === 'patho2' || subject === 'patho 2') return 'Pathologie';
+  if (subject === 'anat' || subject === 'anatomie') return 'Anatomie';
   if (subject === 'douleur') return 'Douleur';
   if (subject === 'proced' || subject === 'procédure' || subject === 'procedure') return 'Procédure';
-  if (subject === 'valo' || subject === 'valorisation') return 'Valorisation';
-  if (subject === 'biomec' || subject === 'biomécanique') return 'Biomécanique';
-  if (subject === 'procedii' || subject === 'procédure ii' || subject === 'procedure ii') return 'Procédure II';
-  if (subject === 'valoi' || subject === 'valorisation i') return 'Valorisation I';
-  if (subject === 'valoii' || subject === 'valorisation ii') return 'Valorisation II';
+  if (subject === 'procedii' || subject === 'proced ii' || subject === 'procédure ii' || subject === 'procedure ii') return 'Procédure II';
+  if (subject === 'valo' || subject === 'valorisation') return 'Valorisation I';
+  if (subject === 'valoi' || subject === 'valo i' || subject === 'valorisation i') return 'Valorisation I';
+  if (subject === 'valoii' || subject === 'valo ii' || subject === 'valorisation ii') return 'Valorisation II';
+  if (subject === 'biomec' || subject === 'bio mec' || subject === 'biomecanique' || subject === 'biomécanique') return 'Biomécanique';
   if (subject === 'general' || subject === 'général') return 'Général';
   return String(value || 'Inconnu');
 }
@@ -196,10 +208,14 @@ function formatDateLabel(value) {
 function buildFilters(entries) {
   const select = document.getElementById('subject-filter');
   const userSelect = document.getElementById('user-filter');
-  const subjects = Array.from(new Set(entries.map(item => item.subject || 'Inconnu'))).sort((a, b) => a.localeCompare(b, 'fr'));
+  const currentSubject = select.value || 'all';
+  const currentUser = userSelect.value || 'all';
+  const subjects = Array.from(new Set(KNOWN_SUBJECTS.concat(entries.map(item => item.subject || 'Inconnu')))).sort((a, b) => a.localeCompare(b, 'fr'));
   const users = Array.from(new Set(entries.map(item => item.user || 'Invité'))).sort((a, b) => a.localeCompare(b, 'fr'));
   select.innerHTML = '<option value="all">Toutes les matières</option>' + subjects.map(s => `<option value="${s}">${s}</option>`).join('');
   userSelect.innerHTML = '<option value="all">Tous les utilisateurs</option>' + users.map(u => `<option value="${u}">${u}</option>`).join('');
+  select.value = subjects.includes(currentSubject) ? currentSubject : 'all';
+  userSelect.value = users.includes(currentUser) ? currentUser : 'all';
 }
 
 function summarize(entries) {
