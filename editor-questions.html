@@ -199,8 +199,10 @@ function parseBank(raw) {
     return JSON.parse(extracted.arrText.replace(/,\s*\]/g, ']'));
   } catch (_) {
     const sandbox = {};
-    const wrapped = raw.replace(new RegExp('window\\.' + BANK_VAR_NAME + '\\s*=\\s*'), 'sandbox.BANK = ');
-    const loader = new Function('sandbox', wrapped + '; return sandbox.BANK;');
+    const loader = new Function(
+      'sandbox',
+      'var window = sandbox;\n' + raw + '\nreturn window[' + JSON.stringify(BANK_VAR_NAME) + '];'
+    );
     const loaded = loader(sandbox);
     return Array.isArray(loaded) ? loaded : [];
   }
