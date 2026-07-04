@@ -87,8 +87,23 @@ function getMatiere(ch) {
 
 function loadErrors() {
   try {
-    errors = JSON.parse(localStorage.getItem('qcm_erreurs') || '[]');
+    var raw = JSON.parse(localStorage.getItem('qcm_erreurs') || '[]');
+    if (!Array.isArray(raw)) { errors = []; return; }
+    errors = raw.filter(isFailedEntry).map(function(e){
+      if (!Number.isFinite(e.count) || e.count < 1) e.count = 1;
+      return e;
+    });
   } catch(e) { errors = []; }
+}
+
+function isFailedEntry(e) {
+  if (!e || typeof e !== 'object') return false;
+  if (e.ok === true || e.correct === true || e.passed === true) return false;
+  if (e.status === 'passed' || e.result === 'passed' || e.state === 'passed') return false;
+  var hasQuestion = typeof e.q === 'string' && e.q.trim() !== '';
+  var hasOptions = Array.isArray(e.o) && e.o.length > 0;
+  var hasCorrectIndex = Number.isFinite(e.a) && e.a >= 0;
+  return hasQuestion && hasOptions && hasCorrectIndex;
 }
 
 function saveErrors() {

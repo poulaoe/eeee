@@ -110,6 +110,10 @@ function normalizeSubjectName(value) {
   if (subject === 'douleur') return 'Douleur';
   if (subject === 'proced' || subject === 'procédure' || subject === 'procedure') return 'Procédure';
   if (subject === 'valo' || subject === 'valorisation') return 'Valorisation';
+  if (subject === 'biomec' || subject === 'biomécanique') return 'Biomécanique';
+  if (subject === 'procedii' || subject === 'procédure ii' || subject === 'procedure ii') return 'Procédure II';
+  if (subject === 'valoi' || subject === 'valorisation i') return 'Valorisation I';
+  if (subject === 'valoii' || subject === 'valorisation ii') return 'Valorisation II';
   if (subject === 'general' || subject === 'général') return 'Général';
   return String(value || 'Inconnu');
 }
