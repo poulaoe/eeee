@@ -12,7 +12,7 @@
   .header h1 { font-size: 1.1rem; color: #fff; font-weight: 700; }
   .header span { color: #aaa; font-size: .82rem; }
   .badge { background: #c0392b; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: .75rem; font-weight: 700; margin-left: auto; }
-  .header-link { display:inline-flex; align-items:center; justify-content:center; padding:7px 12px; background:#2a5298; color:#fff; border-radius:8px; text-decoration:none; font-size:.82rem; font-weight:700; }
+  .header-link { display:inline-flex; align-items:center; justify-content:center; padding:7px 12px; background:#2a5298; color:#fff; border:none; cursor:pointer; border-radius:8px; font-size:.82rem; font-weight:700; }
   .header-link:hover { background:#1e3c72; }
 
   .import-zone { max-width: 700px; margin: 40px auto; padding: 32px; background: #16213e; border-radius: 16px; border: 2px dashed #2d4060; text-align: center; }
@@ -85,7 +85,7 @@
 <body>
 
 <div class="header">
-  <a class="header-link" href="admin.html">⬅ Retour</a>
+  <button class="header-link" type="button" onclick="goBackFromEditor()">⬅ Retour</button>
   <div>Ed</div>
   <h1>Editeur de Questions</h1>
   <span id="header-info">- Charge ta banque</span>
@@ -743,6 +743,25 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function goBackFromEditor() {
+  try {
+    if (window.opener && !window.opener.closed) {
+      window.opener.focus();
+      window.close();
+      return;
+    }
+  } catch (_) {
+    // fallback below
+  }
+
+  const sameOriginReferrer = !!document.referrer && document.referrer.indexOf(window.location.origin) === 0;
+  if (sameOriginReferrer && window.history.length > 1) {
+    window.history.back();
+    return;
+  }
+  window.location.href = 'admin.html';
 }
 
 REPORT_CONTEXT = getReportContextFromUrl();

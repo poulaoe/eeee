@@ -55,8 +55,9 @@
       padding: 7px 12px;
       background: #2a5298;
       color: #fff;
+      border: none;
+      cursor: pointer;
       border-radius: 8px;
-      text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
       transition: background 0.2s;
@@ -353,7 +354,7 @@
     <div class="header">
       <div class="header-top">
         <h1>📊 Admin - Signalements QCM</h1>
-        <a class="header-link" href="index.html">⬅ Retour</a>
+        <button class="header-link" type="button" onclick="goBackFromAdmin()">⬅ Retour</button>
       </div>
       <p>Consultez et gérez tous les signalements et messages de vos étudiants</p>
     </div>
@@ -640,6 +641,15 @@
       link.setAttribute('href', url);
       link.setAttribute('download', `feedback-${new Date().toISOString().split('T')[0]}.csv`);
       link.click();
+    }
+
+    function goBackFromAdmin() {
+      const sameOriginReferrer = !!document.referrer && document.referrer.indexOf(window.location.origin) === 0;
+      if (sameOriginReferrer && window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+      window.location.href = 'index.html';
     }
     
     // Filtres en temps réel
