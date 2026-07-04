@@ -1788,7 +1788,7 @@ function showResults() {
         function (q, i) {
           var ua = answers[i],
             ca = shuffledCorrects[i];
-          if (ua !== ca) {
+          if (ua !== null && ua !== undefined && ua !== ca) {
             var key = (q.ch || "") + "::" + (q.q || "").slice(0, 80);
             var exists = qcmErrors.findIndex(function (e) {
               return e.key === key;

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editeur de Questions</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a1a; color: #dde; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+
+  .header { background: #16213e; border-bottom: 2px solid #c0392b; padding: 16px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 1.1rem; color: #fff; font-weight: 700; }
+  .header span { color: #aaa; font-size: .82rem; }
+  .badge { background: #c0392b; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: .75rem; font-weight: 700; margin-left: auto; }
+
+  .import-zone { max-width: 700px; margin: 40px auto; padding: 32px; background: #16213e; border-radius: 16px; border: 2px dashed #2d4060; text-align: center; }
+  .import-zone h2 { color: #e74c3c; margin-bottom: 12px; }
+  .import-zone p { color: #aaa; font-size: .88rem; margin-bottom: 20px; line-height: 1.6; }
+  textarea.import-input { width: 100%; height: 160px; background: #0a0a1a; border: 1px solid #2d2d50; border-radius: 8px; color: #ccd; padding: 12px; font-family: monospace; font-size: .78rem; resize: vertical; }
+  .btn-load { background: #c0392b; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: .9rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+  .btn-load:hover { background: #e74c3c; }
+
+  .controls { max-width: 1100px; margin: 20px auto; padding: 0 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search-input { flex: 1; min-width: 200px; background: #16213e; border: 1px solid #2d2d50; border-radius: 8px; color: #dde; padding: 9px 14px; font-size: .88rem; }
+  .filter-select { background: #16213e; border: 1px solid #2d2d50; border-radius: 8px; color: #dde; padding: 9px 12px; font-size: .82rem; }
+  .btn-export { background: #27ae60; color: #fff; border: none; padding: 9px 20px; border-radius: 8px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .btn-export:hover { background: #2ecc71; }
+  .count-info { color: #aaa; font-size: .82rem; margin-left: auto; }
+
+  .questions-list { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; display: flex; flex-direction: column; gap: 10px; }
+
+  .qcard { background: #16213e; border: 1px solid #2d2d50; border-radius: 10px; overflow: hidden; transition: border-color .2s; }
+  .qcard.flagged { border-color: #e74c3c; }
+  .qcard.editing { border-color: #f39c12; }
+
+  .qcard-header { padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .ch-tag { background: rgba(192,57,43,.2); color: #e74c3c; border-radius: 4px; padding: 2px 8px; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+  .type-tag { padding: 2px 8px; border-radius: 4px; font-size: .65rem; font-weight: 700; white-space: nowrap; }
+  .type-fausse { background: rgba(192,57,43,.15); color: #e74c3c; }
+  .type-vraie { background: rgba(39,174,96,.15); color: #2ecc71; }
+  .type-direct { background: rgba(52,152,219,.15); color: #3498db; }
+  .qtext-preview { flex: 1; font-size: .85rem; color: #ccd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-flag { background: none; border: 1px solid #555; border-radius: 6px; color: #aaa; padding: 4px 10px; font-size: .75rem; cursor: pointer; white-space: nowrap; }
+  .btn-flag:hover { border-color: #e74c3c; color: #e74c3c; }
+  .btn-flag.active { background: rgba(192,57,43,.2); border-color: #e74c3c; color: #e74c3c; }
+  .btn-edit { background: #f39c12; border: none; border-radius: 6px; color: #000; padding: 4px 10px; font-size: .75rem; cursor: pointer; font-weight: 700; white-space: nowrap; }
+  .btn-delete { background: none; border: 1px solid #555; border-radius: 6px; color: #888; padding: 4px 8px; font-size: .75rem; cursor: pointer; }
+  .btn-delete:hover { border-color: #e74c3c; color: #e74c3c; }
+
+  .edit-form { padding: 16px; border-top: 1px solid #2d2d50; background: #0f1a2e; display: none; }
+  .edit-form.open { display: block; }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; color: #aaa; font-size: .75rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  .form-row input, .form-row textarea, .form-row select { width: 100%; background: #16213e; border: 1px solid #2d2d50; border-radius: 6px; color: #dde; padding: 8px 12px; font-size: .85rem; font-family: inherit; }
+  .form-row textarea { resize: vertical; min-height: 60px; }
+  .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-row { display: flex; align-items: center; gap: 8px; }
+  .opt-row input[type="radio"] { accent-color: #2ecc71; width: 16px; height: 16px; flex-shrink: 0; }
+  .opt-row input[type="text"] { flex: 1; }
+  .correct-label { font-size: .68rem; color: #2ecc71; font-weight: 700; }
+  .form-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-save { background: #27ae60; color: #fff; border: none; border-radius: 6px; padding: 8px 20px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: #2d2d50; color: #aaa; border: none; border-radius: 6px; padding: 8px 16px; font-size: .85rem; cursor: pointer; }
+
+  .flagged-banner { max-width: 1100px; margin: 16px auto 0; padding: 0 20px; }
+  .flagged-banner .inner { background: rgba(192,57,43,.1); border: 1px solid rgba(192,57,43,.3); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .flagged-banner .inner span { color: #e74c3c; font-size: .85rem; font-weight: 700; }
+  .flagged-banner .inner p { color: #aaa; font-size: .8rem; }
+
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #27ae60; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: .85rem; font-weight: 700; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>Ed</div>
+  <h1>Editeur de Questions</h1>
+  <span id="header-info">- Charge ta banque</span>
+  <div class="badge" id="flagged-count" style="display:none">0 signalee(s)</div>
+</div>
+
+<div id="import-section">
+  <div class="import-zone">
+    <h2>Charge ta banque de questions</h2>
+    <p>Colle le contenu de ton fichier .js ici (ex: window.PATHO_BANK = [...])</p>
+    <textarea class="import-input" id="import-input" placeholder="Colle ici le contenu du fichier banque..."></textarea>
+    <br>
+    <button class="btn-load" onclick="loadBank()">Charger la banque</button>
+  </div>
+</div>
+
+<div id="main-section" style="display:none">
+  <div class="flagged-banner" id="flagged-banner" style="display:none">
+    <div class="inner">
+      <span><span id="flagged-count-text">0</span> question(s) signalee(s)</span>
+      <p id="flagged-list-preview"></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input class="search-input" id="search-input" placeholder="Rechercher une question..." oninput="renderList()">
+    <select class="filter-select" id="filter-ch" onchange="renderList()">
+      <option value="">Tous les chapitres</option>
+    </select>
+    <select class="filter-select" id="filter-type" onchange="renderList()">
+      <option value="">Tous les types</option>
+      <option value="fausse">Fausse</option>
+      <option value="vraie">Vraie</option>
+      <option value="direct">Directe</option>
+    </select>
+    <select class="filter-select" id="filter-flag" onchange="renderList()">
+      <option value="">Toutes</option>
+      <option value="flagged">Signalees seulement</option>
+    </select>
+    <button class="btn-export" onclick="exportBank()">Exporter .js</button>
+    <span class="count-info" id="count-info"></span>
+  </div>
+
+  <div class="questions-list" id="questions-list"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let BANK = [];
+let flagged = new Set();
+let BANK_VAR_NAME = 'PATHO_BANK';
+
+function escapeHtml(v) {
+  return String(v || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeType(type) {
+  const t = String(type || '').toLowerCase();
+  if (t === 'fausse' || t === 'vraie' || t === 'direct') return t;
+  return 'direct';
+}
+
+function normalizeQuestion(q) {
+  const raw = q || {};
+  const opts = Array.isArray(raw.opts)
+    ? raw.opts.slice()
+    : Array.isArray(raw.o)
+      ? raw.o.slice()
+      : [];
+  while (opts.length < 2) opts.push('Option');
+
+  const answerRaw = Number.isInteger(raw.a)
+    ? raw.a
+    : Number.isInteger(raw.ans)
+      ? raw.ans
+      : 0;
+  const a = Math.min(Math.max(answerRaw, 0), opts.length - 1);
+
+  return {
+    ch: String(raw.ch || 'Sans chapitre').trim() || 'Sans chapitre',
+    q: String(raw.q || '').trim(),
+    type: normalizeType(raw.type),
+    opts: opts.map((v) => String(v || '')),
+    a: a,
+    e: String(raw.e || '').trim()
+  };
+}
+
+function extractBankArray(raw) {
+  const assign = raw.match(/window\.([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\[[\s\S]*\])\s*;?/);
+  if (!assign) throw new Error('Format invalide: assignment window.X = [...] introuvable');
+  return { varName: assign[1], arrText: assign[2] };
+}
+
+function parseBank(raw) {
+  const extracted = extractBankArray(raw);
+  BANK_VAR_NAME = extracted.varName;
+
+  try {
+    return JSON.parse(extracted.arrText.replace(/,\s*\]/g, ']'));
+  } catch (_) {
+    const sandbox = {};
+    const wrapped = raw.replace(new RegExp('window\\.' + BANK_VAR_NAME + '\\s*=\\s*'), 'sandbox.BANK = ');
+    const loader = new Function('sandbox', wrapped + '; return sandbox.BANK;');
+    const loaded = loader(sandbox);
+    return Array.isArray(loaded) ? loaded : [];
+  }
+}
+
+function loadBank() {
+  const raw = document.getElementById('import-input').value.trim();
+  if (!raw) {
+    alert('Colle le contenu du fichier JS.');
+    return;
+  }
+
+  try {
+    const loaded = parseBank(raw);
+    BANK = (Array.isArray(loaded) ? loaded : []).map(normalizeQuestion);
+  } catch (e) {
+    alert('Erreur de chargement: ' + e.message);
+    return;
+  }
+
+  if (!BANK.length) {
+    alert('Banque vide ou format non reconnu.');
+    return;
+  }
+
+  flagged = new Set();
+  document.getElementById('import-section').style.display = 'none';
+  document.getElementById('main-section').style.display = 'block';
+  document.getElementById('header-info').textContent = '- ' + BANK.length + ' questions chargees (' + BANK_VAR_NAME + ')';
+
+  buildFilters();
+  renderList();
+  toast(BANK.length + ' questions chargees.');
+}
+
+function buildFilters() {
+  const sel = document.getElementById('filter-ch');
+  sel.innerHTML = '<option value="">Tous les chapitres</option>';
+  const chs = Array.from(new Set(BANK.map((q) => q.ch))).sort((a, b) => a.localeCompare(b, 'fr'));
+  chs.forEach((c) => {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = c;
+    sel.appendChild(o);
+  });
+}
+
+function renderList() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const filterCh = document.getElementById('filter-ch').value;
+  const filterType = document.getElementById('filter-type').value;
+  const filterFlag = document.getElementById('filter-flag').value;
+
+  const filteredIndexes = [];
+  BANK.forEach((q, i) => {
+    if (filterCh && q.ch !== filterCh) return;
+    if (filterType && q.type !== filterType) return;
+    if (filterFlag === 'flagged' && !flagged.has(i)) return;
+    const qText = String(q.q || '').toLowerCase();
+    const chText = String(q.ch || '').toLowerCase();
+    if (search && !qText.includes(search) && !chText.includes(search)) return;
+    filteredIndexes.push(i);
+  });
+
+  document.getElementById('count-info').textContent = filteredIndexes.length + ' / ' + BANK.length + ' questions';
+
+  const container = document.getElementById('questions-list');
+  container.innerHTML = '';
+
+  filteredIndexes.forEach((i) => {
+    const q = BANK[i];
+    const card = document.createElement('div');
+    card.className = 'qcard' + (flagged.has(i) ? ' flagged' : '');
+    card.id = 'card-' + i;
+
+    const typeClass = { fausse: 'type-fausse', vraie: 'type-vraie', direct: 'type-direct' }[q.type] || 'type-direct';
+    const typeLabel = { fausse: 'FAUSSE', vraie: 'VRAIE', direct: 'DIRECTE' }[q.type] || 'DIRECTE';
+
+    const optsHtml = q.opts.map((o, oi) => {
+      return '<div class="opt-row">' +
+        '<input type="radio" name="correct-' + i + '" value="' + oi + '" ' + (q.a === oi ? 'checked' : '') + ' id="radio-' + i + '-' + oi + '">' +
+        '<input type="text" id="opt-' + i + '-' + oi + '" value="' + escapeHtml(o) + '">' +
+      '</div>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="qcard-header">' +
+        '<span class="ch-tag">' + escapeHtml(q.ch) + '</span>' +
+        '<span class="type-tag ' + typeClass + '">' + typeLabel + '</span>' +
+        '<span class="qtext-preview">' + escapeHtml(q.q) + '</span>' +
+        '<button class="btn-flag ' + (flagged.has(i) ? 'active' : '') + '" onclick="toggleFlag(' + i + ')">' +
+          (flagged.has(i) ? 'Signalee' : 'Signaler') +
+        '</button>' +
+        '<button class="btn-edit" onclick="openEdit(' + i + ')">Modifier</button>' +
+        '<button class="btn-delete" onclick="deleteQ(' + i + ')">Supprimer</button>' +
+      '</div>' +
+      '<div class="edit-form" id="edit-' + i + '">' +
+        '<div class="form-row"><label>Question</label><textarea id="eq-' + i + '" rows="3">' + escapeHtml(q.q) + '</textarea></div>' +
+        '<div class="form-row"><label>Type</label>' +
+          '<select id="et-' + i + '">' +
+            '<option value="fausse" ' + (q.type === 'fausse' ? 'selected' : '') + '>Laquelle est FAUSSE</option>' +
+            '<option value="vraie" ' + (q.type === 'vraie' ? 'selected' : '') + '>Laquelle est VRAIE</option>' +
+            '<option value="direct" ' + (q.type === 'direct' ? 'selected' : '') + '>Question directe</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="form-row"><label>Options (coche = bonne reponse)</label><div class="opts-grid">' + optsHtml + '</div></div>' +
+        '<div class="form-row"><label>Explication</label><textarea id="ee-' + i + '" rows="3">' + escapeHtml(q.e) + '</textarea></div>' +
+        '<div class="form-actions">' +
+          '<button class="btn-save" onclick="saveEdit(' + i + ')">Sauvegarder</button>' +
+          '<button class="btn-cancel" onclick="closeEdit(' + i + ')">Annuler</button>' +
+        '</div>' +
+      '</div>';
+
+    container.appendChild(card);
+  });
+
+  updateFlaggedBanner();
+}
+
+function toggleFlag(i) {
+  if (flagged.has(i)) flagged.delete(i);
+  else flagged.add(i);
+  renderList();
+}
+
+function openEdit(i) {
+  document.querySelectorAll('.edit-form.open').forEach((f) => f.classList.remove('open'));
+  document.querySelectorAll('.qcard.editing').forEach((c) => c.classList.remove('editing'));
+
+  const form = document.getElementById('edit-' + i);
+  const card = document.getElementById('card-' + i);
+  if (form && card) {
+    form.classList.add('open');
+    card.classList.add('editing');
+  }
+}
+
+function closeEdit(i) {
+  const form = document.getElementById('edit-' + i);
+  const card = document.getElementById('card-' + i);
+  if (form && card) {
+    form.classList.remove('open');
+    card.classList.remove('editing');
+  }
+}
+
+function saveEdit(i) {
+  const q = BANK[i];
+  if (!q) return;
+
+  q.q = String(document.getElementById('eq-' + i).value || '').trim();
+  q.type = normalizeType(document.getElementById('et-' + i).value);
+  q.e = String(document.getElementById('ee-' + i).value || '').trim();
+
+  for (let oi = 0; oi < q.opts.length; oi++) {
+    const inp = document.getElementById('opt-' + i + '-' + oi);
+    if (inp) q.opts[oi] = String(inp.value || '').trim();
+  }
+
+  const selected = document.querySelector('input[name="correct-' + i + '"]:checked');
+  if (selected) {
+    const nextA = Number(selected.value);
+    q.a = Number.isFinite(nextA) ? nextA : q.a;
+  }
+
+  flagged.delete(i);
+  closeEdit(i);
+  renderList();
+  toast('Question sauvegardee.');
+}
+
+function deleteQ(i) {
+  if (!confirm('Supprimer cette question ?')) return;
+  BANK.splice(i, 1);
+
+  const nextFlagged = new Set();
+  flagged.forEach((fi) => {
+    if (fi < i) nextFlagged.add(fi);
+    if (fi > i) nextFlagged.add(fi - 1);
+  });
+  flagged = nextFlagged;
+
+  document.getElementById('header-info').textContent = '- ' + BANK.length + ' questions chargees (' + BANK_VAR_NAME + ')';
+  renderList();
+  toast('Question supprimee.');
+}
+
+function updateFlaggedBanner() {
+  const banner = document.getElementById('flagged-banner');
+  const cnt = document.getElementById('flagged-count-text');
+  const preview = document.getElementById('flagged-list-preview');
+  const badge = document.getElementById('flagged-count');
+
+  if (flagged.size > 0) {
+    banner.style.display = 'block';
+    cnt.textContent = String(flagged.size);
+    badge.style.display = 'block';
+    badge.textContent = flagged.size + ' signalee(s)';
+    const list = Array.from(flagged)
+      .slice(0, 3)
+      .map((i) => {
+        const txt = String((BANK[i] && BANK[i].q) || 'Question').slice(0, 50);
+        return txt + (txt.length >= 50 ? '...' : '');
+      })
+      .join(' | ');
+    preview.textContent = list;
+  } else {
+    banner.style.display = 'none';
+    badge.style.display = 'none';
+    preview.textContent = '';
+  }
+}
+
+function exportBank() {
+  const js =
+'// =============================================\n' +
+'// BANQUE MODIFIEE\n' +
+'// ' + BANK.length + ' QCM - Exportee le ' + new Date().toLocaleDateString('fr-FR') + '\n' +
+'// =============================================\n\n' +
+'window.' + BANK_VAR_NAME + ' = ' + JSON.stringify(BANK, null, 2) + ';\n\n' +
+'window.BANK = window.' + BANK_VAR_NAME + ';\n' +
+'console.log("Banque chargee : " + window.' + BANK_VAR_NAME + '.length + " QCM");\n';
+
+  const blob = new Blob([js], { type: 'text/javascript' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'banque_MODIFIEE.js';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Export termine (' + BANK.length + ' questions).');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>

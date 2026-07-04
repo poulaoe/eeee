@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -109,6 +110,25 @@
     
     button.secondary:hover {
       background: #555;
+    }
+
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .button-link:hover {
+      background: #1f8d4f;
     }
     
     .status-badge {
@@ -313,6 +333,7 @@
       <div class="button-group">
         <button onclick="loadFeedback()">🔄 Rafraîchir</button>
         <button class="secondary" onclick="exportData()">📥 Exporter</button>
+        <a class="button-link" href="editor-questions.html" target="_blank" rel="noopener noreferrer">✏️ Éditeur questions</a>
       </div>
     </div>
     
