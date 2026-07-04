@@ -1813,7 +1813,7 @@ function showResults() {
         "qcm_erreurs",
         JSON.stringify(qcmErrors.slice(0, 200)),
       );
-    } catch (e) {}
+    } catch (e) { console.error("saveErrors error:", e); }
   })();
 }
 function toggleR(i) {
