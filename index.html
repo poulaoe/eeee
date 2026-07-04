@@ -130,13 +130,13 @@ body {
 <section class="grid" style="margin-top:12px">
   <a class="card" href="#" onclick="return openAdminWithCode(event)">
     <h2>Admin</h2>
-    <p>Acces protege par code personnel pour gerer les signalements.</p>
-    <span class="badge">Protege</span>
+    <p>Pour modifier les réponses, accès restreint.</p>
+    <span class="badge">Protégé</span>
   </a>
 </section>
 </main>
 <script>
-const ADMIN_FIXED_CODE = 'QCM-ADMIN-2026';
+const ADMIN_FIXED_CODE = '1012'; // Code admin fixe pour l'accès à la page admin
 const ADMIN_SESSION_KEY = 'qcm_admin_auth_v1';
 const ADMIN_SESSION_TTL_MS = 6 * 60 * 60 * 1000;
 
