@@ -1716,6 +1716,96 @@ opts:["La chaleur a accéléré la libération et l'absorption de la morphine, p
 q:"Un médicament a une biodisponibilité de 100% uniquement par voie IV. Pourquoi la voie orale donne-t-elle une biodisponibilité inférieure ?",
 opts:["Les comprimés sont moins bien absorbés car ils sont trop gros pour les villosités", "L'absorption intestinale est incomplète et le médicament subit un premier passage hépatique qui le dégrade", "La voie orale est plus lente mais donne exactement la même quantité finale", "La voie orale est contre-indiquée pour tous les médicaments à marge étroite"], a:1,e:"VOIE ORALE : ABSORPTION INTESTINALE incomplète + PREMIER PASSAGE HÉPATIQUE (le foie dégrade une partie du médicament avant qu'il atteigne la circulation générale) → biodisponibilité < 100%. VOIE IV = 100% car le médicament arrive directement dans la circulation sans passage hépatique préalable."},
 
+{ch:"Ch.2",label:"Lésions Cérébrales Acquises",type:"direct",
+q:"Mme L., 72 ans, hypertendue, se réveille avec un bras droit faible, elle parle mal et cherche ses mots. Ça a duré 20 min puis tout est revenu. TDM normal. Diagnostic ?",
+opts:["AIT dans le territoire carotidien gauche", "Crise d'épilepsie partielle motrice", "Infarctus cérébral sylvien gauche avec lésion visible", "Hypoglycémie sévère avec troubles neurologiques transitoires"],
+a:0,e:"AIT = déficit neurologique TRANSITOIRE < 24h + imagerie NORMALE. Territoire carotidien gauche car : bras droit (moteur) + aphasie (hémisphère gauche dominant). Urgence : risque élevé d'infarctus dans les 90 jours suivants."},
+
+{ch:"Ch.2",label:"Lésions Cérébrales Acquises",type:"direct",
+q:"M. D., 58 ans, fumeur, fibrillation auriculaire connue. Hémiplégie gauche brutale + déviation du regard vers la droite. Quelle artère est atteinte ?",
+opts:["Artère cérébrale antérieure droite : hémiplégie crurale", "Artère cérébrale moyenne droite : hémiplégie facio-brachiale", "Artère cérébrale postérieure droite : hémianopsie", "Artère basilaire : tétraplégie et coma"],
+a:1,e:"Artère MOYENNE DROITE : hémiplégie FACIO-BRACHIALE gauche (controlatérale) + déviation du regard VERS LA LÉSION (droite). La FA est une cause de cardio-embolie → anticoagulation en prévention secondaire."},
+
+{ch:"Ch.2",label:"Lésions Cérébrales Acquises",type:"direct",
+q:"Un lycéen de 17 ans chute de scooter, perd conscience 2 min puis se réveille lucide. 3h plus tard il se plaint de céphalées croissantes et devient somnolent. TDM : lentille biconvexe temporale droite. Quel diagnostic ?",
+opts:["Hématome épidural : intervalle lucide puis dégradation rapide", "Hématome sous-dural chronique par déchirure des veines pont", "Contusion cérébrale diffuse sans lésion focale", "Hémorragie sous-arachnoïdienne par rupture d'anévrisme"],
+a:0,e:"HÉMATOME ÉPIDURAL = lentille BICONVEXE au TDM + INTERVALLE LUCIDE (conscience puis dégradation). Cause : fracture temporale + rupture artère méningée moyenne. URGENCE neurochirurgicale absolue."},
+
+{ch:"Ch.3",label:"Cognitif & Neuropsychologique",type:"direct",
+q:"Un patient post-AVC gauche parle en rafales mais ses phrases sont incompréhensibles (mots inventés). Quand on lui demande de lever le bras, il ne le fait pas. Il n'a pas l'air de comprendre qu'il a un problème. Quelle aphasie ?",
+opts:["Aphasie nominale : seule la dénomination est atteinte", "Aphasie de Broca : émission non fluide + compréhension OK", "Aphasie de conduction : répétition impossible seule", "Aphasie de Wernicke : émission fluide + compréhension altérée"],
+a:3,e:"WERNICKE = émission FLUIDE + paraphasique (jargon) + compréhension ALTÉRÉE (n'exécute pas les ordres). Le patient ne réalise pas son trouble = anosognosie associée fréquente. Lésion temporal supérieur gauche."},
+
+{ch:"Ch.3",label:"Cognitif & Neuropsychologique",type:"direct",
+q:"En rééducation, un patient hémiparétique gauche ne tourne jamais la tête à gauche, laisse la moitié gauche de son plateau repas, et dit qu'il va très bien. Quelle association de syndromes ?",
+opts:["Négligence spatiale gauche + anosognosie", "Amnésie antérograde + syndrome frontal", "Agnosie visuelle + prosopagnosie", "Aphasie globale + apraxie idéomotrice"],
+a:0,e:"NÉGLIGENCE SPATIALE = ignore l'espace gauche (ne regarde jamais à gauche, laisse la nourriture côté gauche). ANOSOGNOSIE = ne reconnaît pas son propre déficit (dit qu'il va bien). Les deux = lésion hémisphère DROIT non dominant."},
+
+{ch:"Ch.4",label:"Tonus & Mouvement",type:"direct",
+q:"Un patient SEP présente une raideur à la mobilisation passive du membre inférieur. Cette raideur augmente nettement quand vous mobilisez vite, disparaît quand vous mobilisez lentement. C'est :",
+opts:["Spasticité : hypertonie pyramidale vitesse-dépendante", "Hypotonie : résistance diminuée à la mobilisation", "Contracture musculaire : raideur mécanique permanente", "Rigidité en roue dentée : résistance constante quelle que soit la vitesse"],
+a:0,e:"SPASTICITÉ = VITESSE-DÉPENDANTE : résistance augmente avec la vitesse de mobilisation. Signe de la LAME DE CANIF (cède brusquement). Cause pyramidale (1er MN). À distinguer de la RIGIDITÉ extrapyramidale (constante, indépendante de la vitesse, roue dentée)."},
+
+{ch:"Ch.4",label:"Tonus & Mouvement",type:"direct",
+q:"Un homme de 45 ans présente depuis 6 mois une faiblesse progressive des 4 membres. À l'examen : membre supérieur droit spastique + Babinski + MAIS fasciculations visibles aux mollets + amyotrophie des mains. Quel diagnostic ?",
+opts:["SGB : polyneuropathie ascendante avec aréflexie", "SEP : démyélinisation du SNC avec atteinte pyramidale", "Myopathie de Duchenne : atteinte musculaire proximale", "SLA : atteinte du 1er ET 2e motoneurone simultanément"],
+a:3,e:"SLA = SIGNES MIXTES : 1er MN (spasticité, Babinski) + 2e MN (fasciculations, amyotrophie). C'est la combinaison unique qui oriente vers la SLA. Pronostic sombre : évolution vers paralysie respiratoire."},
+
+{ch:"Ch.6",label:"Maladie de Parkinson",type:"direct",
+q:"M. K., 62 ans, a perdu l'odorat il y a 5 ans, souffre de constipation chronique et son épouse dit qu'il 'agit ses rêves' la nuit (crie, bouge les bras). Pas de tremblement pour l'instant. Qu'est-ce qui se passe ?",
+opts:["Démence à corps de Lewy avec hallucinations nocturnes", "Syndrome dépressif sévère avec plaintes somatiques multiples", "Phase prémotrice de Parkinson (symptômes non moteurs précoces)", "Maladie d'Alzheimer débutante avec troubles du comportement"],
+   a:2,e:"PHASE PRÉMOTRICE de Parkinson : ANOSMIE + CONSTIPATION + troubles du sommeil REM (agir ses rêves = REM sleep behavior disorder) peuvent précéder les signes moteurs de plusieurs années. Stades 1-2 de Braak."},
+
+{ch:"Ch.6",label:"Maladie de Parkinson",type:"direct",
+q:"Un patient Parkinson sous lévodopa depuis 8 ans. Certaines heures il marche bien, d'autres heures il est complètement figé, incapable de se lever. Ce phénomène s'appelle :",
+opts:["Freezing isolé : blocage uniquement à la marche", "Parkinsonisme pharmacologique : accumulation de lévodopa", "Phénomène d'Uhthoff : aggravation par la chaleur", "Phénomènes ON-OFF : liés à la courte demi-vie de la lévodopa"],
+a:3,e:"PHÉNOMÈNES ON-OFF : complications tardives de la lévodopa. ON = médicament efficace → marche. OFF = médicament insuffisant → figé. Lié à la courte demi-vie de la lévodopa et à la perte des neurones dopaminergiques qui servaient de tampon."},
+
+{ch:"Ch.7",label:"Lésion Médullaire",type:"direct",
+q:"M. T., C6 tétraplégique depuis 3 semaines. Soudainement : céphalées en marteau, TA à 210/120, sueurs profuses au-dessus de C6, peau froide en dessous. Son infirmière vient de le mettre au lit après 4h en fauteuil. Que faire EN URGENCE ?",
+opts:["Appeler le médecin pour prescrire des antihypertenseurs", "Vérifier et vider la sonde urinaire ou décathétériser si globe", "Donner de la lévodopa pour contrôler la rigidité", "Allonger le patient et surélever les membres inférieurs"],
+a:1,e:"DYSRÉFLEXIE AUTONOME = urgence. Cause probable : GLOBE VÉSICAL (4h en fauteuil sans vider la sonde). 1er geste = supprimer le stimulus déclencheur : vider la vessie EN URGENCE. La TA redescend quasi immédiatement. Mettre aussi le patient en position assise."},
+
+{ch:"Ch.7",label:"Lésion Médullaire",type:"direct",
+q:"Accident de plongeon. Patient examiné : perd tout aux membres supérieurs (force + sensibilité), les membres inférieurs sont presque normaux. La sensibilité péri-anale est conservée. Quel syndrome ?",
+opts:["Syndrome centromédullaire : MS > MI avec préservation sacrée", "Syndrome médullaire complet : perte totale sous la lésion", "Syndrome médullaire antérieur : perte motrice + thermoalgésique", "Brown-Séquard : hémisection avec déficits croisés"],
+a:0,e:"SYNDROME CENTROMÉDULLAIRE = le + fréquent. Hyperextension cervicale → MS >> MI atteints (fibres MS au centre de la moelle). PRÉSERVATION SACRÉE (péri-anal conservé) = lésion INCOMPLÈTE. Bon pronostic de récupération surtout chez le jeune."},
+
+{ch:"Ch.12",label:"Guillain-Barré (SGB)",type:"direct",
+q:"Jeune femme 25 ans. Il y a 15 jours : diarrhée à Campylobacter. Depuis 5 jours : fourmillements des pieds remontant aux genoux, puis faiblesse des jambes. Aujourd'hui : ne peut plus marcher, réflexes abolis partout. Sa capacité vitale est à 1,8L. Priorité ?",
+opts:["Surveiller la capacité vitale : risque de paralysie respiratoire", "Faire une IRM médullaire en urgence pour exclure une myélite", "Prescrire des corticoïdes IV pour stopper la progression", "Commencer immédiatement la rééducation à la marche"],
+a:0,e:"SGB = risque VITAL = paralysie respiratoire. Capacité vitale < 20 mL/kg ou < 1,5L → indication d'intubation. SURVEILLER la CV est la PRIORITÉ absolue. Les corticoïdes sont CONTRE-INDIQUÉS dans le SGB (aggravent le pronostic)."},
+
+{ch:"Ch.13",label:"Patient Gériatrique",type:"direct",
+q:"Mme B., 83 ans, vit seule, autonome. Hospitalisée lundi pour fracture du col. Mardi soir : agitée, parle à des gens absents, ne reconnaît plus ses enfants. Mercredi matin : calme, reconnaît tout le monde. Diagnostic ?",
+opts:["Maladie d'Alzheimer débutante révélée par le stress de l'hospitalisation", "Démence vasculaire avec évolution en marches d'escalier", "Délirium post-opératoire : confusionnel aigu fluctuant réversible", "Accident vasculaire cérébral survenu pendant l'opération"],
+a:2,e:"DÉLIRIUM = confusion AIGUË + FLUCTUANTE (agitation nocturne, lucidité diurne) + RÉVERSIBLE. Facteurs déclenchants : chirurgie, douleur, médicaments, désorientation spatiale. ≠ Alzheimer (chronique). Traitement = traiter la cause + environnement sécurisant."},
+
+{ch:"Ch.14",label:"Démences & Alzheimer",type:"direct",
+q:"M. P., 74 ans. Sa femme dit qu'il répète les mêmes questions 5x par jour depuis 1 an, a oublié leur anniversaire de mariage, mais gère encore ses courses et conduit. MMSE = 23/30. Diagnostic probable ?",
+opts:["Stade léger d'Alzheimer ou détérioration cognitive légère", "Délirium chronique par cause métabolique non traitée", "Dépression masquée par des troubles mnésiques fonctionnels", "Démence sévère nécessitant une institutionnalisation"],
+a:0,e:"DCL ou ALZHEIMER LÉGER : perte mémoire épisodique (répétitions, oublis récents) + AVQ encore PRÉSERVÉES (conduit, courses) + MMSE entre 20-26. Règle des tiers : 1/3 évolue vers démence, 1/3 stable, 1/3 s'améliore. Bilan complet nécessaire."},
+
+{ch:"T.11",label:"Sclérose en Plaques",type:"direct",
+q:"Femme 28 ans. Perd la vision de l'œil gauche progressivement en 3 jours avec douleur quand elle bouge l'œil. Récupération en 3 semaines. 6 mois plus tard : engourdissements d'un membre. IRM : lésions multiples. Diagnostic ?",
+opts:["Neuromyélite optique : atteinte sévère du nerf optique", "Névrite optique isolée sans risque d'évolution", "SEP : 2 épisodes séparés dans le temps et l'espace", "Migraine ophtalmique avec aura visuelle répétée"],
+a:2,e:"SEP = dissémination dans le TEMPS (2 épisodes : névrite optique + engourdissements) et l'ESPACE (cerveau + moelle + nerf optique). La névrite optique rétrobulbaire = 1ère manifestation chez 36% des patients SEP."},
+
+{ch:"T.11",label:"Sclérose en Plaques",type:"direct",
+q:"Un patient SEP appelle son kiné : depuis hier il voit flou et sa jambe est plus faible. Il vient de passer une heure au soleil à 35°C. Après 2h en intérieur climatisé, il va mieux. C'est :",
+opts:["Une nouvelle poussée : il faut prescrire des corticoïdes IV", "Le phénomène d'Uhthoff : aggravation réversible par la chaleur", "Une dysréflexie autonome par atteinte médullaire", "Une névrite optique aiguë nécessitant une IRM urgente"],
+a:1,e:"UHTHOFF = aggravation TRANSITOIRE par la CHALEUR, disparaît au refroidissement. Ce N'est PAS une poussée (pas de nouvelle lésion). Le kiné doit éviter la balnéothérapie chaude, les environnements chauds. Séances plutôt le matin, salle fraîche."},
+
+{ch:"T.19",label:"Maladies Neuromusculaires Pédiatriques",type:"direct",
+q:"Garçon de 6 ans. Marche sur la pointe des pieds, tombe souvent, a du mal à monter les escaliers. Pour se lever du sol, il met ses mains sur ses genoux puis 'grimpe' le long de ses jambes. Les mollets sont gros mais faibles. CPK = 15x la normale. Diagnostic ?",
+opts:["Myopathie de Duchenne : signe de Gowers + pseudohypertrophie", "Amyotrophie spinale AME type III", "Paralysie cérébrale infantile forme spastique", "Myasthénie gravis : faiblesse fluctuante améliorée au repos"],
+a:0,e:"DUCHENNE = garçon + SIGNE DE GOWERS (grimpe sur ses jambes) + PSEUDOHYPERTROPHIE des mollets (graisse + fibrose) + CPK très élevées (> 10x) + faiblesse PROXIMALE progressive. Gène DYSTROPHINE, chromosome X."},
+
+{ch:"T.19",label:"Maladies Neuromusculaires Pédiatriques",type:"direct",
+q:"Étudiante de 19 ans. Le soir en cours elle ne voit plus bien (diplopie) et sa paupière droite tombe. Le matin tout va bien. Ses symptômes varient selon les jours et les heures. Diagnostic ?",
+opts:["Syndrome de Horner : ptôsis + myosis + énophtalmie", "SEP : névrite optique avec atteinte oculomotrice", "Myasthénie gravis : ptôsis et diplopie fluctuants aggravés le soir", "Migraine ophtalmique avec aura oculomotrice"],
+a:2,e:"MYASTHÉNIE GRAVIS = ptôsis + diplopie FLUCTUANTS, aggravés en FIN DE JOURNÉE et à l'effort, améliorés le matin au repos. Anticorps anti-récepteurs ACh. ≠ Horner (ptôsis + myosis + énophtalmie, pas de diplopie). ≠ SEP (pas fluctuation horaire)."}
+
 
 ];
 window.QCPATHO_BANK = [
