@@ -571,7 +571,7 @@ function reportQuestion(questionIndex, description) {
     date: buildResultTimestamp(),
     subject: SUBJECT_NAME,
     user: currentUser || "Invité",
-    question: q.q.substring(0, 100),
+    question: String(q.q || "").slice(0, 500),
     chapter: q.ch,
     description: description || "",
     type: "report",

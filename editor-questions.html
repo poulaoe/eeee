@@ -210,6 +210,18 @@ function normalizeText(v) {
   return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+function normalizeForMatch(v) {
+  return normalizeText(v)
+    .replace(/[éèêë]/g, 'e')
+    .replace(/[àâ]/g, 'a')
+    .replace(/[îï]/g, 'i')
+    .replace(/[ôö]/g, 'o')
+    .replace(/[ùûü]/g, 'u')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function normalizeSubjectKey(v) {
   const s = normalizeText(v)
     .replace(/[éèêë]/g, 'e')
@@ -287,7 +299,7 @@ function applyReportContextToFilters() {
   const chapterSelect = document.getElementById('filter-ch');
 
   if (searchInput && REPORT_CONTEXT.question) {
-    searchInput.value = REPORT_CONTEXT.question.slice(0, 140);
+    searchInput.value = REPORT_CONTEXT.question.slice(0, 70);
   }
   if (chapterSelect && REPORT_CONTEXT.chapter) {
     const exists = Array.from(chapterSelect.options).some((o) => o.value === REPORT_CONTEXT.chapter);
@@ -297,18 +309,41 @@ function applyReportContextToFilters() {
 
 function findBestMatchingQuestionIndex() {
   if (!REPORT_CONTEXT || !REPORT_CONTEXT.question) return -1;
-  const target = normalizeText(REPORT_CONTEXT.question);
+  const target = normalizeForMatch(REPORT_CONTEXT.question);
   if (!target) return -1;
+  const targetChapter = normalizeForMatch(REPORT_CONTEXT.chapter || '');
 
-  let exact = -1;
-  let partial = -1;
+  var bestScore = -1;
+  var bestIndex = -1;
+
   for (let i = 0; i < BANK.length; i++) {
-    const q = normalizeText(BANK[i] && BANK[i].q);
+    const item = BANK[i] || {};
+    const q = normalizeForMatch(item.q);
     if (!q) continue;
-    if (q === target) { exact = i; break; }
-    if (partial === -1 && (q.includes(target.slice(0, 40)) || target.includes(q.slice(0, 40)))) partial = i;
+
+    let score = 0;
+    if (q === target) score += 100;
+    if (q.startsWith(target) || target.startsWith(q)) score += 60;
+    if (q.includes(target.slice(0, 50)) || target.includes(q.slice(0, 50))) score += 40;
+
+    const chapter = normalizeForMatch(item.ch || '');
+    if (targetChapter && chapter && chapter === targetChapter) score += 20;
+
+    // Bonus simple basé sur les mots partagés.
+    const words = target.split(' ').filter(Boolean);
+    let common = 0;
+    for (let w = 0; w < words.length; w++) {
+      if (words[w].length > 3 && q.indexOf(words[w]) !== -1) common++;
+    }
+    score += Math.min(common, 10);
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestIndex = i;
+    }
   }
-  return exact !== -1 ? exact : partial;
+
+  return bestScore >= 25 ? bestIndex : -1;
 }
 
 function focusBestMatchingQuestion() {
@@ -319,6 +354,14 @@ function focusBestMatchingQuestion() {
     }
     return;
   }
+
+  const match = BANK[idx] || {};
+  const chapterSelect = document.getElementById('filter-ch');
+  const searchInput = document.getElementById('search-input');
+  if (chapterSelect && match.ch) chapterSelect.value = match.ch;
+  if (searchInput && match.q) searchInput.value = String(match.q).slice(0, 70);
+  renderList();
+
   openEdit(idx);
   const card = document.getElementById('card-' + idx);
   if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
