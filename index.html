@@ -32,6 +32,20 @@ body {
   background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); transition: background .15s, transform .15s; }
 .hero .quick a:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
 .hero .quick a.hot { background: linear-gradient(135deg,#7c5cff,#5b8cff); border-color: transparent; box-shadow:0 8px 24px rgba(124,92,255,.45); }
+.acct{position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;
+  padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .15s}
+.acct:hover{background:rgba(255,255,255,.16)}
+.acct.on{background:linear-gradient(135deg,#7c5cff,#5b8cff);border-color:transparent}
+.hero p{padding-right:150px}
+#acct-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#acct-modal .box{background:#141b33;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;width:100%;max-width:380px}
+#acct-modal h3{margin-bottom:4px}#acct-modal .sub{color:#aab5d8;font-size:.85rem;margin-bottom:14px}
+#acct-modal label{display:block;font-size:.82rem;color:#c3cbe6;margin:10px 0 4px}
+#acct-modal input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0b1020;color:#fff;font:inherit}
+#acct-modal .row{display:flex;gap:8px;margin-top:16px}#acct-modal .row button{flex:1;padding:11px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff}
+#acct-modal .row .pri{background:linear-gradient(135deg,#7c5cff,#5b8cff);border-color:transparent}
+#acct-modal .msg{min-height:18px;margin-top:10px;font-size:.85rem;color:#fca5a5}
+@media (max-width:620px){.acct{position:static;margin-top:16px}.hero p{padding-right:0}}
 .section-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: #8f9bc7; font-weight: 800; margin: 6px 4px 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
 .card {
@@ -60,11 +74,7 @@ body {
     <section class="hero">
       <h1>Banque QCM</h1>
       <p>Choisis une matière pour lancer un partiel. Tes erreurs et tes scores sont gardés pour chaque matière. S'il y a une erreur dans une question, dis-le moi !</p>
-      <div class="quick">
-        <a class="hot" href="marche-video.html">🎥 Marche patho en vidéo</a>
-        <a href="Erreur.html">❌ Mes erreurs</a>
-        <a href="classement.html">🏆 Classement</a>
-      </div>
+      <button class="acct" id="acct-btn" type="button">👤 Se connecter</button>
     </section>
     <div class="section-title">Matières</div>
     <section class="grid">
@@ -87,6 +97,36 @@ body {
       <a class="card admin" href="#" onclick="return openAdminWithCode(event)" style="--c:#94a3b8"><span class="ico">🔒</span><span><h2>Admin</h2><p>Pour modifier les réponses, accès restreint.</p><span class="badge">Protégé</span></span></a>
     </section>
 </main>
+<div id="acct-modal"><div class="box" id="acct-box"></div></div>
+<script>
+(function(){
+  var K='qcm_local_accounts_v1',S='qcm_signed_user';
+  function accs(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
+  function me(){var u=(localStorage.getItem(S)||'').trim();return u&&accs()[u]?u:''}
+  var btn=document.getElementById('acct-btn'),m=document.getElementById('acct-modal'),box=document.getElementById('acct-box');
+  function paint(){var u=me();btn.textContent=u?'👤 '+u:'👤 Se connecter';btn.classList.toggle('on',!!u)}
+  function open(){var u=me();
+    if(u){var h=(accs()[u].history||[]).slice(0,5);
+      box.innerHTML='<h3>👤 '+u.replace(/</g,'&lt;')+'</h3><div class="sub">Connecté sur cet appareil.</div>'+
+        (h.length?'<div class="sub">Derniers résultats :<br>'+h.map(function(r){return '• '+String(r.subject||'')+' : '+r.score+'/'+r.max+' ('+r.pct+' %)'}).join('<br>')+'</div>':'')+
+        '<div class="row"><button id="a-x">Fermer</button><button class="pri" id="a-out">Se déconnecter</button></div>';
+      document.getElementById('a-out').onclick=function(){localStorage.removeItem(S);m.style.display='none';paint()};
+    }else{
+      box.innerHTML='<h3>Mon compte</h3><div class="sub">Pour garder tes scores et apparaître dans le classement.</div>'+
+        '<label>Nom d\'utilisateur</label><input id="a-u" maxlength="30" placeholder="ex : paul" autocomplete="username">'+
+        '<label>Code PIN (4 à 8 chiffres)</label><input id="a-p" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="current-password">'+
+        '<div class="msg" id="a-m"></div><div class="row"><button id="a-c">Créer un compte</button><button class="pri" id="a-l">Se connecter</button></div>';
+      function vals(){return [(document.getElementById('a-u').value||'').trim().toLowerCase().slice(0,30),(document.getElementById('a-p').value||'').trim()]}
+      function msg(t){document.getElementById('a-m').textContent=t}
+      document.getElementById('a-l').onclick=function(){var v=vals(),a=accs();if(!a[v[0]])return msg('Compte introuvable.');if(a[v[0]].pin!==v[1])return msg('PIN incorrect.');localStorage.setItem(S,v[0]);m.style.display='none';paint()};
+      document.getElementById('a-c').onclick=function(){var v=vals(),a=accs();if(!v[0])return msg('Choisis un nom.');if(!/^\d{4,8}$/.test(v[1]))return msg('Le PIN doit avoir 4 à 8 chiffres.');if(a[v[0]])return msg('Ce compte existe déjà : clique sur Se connecter.');a[v[0]]={pin:v[1],history:[]};localStorage.setItem(K,JSON.stringify(a));localStorage.setItem(S,v[0]);m.style.display='none';paint()};
+    }
+    var x=document.getElementById('a-x');if(x)x.onclick=function(){m.style.display='none'};
+    m.style.display='flex';var f=document.getElementById('a-u');if(f)f.focus()}
+  btn.onclick=open;m.onclick=function(e){if(e.target===m)m.style.display='none'};paint();
+})();
+</script>
+
 <script>
 const ADMIN_FIXED_CODE = '1012'; // Code admin fixe pour l'accès à la page admin
 const ADMIN_SESSION_KEY = 'qcm_admin_auth_v1';
