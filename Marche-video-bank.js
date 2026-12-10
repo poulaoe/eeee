@@ -7,7 +7,29 @@ window.MARCHE_VIDEO_BANK = [
   "url": "https://www.youtube.com/watch?v=IV_IsstW-gA",
   "questions": [
    {
+    "q": "Quelle altération observez-vous dans la cheville gauche pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans la cheville gauche pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans la cheville gauche pendant la phase OF dans le plan sagittal ?",
     "o": [
      "FP exagérée (la pointe du pied tombe)",
      "FD exagérée",
@@ -95,6 +117,17 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "Quelle altération observez-vous dans le bassin pendant la phase OF dans le plan frontal ?",
+    "o": [
+     "Pelvic hike (le bassin monte du côté qui oscille)",
+     "Chute CL",
+     "Rotation antérieure",
+     "Aucune"
+    ],
+    "e": "Affiche : pelvic hike · OI OM OF → aide à lever le pied.",
+    "src": "mg"
+   },
+   {
     "q": "Quel(s) mécanisme(s) de substitution utilise-t-il pour éviter de traîner la pointe du pied en OM ?",
     "o": [
      "Pelvic hike (le bassin monte du côté qui oscille)",
@@ -135,7 +168,29 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OF dans le plan sagittal ?",
     "o": [
      "FP exagérée (la pointe du pied tombe)",
      "FD exagérée",
@@ -223,6 +278,17 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "Quelle altération observez-vous dans le genou du côté atteint pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "Flexion insuffisante (le genou ne plie pas)",
+     "Flexion exagérée",
+     "Hyperextension",
+     "Aucune"
+    ],
+    "e": "Affiche : genou ne plie pas · AI PO OI OM → pied qui traîne.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans le bassin pendant la phase d'appui dans le plan transversal ?",
     "o": [
      "Rotation diminuée",
@@ -267,6 +333,17 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "Quelle altération observez-vous dans le bassin pendant la phase OF dans le plan frontal ?",
+    "o": [
+     "Pelvic hike (le bassin monte du côté qui oscille)",
+     "Chute CL",
+     "Rotation antérieure",
+     "Aucune"
+    ],
+    "e": "Affiche : pelvic hike · OI OM OF → aide à lever le pied.",
+    "src": "mg"
+   },
+   {
     "q": "Quel(s) mécanisme(s) de substitution utilise-t-il pour éviter de traîner la pointe du pied en OM ?",
     "o": [
      "Pelvic hike (le bassin monte du côté qui oscille)",
@@ -296,7 +373,29 @@ window.MARCHE_VIDEO_BANK = [
   "url": "https://www.youtube.com/watch?v=khuHQ-Nx5bM",
   "questions": [
    {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OF dans le plan sagittal ?",
     "o": [
      "FP exagérée (la pointe du pied tombe)",
      "FD exagérée",
@@ -413,7 +512,29 @@ window.MARCHE_VIDEO_BANK = [
   "url": "https://www.youtube.com/watch?v=0CdEPm-VYwA",
   "questions": [
    {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans la cheville du côté atteint pendant la phase OF dans le plan sagittal ?",
     "o": [
      "FP exagérée (la pointe du pied tombe)",
      "FD exagérée",
@@ -676,7 +797,29 @@ window.MARCHE_VIDEO_BANK = [
   "url": "https://www.youtube.com/watch?v=O1QibgYaKbY",
   "questions": [
    {
+    "q": "Quelle altération observez-vous dans la cheville pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
     "q": "Quelle altération observez-vous dans la cheville pendant la phase OM dans le plan sagittal ?",
+    "o": [
+     "FP exagérée (la pointe du pied tombe)",
+     "FD exagérée",
+     "Inversion exagérée",
+     "Aucune"
+    ],
+    "e": "Affiche : FP exagérée → spasticité FP, prétibiaux faibles.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans la cheville pendant la phase OF dans le plan sagittal ?",
     "o": [
      "FP exagérée (la pointe du pied tombe)",
      "FD exagérée",
@@ -1078,6 +1221,17 @@ window.MARCHE_VIDEO_BANK = [
    },
    {
     "q": "Quelle altération observez-vous dans le genou pendant la phase OI dans le plan sagittal ?",
+    "o": [
+     "Flexion insuffisante (le genou ne plie pas)",
+     "Flexion exagérée",
+     "Hyperextension",
+     "Aucune"
+    ],
+    "e": "Affiche : genou ne plie pas · AI PO OI OM → pied qui traîne.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans le genou pendant la phase OM dans le plan sagittal ?",
     "o": [
      "Flexion insuffisante (le genou ne plie pas)",
      "Flexion exagérée",
@@ -1712,6 +1866,17 @@ window.MARCHE_VIDEO_BANK = [
    },
    {
     "q": "Quelle altération observez-vous dans le bassin pendant la phase OM dans le plan frontal ?",
+    "o": [
+     "Pelvic hike (le bassin monte du côté qui oscille)",
+     "Chute CL",
+     "Rotation antérieure",
+     "Aucune"
+    ],
+    "e": "Affiche : pelvic hike · OI OM OF → aide à lever le pied.",
+    "src": "mg"
+   },
+   {
+    "q": "Quelle altération observez-vous dans le bassin pendant la phase OF dans le plan frontal ?",
     "o": [
      "Pelvic hike (le bassin monte du côté qui oscille)",
      "Chute CL",
