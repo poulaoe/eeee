@@ -50,7 +50,7 @@ button:disabled{opacity:.35;cursor:default}
 <div style="text-align:center;margin:14px 0"><button id="fin" class="fin">✅ Terminer et corriger</button></div>
 <div id="res"></div>
 </div>
-<script src="Marche-video-bank.js?v=4"></script>
+<script src="Marche-video-bank.js?v=5"></script>
 <script>
 {
 const BANK=window.MARCHE_VIDEO_BANK||[],L='ABCD',$=id=>document.getElementById(id);
@@ -58,7 +58,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;const LIM=40*60;
 function draw(){
-  const big=BANK.filter(b=>b.questions.length>=20);const pool=EXAM?(big.length?sh(big):BANK.slice().sort((a,b)=>b.questions.length-a.questions.length)).slice(0,1):sh(BANK).slice(0,+$('nb').value);
+  const big=BANK.filter(b=>b.questions.length>=20);let last='';try{last=localStorage.getItem('mvExamLast')||''}catch(_){}const fresh=big.filter(b=>b.video!==last);const pool=EXAM?(fresh.length?sh(fresh):big.length?sh(big):BANK.slice().sort((a,b)=>b.questions.length-a.questions.length)).slice(0,1):sh(BANK).slice(0,+$('nb').value);if(EXAM&&pool[0])try{localStorage.setItem('mvExamLast',pool[0].video)}catch(_){}
   const pick=s=>EXAM?sh(s.questions.map((q,i)=>i)).slice(0,20).sort((a,b)=>a-b).map(i=>s.questions[i]):s.questions;
   P=pool.map(s=>({s,qs:pick(s).map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
   let n=0;P.forEach(p=>p.qs.forEach(x=>x.n=n++));
