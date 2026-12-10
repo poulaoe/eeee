@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marche pathologique : entraînement vidéo</title>
+<style>
+:root{--bg:#1a1a2e;--ink:#e8e8f0;--mute:#9fb0c8;--line:#2d2d50;--acc:#e74c3c;--ok:#2ecc71;--ko:#e74c3c;--panel:#16213e}
+.op.sel{border-color:#3498db!important;color:#fff!important;background:rgba(52,152,219,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0 6px}.sub{color:var(--mute);margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+button,select{background:#0f3460!important;font:600 16px system-ui;padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.tm{font:700 18px ui-monospace,monospace;min-width:64px}.grow{flex:1}
+.suj{border:2px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.suj h2{font-size:19px;margin:0 0 10px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{font-size:14px;color:var(--mute);margin:6px 0 4px}.alt a{color:var(--acc)}
+.q{border-top:1px solid var(--line);padding:12px 0 4px}
+.qt{font-weight:650;margin-bottom:6px}
+.op{display:block;width:100%;text-align:left;margin:6px 0;font-weight:400}
+.op.sel{border:3px solid var(--acc);color:var(--acc);font-weight:700}
+.op.ok{border:3px solid var(--ok);color:var(--ok);font-weight:700}
+.op.ko{border:3px solid var(--ko);color:var(--ko);text-decoration:line-through}
+.clr{font-size:13px;padding:6px 10px;min-height:0;color:var(--mute)}
+.ex{margin:8px 0;padding:8px 10px;border-left:4px solid var(--acc);color:var(--mute)}
+.skip{opacity:.45}
+#res textarea{width:100%;min-height:160px;font:14px ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.score{font-size:22px;font-weight:800;margin:10px 0 4px}
+</style></head><body><div class="wrap">
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
+<h1>🎥 Marche pathologique : vidéos</h1>
+<p class="sub">Regarde le patient, puis réponds avec ton affiche : Où → Quand → Pourquoi. Le son est coupé au départ. Vidéos : Mission Gait (vrais patients).</p>
+<div class="bar"><span class="tm" id="tm">00:00</span><button id="go">▶ Start</button>
+<label>Questions <select id="nb"><option>10</option><option selected>12</option><option>20</option><option>30</option><option value="999">Toutes</option></select></label>
+<span class="grow"></span><span id="cnt"></span></div>
+<div id="list"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button id="fin" style="border:2px solid var(--acc)">✔ Terminer et corriger</button><button id="re">↺ Nouveau tirage</button><button id="cp" hidden>📋 Copier mes résultats</button></div>
+<div id="res"></div>
+</div>
+<script src="Marche-video-bank.js"></script>
+<script>
+{
+const BANK=window.MARCHE_VIDEO_BANK||[];
+const $=id=>document.getElementById(id), L='ABCD';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let items=[],ans={},done=false,sec=0,run=false,iv=null,txt='';
+function draw(){
+  const want=+$('nb').value;items=[];let left=want;
+  for(const s of sh(BANK)){if(left<=0)break;const qs=sh(s.questions).slice(0,Math.min(left,4));left-=qs.length;items.push({s,qs:qs.map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))})}
+  ans={};done=false;$('res').innerHTML='';$('cp').hidden=true;let n=0;
+  $('list').innerHTML=items.map((it,si)=>'<div class="suj"><h2>SUJET '+(si+1)+' : '+esc(it.s.sujet)+'</h2>'+
+   '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(it.s.video)+'?mute=1&rel=0&playsinline=1" title="Vidéo du sujet '+(si+1)+'" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'+
+   '<div class="alt">La vidéo ne s\'affiche pas ? <a href="'+esc(it.s.url)+'" target="_blank" rel="noopener">Ouvrir sur YouTube</a> (baisse le son).</div>'+
+   it.qs.map(x=>{const id=n++;x.id=id;return '<div class="q" id="q'+id+'"><div class="qt">'+(id+1)+'. '+esc(x.q.q)+'</div>'+x.o.map((o,m)=>'<button class="op" data-n="'+id+'" data-m="'+m+'">'+L[m]+'. '+esc(o.t)+'</button>').join('')+'<button class="clr" data-c="'+id+'">Effacer</button><div class="exw"></div></div>'}).join('')+'</div>').join('');
+  upd();
+}
+const all=()=>items.flatMap(it=>it.qs.map(x=>({x,s:it.s})));
+function upd(){$('cnt').textContent=Object.keys(ans).length+' / '+all().length+' répondues'}
+function tick(){sec++;$('tm').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+$('go').onclick=()=>{run=!run;if(run){iv=setInterval(tick,1000);$('go').textContent='⏸ Pause'}else{clearInterval(iv);$('go').textContent='▶ Start'}};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;
+  if(b.dataset.c!=null){const n=+b.dataset.c;delete ans[n];$('q'+n).querySelectorAll('.op').forEach(x=>x.classList.remove('sel'));upd();return}
+  if(b.dataset.n==null)return;const n=+b.dataset.n,m=+b.dataset.m;ans[n]=m;$('q'+n).querySelectorAll('.op').forEach((x,k)=>x.classList.toggle('sel',k===m));upd()});
+$('fin').onclick=()=>{if(done)return;done=true;if(run)$('go').click();let ok=0,nb=0;const lines=[];
+  all().forEach(({x,s})=>{const el=$('q'+x.id),a=ans[x.id];if(a==null){el.classList.add('skip');return}nb++;
+    const good=x.o.findIndex(o=>o.k===0);el.querySelectorAll('.op').forEach((b,k)=>{b.classList.remove('sel');if(k===good)b.classList.add('ok');else if(k===a)b.classList.add('ko')});
+    const r=a===good;if(r)ok++;el.querySelector('.exw').innerHTML='<div class="ex">'+(r?'✅ ':'❌ ')+esc(x.q.e)+(x.q.src==='mg'?' (étiquette officielle Mission Gait)':'')+'</div>';
+    lines.push((x.id+1)+' ('+s.sujet+') '+(r?'correct':'faux, j\'ai répondu : '+x.o[a].t+' / bonne réponse : '+x.o[good].t))});
+  txt='Résultats Marche patho vidéo : '+ok+' sur '+nb+' répondues ('+(nb?Math.round(ok/nb*100):0)+' %), temps '+$('tm').textContent+'.\n'+lines.join('\n');
+  $('res').innerHTML='<div class="score">'+ok+' / '+nb+' répondues</div><textarea readonly id="tx"></textarea>';$('tx').value=txt;$('cp').hidden=false;$('res').scrollIntoView({behavior:'smooth'})};
+$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
+$('re').onclick=()=>{if(run)$('go').click();sec=0;$('tm').textContent='00:00';$('cp').textContent='📋 Copier mes résultats';draw();scrollTo(0,0)};
+$('nb').onchange=()=>$('re').click();
+draw();
+}
+</script></body></html>
