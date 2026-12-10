@@ -7,138 +7,85 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter", "SF Pro Display", -apple-system, "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #1f2f55 0%, #151b36 45%, #10142a 100%);
-  color: #e9eefb;
-  padding: 28px 18px;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,.28), transparent 60%),
+    radial-gradient(800px 500px at 110% 10%, rgba(0,200,170,.18), transparent 60%),
+    #0b1020;
+  color: #eef2ff;
+  padding: 32px 18px 48px;
 }
-.wrap { max-width: 980px; margin: 0 auto; }
+.wrap { max-width: 1040px; margin: 0 auto; }
 .hero {
-  background: rgba(12, 24, 54, 0.78);
-  border: 1px solid #2a3a66;
-  border-radius: 18px;
-  padding: 26px;
-  margin-bottom: 18px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,200,170,.12));
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 24px; padding: 30px 28px; margin-bottom: 26px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
 }
-.hero h1 { font-size: 1.55rem; color: #ff6b57; margin-bottom: 8px; }
-.hero p { color: #b5c4e8; line-height: 1.5; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-}
+.hero h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em;
+  background: linear-gradient(90deg,#fff,#c7b8ff 60%,#7ef0d8); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
+.hero p { color: #c3cbe6; line-height: 1.55; max-width: 640px; }
+.hero .quick { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.hero .quick a { text-decoration:none; color:#fff; font-weight:700; font-size:.9rem; padding:10px 16px; border-radius:999px;
+  background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); transition: background .15s, transform .15s; }
+.hero .quick a:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+.hero .quick a.hot { background: linear-gradient(135deg,#7c5cff,#5b8cff); border-color: transparent; box-shadow:0 8px 24px rgba(124,92,255,.45); }
+.section-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: #8f9bc7; font-weight: 800; margin: 6px 4px 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
 .card {
-  display: block;
-  text-decoration: none;
-  background: rgba(11, 30, 68, 0.84);
-  border: 1px solid #2e467b;
-  border-radius: 14px;
-  padding: 16px;
-  color: #eff4ff;
-  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+  --c: #7c5cff;
+  position: relative; display: flex; gap: 14px; align-items: flex-start;
+  text-decoration: none; color: #eff4ff;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px; padding: 18px 16px;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.card:hover {
-  transform: translateY(-2px);
-  border-color: #ff6b57;
-  background: rgba(17, 39, 84, 0.92);
-}
-.card h2 { font-size: 1.03rem; margin-bottom: 6px; }
-.card p { color: #a9b9de; font-size: .9rem; line-height: 1.4; }
-.badge {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: .74rem;
-  color: #ffc9c1;
-  border: 1px solid #7b4a43;
-  border-radius: 999px;
-  padding: 3px 8px;
-}
-.footer { margin-top: 12px; color: #8ea3cf; font-size: .82rem; }
+.card:hover { transform: translateY(-3px); border-color: var(--c); background: rgba(255,255,255,.07); box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 1px var(--c) inset; }
+.ico { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem;
+  background: color-mix(in srgb, var(--c) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.card h2 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+.card p { color: #aab5d8; font-size: .88rem; line-height: 1.4; }
+.badge { display: inline-block; margin-top: 9px; font-size: .72rem; font-weight: 700; color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 999px; padding: 3px 9px; }
+.admin { opacity: .65; }
+.admin:hover { opacity: 1; }
+@media (max-width: 520px){ .hero h1{font-size:1.6rem} .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
       <h1>Banque QCM</h1>
-      <p>Choisis une matière pour lancer un partiel. Le classement est  visible depuis la page Classement. si il y a des erreur dites le moi </p>
+      <p>Choisis une matière pour lancer un partiel. Tes erreurs et tes scores sont gardés pour chaque matière. S'il y a une erreur dans une question, dis-le moi !</p>
+      <div class="quick">
+        <a class="hot" href="marche-video.html">🎥 Marche patho en vidéo</a>
+        <a href="Erreur.html">❌ Mes erreurs</a>
+        <a href="classement.html">🏆 Classement</a>
+      </div>
     </section>
+    <div class="section-title">Matières</div>
     <section class="grid">
-      <a class="card" href="PathoIII.html">
-        <h2>Patho III</h2>
-        <p>Qcm</p>
-        <span class="badge">cr</span>
-      </a>
-      <a class="card" href="Patho1.html">
-        <h2>Pathologie II </h2>
-        <p>Banque de question</p>
-        <span class="badge">Partiel blanc</span>
-      </a>
-      <a class="card" href="douleur.html">
-        <h2>Douleur</h2>
-        <p>QCM .</p>
-        <span class="badge">pain</span>
-      </a>
-      <a class="card" href="anat.html">
-        <h2>Anatomie</h2>
-        <p>Banque anatomie .</p>
-        <span class="badge">pour </span>
-      </a>
-      <a class="card" href="proced.html">
-        <h2>Procédure</h2>
-        <p>QCM de procédure </p>
-        <span class="badge">Procedure vide</span>
-      </a>
-      <a class="card" href="biomec.html">
-        <h2>Biomec</h2>
-        <p>Biomec partiel et vidéo</p>
-        <span class="badge">biomec</span>
-      </a>
-      <a class="card" href="ProcedII.html">
-        <h2>Proced II</h2>
-        <p>Proced II.</p>
-        <span class="badge">2ème année 2 émme semestre </span>
-      </a>
-      <a class="card" href="ValoI.html">
-        <h2>Valo I</h2>
-        <p>QCM Valo I</p>
-        <span class="badge">Moteur commun</span>
-      </a>
-      <a class="card" href="ValoII.html">
-        <h2>Valo II</h2>
-        <p>QCM Valo II,</p>
-        <span class="badge">Moteur commun</span>
-      </a>
- <a class="card" href="Erreur.html">
-  <h2>❌ Mes Erreurs</h2>
-  <p>Révise uniquement les questions que tu as ratées.</p>
-    <span class="badge">Révision ciblée</span>
- </a>
-      
-    <a class="card" href="classement.html">
-        <h2>Classement</h2>
-        <p>Voir les scores enregistrés sur cet appareil.</p>
-        <span class="badge">Local</span>
-      </a>
-
-  <a class="card" href="chat.html">
-     <h2>💬 Chat</h2>
-    <p>Discute avec d'autres étudiants en temps réel.</p>
-     <span class="badge">Live</span>
-  </a>
-<a class="card" href="battaile.html">
-  <h2>⚔️ Bataille Royale</h2>
-  <p>Affronte un adversaire en temps réel. Plus tu réponds vite, plus tu marques !</p>
-  <span class="badge">Multijoueur</span>
-</a>
-</section>
-<section class="grid" style="margin-top:12px">
-  <a class="card" href="#" onclick="return openAdminWithCode(event)">
-    <h2>Admin</h2>
-    <p>Pour modifier les réponses, accès restreint.</p>
-    <span class="badge">Protégé</span>
-  </a>
-</section>
+      <a class="card" href="PathoIII.html" style="--c:#ff5d73"><span class="ico">🫀</span><span><h2>Patho III</h2><p>Cardio : partiels blancs</p><span class="badge">Partiel 15 déc</span></span></a>
+      <a class="card" href="Patho1.html" style="--c:#ff8a4c"><span class="ico">🩺</span><span><h2>Pathologie II</h2><p>Banque de questions</p><span class="badge">Partiel blanc</span></span></a>
+      <a class="card" href="douleur.html" style="--c:#ffc53d"><span class="ico">⚡</span><span><h2>Douleur</h2><p>QCM douleur</p><span class="badge">Douleur</span></span></a>
+      <a class="card" href="anat.html" style="--c:#e6e6e6"><span class="ico">🦴</span><span><h2>Anatomie</h2><p>Banque d'anatomie</p><span class="badge">Anatomie</span></span></a>
+      <a class="card" href="biomec.html" style="--c:#3fb8ff"><span class="ico">🚶</span><span><h2>Biomec</h2><p>Partiel + marche en vidéo</p><span class="badge">Vidéos</span></span></a>
+      <a class="card" href="proced.html" style="--c:#7c5cff"><span class="ico">📋</span><span><h2>Procédure</h2><p>QCM de procédure</p><span class="badge">Procédure</span></span></a>
+      <a class="card" href="ProcedII.html" style="--c:#a78bfa"><span class="ico">🧠</span><span><h2>Proced II</h2><p>2e année, 2e semestre</p><span class="badge">Procédure II</span></span></a>
+      <a class="card" href="ValoI.html" style="--c:#2dd4bf"><span class="ico">🩻</span><span><h2>Valo I</h2><p>Imagerie</p><span class="badge">Valorisation I</span></span></a>
+      <a class="card" href="ValoII.html" style="--c:#34d399"><span class="ico">🦵</span><span><h2>Valo II</h2><p>Articulations</p><span class="badge">Valorisation II</span></span></a>
+    </section>
+    <div class="section-title">Outils</div>
+    <section class="grid">
+      <a class="card" href="Erreur.html" style="--c:#f87171"><span class="ico">❌</span><span><h2>Mes erreurs</h2><p>Révise seulement les questions ratées, avec l'explication.</p><span class="badge">Révision ciblée</span></span></a>
+      <a class="card" href="classement.html" style="--c:#fbbf24"><span class="ico">🏆</span><span><h2>Classement</h2><p>Les meilleurs scores, matière par matière.</p><span class="badge">Scores</span></span></a>
+      <a class="card" href="chat.html" style="--c:#22c55e"><span class="ico">💬</span><span><h2>Chat</h2><p>Discute avec les autres étudiants en direct.</p><span class="badge">Live</span></span></a>
+      <a class="card" href="battaile.html" style="--c:#f472b6"><span class="ico">⚔️</span><span><h2>Bataille Royale</h2><p>Affronte un adversaire : plus tu réponds vite, plus tu marques.</p><span class="badge">Multijoueur</span></span></a>
+      <a class="card admin" href="#" onclick="return openAdminWithCode(event)" style="--c:#94a3b8"><span class="ico">🔒</span><span><h2>Admin</h2><p>Pour modifier les réponses, accès restreint.</p><span class="badge">Protégé</span></span></a>
+    </section>
 </main>
 <script>
 const ADMIN_FIXED_CODE = '1012'; // Code admin fixe pour l'accès à la page admin

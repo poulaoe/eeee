@@ -1802,11 +1802,13 @@ function showResults() {
               e: q.e || "",
               ch: q.ch,
               mat: SUBJECT_NAME,
+              ua: ua,
               count: 1,
             };
             if (exists >= 0) {
               qcmErrors[exists].count = (qcmErrors[exists].count || 1) + 1;
               if (!qcmErrors[exists].mat) qcmErrors[exists].mat = SUBJECT_NAME;
+              qcmErrors[exists].o = opts; qcmErrors[exists].a = ca; qcmErrors[exists].ua = ua;
             }
             else qcmErrors.unshift(entry);
           }

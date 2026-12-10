@@ -103,6 +103,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
   .qnav{justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div id="home">
@@ -1116,8 +1117,8 @@ function showResults(){
     if (ua !== null && ua !== undefined && ua !== ca) {
       var key = (q.ch||'') + '::' + (q.q||'').slice(0,80);
       var exists = errors.findIndex(function(e) { return e.key === key; });
-      var entry = {key: key, q: q.q, o: shuffledOpts[i], a: ca, e: q.e, ch: q.ch, mat: 'Douleur', count: 1};
-      if (exists >= 0) { errors[exists].count = (errors[exists].count||1) + 1; }
+      var entry = {key: key, q: q.q, o: shuffledOpts[i], a: ca, e: q.e, ch: q.ch, mat: 'Douleur', ua: ua, count: 1};
+      if (exists >= 0) { errors[exists].count = (errors[exists].count||1) + 1; errors[exists].o = shuffledOpts[i]; errors[exists].a = ca; errors[exists].ua = ua; }
       else { errors.unshift(entry); }
     }
   });
