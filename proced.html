@@ -1048,7 +1048,7 @@ function showResults(){
 
   recordLeaderboardResult({
     date: dateLabel,
-    subject: 'procedII',
+    subject: 'Procédure',
     user: currentUser || 'Invité',
     score,
     max: maxScore,
@@ -1057,7 +1057,7 @@ function showResults(){
 
   saveResultForCurrentUser({
     date: dateLabel,
-    subject: 'procedII',
+    subject: 'Procédure',
     score,
     max: maxScore,
     pct
@@ -1095,6 +1095,23 @@ function showResults(){
       <button class="restart-btn" onclick="newExam()">🔄 Nouveau partiel (tirage différent)</button>
       <button class="restart-btn" style="margin-left:8px;background:#2d2d50" onclick="goHome()">🏠 Accueil</button>
     </div>`;
+// Sauvegarder les erreurs
+(function saveErrors() {
+  try {
+  var errors = JSON.parse(localStorage.getItem('qcm_erreurs') || '[]');
+  currentSession.forEach(function(q, i) {
+    var ua = answers[i], ca = shuffledCorrects[i];
+    if (ua !== null && ua !== undefined && ua !== ca) {
+      var key = (q.ch||'') + '::' + (q.q||'').slice(0,80);
+      var exists = errors.findIndex(function(e) { return e.key === key; });
+      var entry = {key: key, q: q.q, o: shuffledOpts[i], a: ca, e: q.e, ch: q.ch, mat: 'Procédure', count: 1};
+      if (exists >= 0) { errors[exists].count = (errors[exists].count||1) + 1; }
+      else { errors.unshift(entry); }
+    }
+  });
+  localStorage.setItem('qcm_erreurs', JSON.stringify(errors.slice(0, 200)));
+  } catch(e) { console.warn(e); }
+})();
   document.getElementById('results').style.display = 'block';
   window.scrollTo(0, 0);
 }
