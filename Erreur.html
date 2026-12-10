@@ -30,6 +30,7 @@ select{padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460
 .opt-btn{padding:10px 14px;border:2px solid #2d2d50;border-radius:8px;background:#0f3460;color:#ccd;cursor:pointer;font-size:.85rem;text-align:left;transition:all .2s}
 .opt-btn:hover:not(:disabled){border-color:#3498db}
 .opt-btn.correct{border-color:#27ae60;background:rgba(39,174,96,.15);color:#86efac}
+.opt-tag{font-size:.75rem;font-weight:800;margin-left:6px;white-space:nowrap}.opt-tag.ok{color:#86efac}.opt-tag.ko{color:#fca5a5}
 .opt-btn.wrong{border-color:#e74c3c;background:rgba(231,76,60,.15);color:#fca5a5}
 .opt-btn:disabled{cursor:default}
 .error-expl{font-size:.78rem;color:#9fb0c8;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid #2d2d50;display:none}
@@ -41,6 +42,7 @@ select{padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460
 .score-card{background:linear-gradient(135deg,#0f3460,#16213e);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
 .score-num{font-size:3rem;font-weight:900;color:#2ecc71}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="wrap">
@@ -192,15 +194,16 @@ function render() {
   list.innerHTML = filtered.map(function(err) {
     var opts = Array.isArray(err.o) ? err.o : [];
     var optsHtml = opts.map(function(o, oi){
-      var cls = oi === err.a ? 'opt-btn correct' : 'opt-btn';
-      return '<button class="'+cls+'" disabled>'+String.fromCharCode(65+oi)+'. '+escapeHtml(o)+'</button>';
+      var mine = Number.isFinite(err.ua) && oi === err.ua && oi !== err.a;
+      var cls = oi === err.a ? 'opt-btn correct' : (mine ? 'opt-btn wrong' : 'opt-btn');
+      var tag = oi === err.a ? ' <span class="opt-tag ok">✅ bonne réponse</span>' : (mine ? ' <span class="opt-tag ko">❌ ta réponse</span>' : '');
+      return '<button class="'+cls+'" disabled>'+String.fromCharCode(65+oi)+'. '+escapeHtml(o)+tag+'</button>';
     }).join('');
     return '<div class="error-card">'+
       '<div class="error-ch">'+escapeHtml(getMatiere(err))+' — '+escapeHtml(err.ch)+'</div>'+
       '<div class="error-q">'+escapeHtml(err.q)+'</div>'+
       '<div class="error-opts">'+optsHtml+'</div>'+
-      '<button class="show-expl-btn" onclick="toggleExpl(this)">💡 Voir l\'explication</button>'+
-      '<div class="error-expl">'+escapeHtml(err.e)+'</div>'+
+      '<div class="error-expl" style="display:block"><b>💡 Pourquoi ?</b> '+(err.e && String(err.e).trim() ? escapeHtml(err.e) : 'La bonne réponse est <b>'+escapeHtml(opts[err.a]||'')+'</b>. (Pas d\'explication écrite pour cette question dans la banque.)')+'</div>'+
       '<div class="error-count">Raté '+(err.count||1)+' fois</div>'+
       '</div>';
   }).join('');
@@ -275,7 +278,7 @@ function quizSelect(oi) {
   if (oi === ca) {
     fb.innerHTML = '<span style="color:#86efac">✅ Correct !</span>';
   } else {
-    fb.innerHTML = '<span style="color:#fca5a5">❌ Raté</span> — <em style="color:#9fb0c8">'+escapeHtml(quizSession[quizIdx].e)+'</em>';
+    fb.innerHTML = '<span style="color:#fca5a5">❌ Raté</span> — bonne réponse : <b>'+escapeHtml((quizSession[quizIdx].o||[])[quizSession[quizIdx].a]||'')+'</b><br><em style="color:#9fb0c8">💡 '+escapeHtml(quizSession[quizIdx].e||'')+'</em>';
   }
   document.getElementById('next-btn').style.display = 'inline-block';
 }

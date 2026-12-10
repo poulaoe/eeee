@@ -1,0 +1,15 @@
+/* Thème commun (fond, police, finitions) — chargé en dernier sur chaque page */
+body{
+  font-family:"Inter","SF Pro Display",-apple-system,"Segoe UI",system-ui,sans-serif !important;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,.22), transparent 60%),
+    radial-gradient(800px 500px at 110% 10%, rgba(0,200,170,.14), transparent 60%),
+    #0b1020 !important;
+  background-attachment:fixed !important;
+}
+button,select,input,textarea{font-family:inherit}
+button{transition:transform .12s ease,filter .12s ease,background .15s ease,border-color .15s ease}
+button:not(:disabled):hover{filter:brightness(1.12)}
+button:not(:disabled):active{transform:scale(.98)}
+::selection{background:rgba(124,92,255,.45)}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}

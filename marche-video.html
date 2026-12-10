@@ -31,7 +31,8 @@ button:disabled{opacity:.35;cursor:default}
 .fin{background:linear-gradient(135deg,#27ae60,#2ecc71);border:0;color:#fff}
 #res textarea{width:100%;min-height:150px;font:14px ui-monospace,monospace;background:#0f3460;color:#e8e8f0;border:1px solid #2d2d50;border-radius:8px;padding:8px;margin-top:8px}
 .score{font-size:22px;font-weight:800;margin:12px 0 4px}
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="theme.css">
+</head><body><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
 <h1>🎥 Marche patho en vidéo</h1>
 <p class="sub">Un patient à la fois : sa vidéo reste en haut pendant toutes ses questions, et elle s'arrête quand tu passes au patient suivant. Son coupé au départ. Vrais patients : Mission Gait.</p>
@@ -101,7 +102,7 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   try{const errs=JSON.parse(localStorage.getItem('qcm_erreurs')||'[]');
     all().forEach(({x,s})=>{const a=ans[x.n];if(a==null)return;const g=x.o.findIndex(o=>o.k===0);if(a===g)return;
       const key='Marche vidéo::'+x.q.q.slice(0,80)+'::'+s.video;const i=errs.findIndex(e=>e.key===key);
-      if(i>=0)errs[i].count=(errs[i].count||1)+1;else errs.unshift({key,q:x.q.q+' (vidéo : '+s.sujet+')',o:x.o.map(o=>o.t),a:g,e:x.q.e,ch:s.sujet,mat:'Marche vidéo',video:s.video,count:1})});
+      if(i>=0){errs[i].count=(errs[i].count||1)+1;errs[i].o=x.o.map(o=>o.t);errs[i].a=g;errs[i].ua=a}else errs.unshift({key,q:x.q.q+' (vidéo : '+s.sujet+')',o:x.o.map(o=>o.t),a:g,ua:a,e:x.q.e,ch:s.sujet,mat:'Marche vidéo',video:s.video,count:1})});
     localStorage.setItem('qcm_erreurs',JSON.stringify(errs.slice(0,200)))}catch(_){}
   if(nb){try{const user=(localStorage.getItem('qcm_signed_user')||'').trim()||'Invité';const r={date:new Date().toISOString(),subject:'Marche vidéo',user,score:+(ok/nb*10).toFixed(2),max:10,pct:Math.round(ok/nb*100)};
     const lb=JSON.parse(localStorage.getItem('qcm_leaderboard_v1')||'[]');lb.unshift(r);localStorage.setItem('qcm_leaderboard_v1',JSON.stringify(lb.slice(0,100)));
