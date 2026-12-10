@@ -50,7 +50,7 @@ button:disabled{opacity:.35;cursor:default}
 <div style="text-align:center;margin:14px 0"><button id="fin" class="fin">✅ Terminer et corriger</button></div>
 <div id="res"></div>
 </div>
-<script src="Marche-video-bank.js?v=9"></script>
+<script src="Marche-video-bank.js?v=10"></script>
 <script>
 {
 const BANK=window.MARCHE_VIDEO_BANK||[],L='ABCD',$=id=>document.getElementById(id);
@@ -76,7 +76,7 @@ function show(){
   $('ytl').href=p.s.url;$('suj').textContent='SUJET '+(cur+1)+' / '+P.length+' : '+p.s.sujet;
   $('qs').innerHTML=p.qs.map(x=>{const g=x.o.findIndex(o=>o.k===0),a=ans[x.n];
     return '<div class="q"><div class="qt">'+(x.n+1)+'. '+esc(x.q.q)+'</div>'+x.o.map((o,m)=>{let c='op';if(done&&a!=null){if(m===g)c+=' ok';else if(m===a)c+=' ko'}else if(m===a)c+=' sel';return '<button class="'+c+'" data-n="'+x.n+'" data-m="'+m+'">'+L[m]+'. '+esc(o.t)+'</button>'}).join('')+
-    (done&&a!=null?'<div class="ex">'+(a===g?'✅ ':'❌ ')+esc(x.q.e)+(x.q.src==='mg'?' (étiquette officielle Mission Gait)':'')+'</div>':'')+
+    (done&&a!=null?'<div class="ex">'+(a===g?'✅ ':'❌ ')+esc(x.q.e)+(x.q.src==='mg'?' (étiquette officielle Mission Gait)':x.q.src==='claude'?' ⚠️ non officiel':'')+'</div>':'')+
     (!done?'<button class="clrq" data-c="'+x.n+'"'+(a==null?' disabled':'')+' style="margin-top:6px;background:transparent;border:2px solid #e74c3c;color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;opacity:'+(a==null?'.4':'1')+'">✖ Effacer la sélection</button>':'')+'</div>'}).join('');
   $('prev').disabled=cur===0;$('next').disabled=cur===P.length-1;
   $('pills').innerHTML=P.map((p,i)=>{let c='pill';const ns=p.qs.map(x=>x.n);
