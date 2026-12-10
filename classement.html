@@ -112,6 +112,8 @@ const KNOWN_SUBJECTS = [
   'Procédure II',
   'Valorisation I',
   'Valorisation II',
+  'Patho III',
+  'Marche vidéo',
   'Général'
 ];
 
@@ -126,6 +128,8 @@ function normalizeSubjectName(value) {
   if (subject === 'valoi' || subject === 'valo i' || subject === 'valorisation i') return 'Valorisation I';
   if (subject === 'valoii' || subject === 'valo ii' || subject === 'valorisation ii') return 'Valorisation II';
   if (subject === 'biomec' || subject === 'bio mec' || subject === 'biomecanique' || subject === 'biomécanique') return 'Biomécanique';
+  if (subject === 'patho iii' || subject === 'pathoiii' || subject === 'patho 3') return 'Patho III';
+  if (subject === 'marche vidéo' || subject === 'marche video' || subject === 'marche') return 'Marche vidéo';
   if (subject === 'general' || subject === 'général') return 'Général';
   return String(value || 'Inconnu');
 }

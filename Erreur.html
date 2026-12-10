@@ -74,12 +74,28 @@ var quizShuffled = [];
 var quizCorrects = [];
 
 // Détecte la matière depuis le ch
-function getMatiere(ch) {
-  if (!ch) return 'Autre';
-  var c = String(ch);
+var MAT_NAMES = {
+  'anat':'Anatomie','anatomie':'Anatomie','douleur':'Douleur','patho':'Pathologie','pathologie':'Pathologie',
+  'patho iii':'Patho III','pathoiii':'Patho III','proced':'Procédure','procédure':'Procédure','procedure':'Procédure',
+  'proced ii':'Procédure II','procedii':'Procédure II','procédure ii':'Procédure II',
+  'valo i':'Valorisation I','valoi':'Valorisation I','valo':'Valorisation I','valo ii':'Valorisation II','valoii':'Valorisation II',
+  'biomec':'Biomécanique','biomécanique':'Biomécanique','marche vidéo':'Marche vidéo'
+};
+// Détecte la matière : d'abord la matière enregistrée, sinon devine depuis le chapitre
+function getMatiere(e) {
+  if (e && typeof e === 'object') {
+    if (e.mat) { var k = String(e.mat).trim().toLowerCase(); return MAT_NAMES[k] || String(e.mat); }
+    e = e.ch;
+  }
+  if (!e) return 'Autre';
+  var c = String(e);
   if (c.match(/Neurophysiologie|Classification|Facteurs|Approche|Douleur/i)) return 'Douleur';
   if (c.match(/Chap\.|Thème/i)) return 'Anatomie';
-  if (c.match(/Patho|Pathologie/i)) return 'Pathologie';
+  if (c.match(/Ceinture scapulaire|Coude|Poignet|Genou|Hanche|Cheville\/Pied|Rachis/i)) return 'Valorisation II';
+  if (c.match(/Radiologie|Scintigraphie|Densitom|IRM|Scanner|Échographie|Echographie/i)) return 'Valorisation I';
+  if (c.match(/neuroplasticite|outils|evaluation/i)) return 'Procédure II';
+  if (c.match(/coronaire|ECG|Holter|valv|RCP|inotrope|ventilation|athérome|insuffisance cardiaque/i)) return 'Patho III';
+  if (c.match(/^Ch\.\d|^T\.\d|Patho|Pathologie/i)) return 'Pathologie';
   if (c.match(/Proced/i)) return 'Procédure';
   if (c.match(/ValoI|ValoII|Valo/i)) return 'Valorisation';
   return 'Autre';
@@ -127,7 +143,7 @@ function getFiltered() {
   var mat = document.getElementById('filter-matiere').value;
   var ch = document.getElementById('filter-ch').value;
   return errors.filter(function(e) {
-    var matOk = mat === 'all' || getMatiere(e.ch) === mat;
+    var matOk = mat === 'all' || getMatiere(e) === mat;
     var chOk = ch === 'all' || e.ch === ch;
     return matOk && chOk;
   });
@@ -142,7 +158,7 @@ function render() {
   document.getElementById('total-seen').textContent = totalSeen;
 
   // Filtre matière
-  var matieres = Array.from(new Set(errors.map(function(e){return getMatiere(e.ch);}))).sort();
+  var matieres = Array.from(new Set(errors.map(function(e){return getMatiere(e);}))).sort();
   var selMat = document.getElementById('filter-matiere');
   var curMat = selMat.value;
   selMat.innerHTML = '<option value="all">Toutes les matières</option>';
@@ -155,7 +171,7 @@ function render() {
 
   // Filtre chapitre (selon matière sélectionnée)
   var mat = selMat.value;
-  var errForMat = mat === 'all' ? errors : errors.filter(function(e){return getMatiere(e.ch)===mat;});
+  var errForMat = mat === 'all' ? errors : errors.filter(function(e){return getMatiere(e)===mat;});
   var chs = Array.from(new Set(errForMat.map(function(e){return e.ch;}))).sort();
   var sel = document.getElementById('filter-ch');
   var curCh = sel.value;
@@ -180,7 +196,7 @@ function render() {
       return '<button class="'+cls+'" disabled>'+String.fromCharCode(65+oi)+'. '+escapeHtml(o)+'</button>';
     }).join('');
     return '<div class="error-card">'+
-      '<div class="error-ch">'+escapeHtml(getMatiere(err.ch))+' — '+escapeHtml(err.ch)+'</div>'+
+      '<div class="error-ch">'+escapeHtml(getMatiere(err))+' — '+escapeHtml(err.ch)+'</div>'+
       '<div class="error-q">'+escapeHtml(err.q)+'</div>'+
       '<div class="error-opts">'+optsHtml+'</div>'+
       '<button class="show-expl-btn" onclick="toggleExpl(this)">💡 Voir l\'explication</button>'+

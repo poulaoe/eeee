@@ -51,6 +51,8 @@ button:disabled{opacity:.35;cursor:default}
 <div id="res"></div>
 </div>
 <script src="Marche-video-bank.js?v=10"></script>
+<script src="remote-config.js"></script>
+<script src="remote-sync.js"></script>
 <script>
 {
 const BANK=window.MARCHE_VIDEO_BANK||[],L='ABCD',$=id=>document.getElementById(id);
@@ -96,6 +98,14 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   all().forEach(({x,s})=>{const a=ans[x.n];if(a==null)return;nb++;const g=x.o.findIndex(o=>o.k===0);if(a===g)ok++;
     lines.push((x.n+1)+' ('+s.sujet+') '+(a===g?'correct':'faux, j\'ai répondu : '+x.o[a].t+' / bonne réponse : '+x.o[g].t))});
   txt=(EXAM?'Mode examen · ':'')+'Résultats Marche patho vidéo : '+ok+' sur '+nb+' répondues ('+(nb?Math.round(ok/nb*100):0)+' %), temps '+$('tm').textContent+'.\n'+lines.join('\n');
+  try{const errs=JSON.parse(localStorage.getItem('qcm_erreurs')||'[]');
+    all().forEach(({x,s})=>{const a=ans[x.n];if(a==null)return;const g=x.o.findIndex(o=>o.k===0);if(a===g)return;
+      const key='Marche vidéo::'+x.q.q.slice(0,80)+'::'+s.video;const i=errs.findIndex(e=>e.key===key);
+      if(i>=0)errs[i].count=(errs[i].count||1)+1;else errs.unshift({key,q:x.q.q+' (vidéo : '+s.sujet+')',o:x.o.map(o=>o.t),a:g,e:x.q.e,ch:s.sujet,mat:'Marche vidéo',video:s.video,count:1})});
+    localStorage.setItem('qcm_erreurs',JSON.stringify(errs.slice(0,200)))}catch(_){}
+  if(nb){try{const user=(localStorage.getItem('qcm_signed_user')||'').trim()||'Invité';const r={date:new Date().toISOString(),subject:'Marche vidéo',user,score:+(ok/nb*10).toFixed(2),max:10,pct:Math.round(ok/nb*100)};
+    const lb=JSON.parse(localStorage.getItem('qcm_leaderboard_v1')||'[]');lb.unshift(r);localStorage.setItem('qcm_leaderboard_v1',JSON.stringify(lb.slice(0,100)));
+    if(window.QCM_REMOTE&&typeof window.QCM_REMOTE.pushResult==='function')window.QCM_REMOTE.pushResult(r).catch?.(()=>{})}catch(_){}}
   $('res').innerHTML='<div class="score">'+ok+' / '+nb+' répondues</div><div class="alt">Les numéros en rouge = patients avec une erreur. Clique dessus pour revoir la vidéo et la correction.</div><textarea readonly id="tx"></textarea><button id="cp">📋 Copier mes résultats</button>';
   $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
   show();$('res').scrollIntoView({behavior:'smooth'})};
