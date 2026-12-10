@@ -58,8 +58,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;const LIM=40*60;
 function draw(){
-  const pool=EXAM?sh(BANK.filter(b=>b.questions.length>=10)).slice(0,1):sh(BANK).slice(0,+$('nb').value);
-  P=pool.map(s=>({s,qs:s.questions.map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
+  const pool=EXAM?sh(BANK.filter(b=>b.questions.length>=20)).slice(0,1):sh(BANK).slice(0,+$('nb').value);
+  const pick=s=>EXAM?sh(s.questions.map((q,i)=>i)).slice(0,20).sort((a,b)=>a-b).map(i=>s.questions[i]):s.questions;
+  P=pool.map(s=>({s,qs:pick(s).map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
   let n=0;P.forEach(p=>p.qs.forEach(x=>x.n=n++));
   ans={};cur=0;done=false;loaded='';$('res').innerHTML='';show();
 }

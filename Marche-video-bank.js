@@ -139,6 +139,116 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville gauche pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville gauche pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville gauche pendant la phase OF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Ischios, adducteurs, TFL spastiques",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville gauche pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "FP exagérée, douleur du talon",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied gauche pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Inverseurs faibles, arche basse",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Ischios, adducteurs, TFL spastiques",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Éversion exagérée → Inverseurs faibles, arche basse.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou gauche pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Grand fessier spastique, FP exagérée",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou gauche pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Abducteurs de hanche HL faibles",
+     "Grand fessier spastique, FP exagérée"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OI dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OM dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Ischios, flexum, soléaire faible"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OF dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Ischios, adducteurs, TFL spastiques",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -355,6 +465,182 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant le pied du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Spasticité des FP, prétibiaux faibles",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Abducteurs de hanche HL faibles",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Quadriceps faible, douleur, spasticité",
+     "Ischios, adducteurs, TFL spastiques",
+     "Ischios, flexum, soléaire faible"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied du côté atteint pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Ischios, adducteurs, TFL spastiques",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive"
+    ],
+    "e": "Affiche : Inversion exagérée → Spasticité des inverseurs, pied bot varus équin.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Abducteurs de hanche HL faibles",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "FP contractée ou prétibiaux faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, douleur, spasticité",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "FP exagérée, douleur du talon",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Flexion insuffisante → Quadriceps faible, douleur, spasticité.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, douleur, spasticité",
+     "Spasticité des FP, prétibiaux faibles",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : Flexion insuffisante → Quadriceps faible, douleur, spasticité.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche du côté atteint pendant la phase OM dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Quadriceps faible, douleur, spasticité",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : Circumduction → Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag).",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OI dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Spasticité des FP, prétibiaux faibles",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OM dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Ischios, flexum, soléaire faible",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OF dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Inverseurs faibles, arche basse",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -492,6 +778,127 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : forward lean → quadriceps faible, FP contractée, extenseurs de hanche faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Abducteurs de hanche HL faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible, douleur, spasticité",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied du côté atteint pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Spasticité des FP, prétibiaux faibles"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied du côté atteint pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Quadriceps faible ou spastique, FP bloquée"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Ischios, adducteurs, TFL spastiques",
+     "Inverseurs faibles, arche basse",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "FP exagérée, douleur du talon",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios, flexum, soléaire faible",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -655,6 +1062,127 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville du côté atteint pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Prétibiaux faibles",
+     "Spasticité des FP, prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "FP exagérée, douleur du talon",
+     "Abducteurs de hanche HL faibles",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase OF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "FP exagérée, douleur du talon",
+     "Ischios, flexum, soléaire faible"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville du côté atteint pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Grand fessier spastique, FP exagérée",
+     "Inverseurs faibles, arche basse",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied du côté atteint pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Inversion exagérée → Spasticité des inverseurs, pied bot varus équin.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Abducteurs de hanche HL faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : Chute CL → Abducteurs de hanche HL faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : Rétroversion → Ischios courts ou fléchisseurs de hanche faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "FP exagérée, douleur du talon",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche du côté atteint pendant la phase OM dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Prétibiaux faibles",
+     "Spasticité des FP, prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : Circumduction → Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag).",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -728,6 +1256,61 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible ou spastique, FP bloquée"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Ischios, flexum, soléaire faible"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Prétibiaux faibles",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Abducteurs de hanche HL faibles",
+     "Prétibiaux faibles",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -777,6 +1360,17 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le tronc tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Abducteurs de hanche HL faibles",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Prétibiaux faibles",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Chute CL → Abducteurs de hanche HL faibles.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -896,6 +1490,105 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Grand fessier spastique, FP exagérée",
+     "Abducteurs de hanche HL faibles",
+     "Quadriceps faible ou spastique, FP bloquée"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase OF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "FP contractée ou prétibiaux faibles",
+     "FP exagérée, douleur du talon",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : FP exagérée → Spasticité des fléchisseurs plantaires ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Spasticité des FP, prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "FP exagérée, douleur du talon"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Abducteurs de hanche HL faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Abducteurs de hanche HL faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Prétibiaux faibles",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Abducteurs de hanche HL faibles",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "FP exagérée, douleur du talon"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -934,6 +1627,28 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : rotation externe → grand fessier spastique, FP exagérée.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Inverseurs faibles, arche basse",
+     "Spasticité des FP, prétibiaux faibles",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Hyperextension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase d'appui dans le plan transversal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Grand fessier spastique, FP exagérée",
+     "FP contractée ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles",
+     "Spasticité des FP, prétibiaux faibles"
+    ],
+    "e": "Affiche : Rotation externe exagérée → Grand fessier spastique, FP exagérée.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -985,6 +1700,39 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : CPT → triceps sural faible, douleur avant-pied.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Quadriceps faible, douleur, spasticité",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Abducteurs de hanche HL faibles",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : Foot slap → Prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -1047,6 +1795,50 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : inclinaison homolatérale → abducteurs HL faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Inverseurs faibles, arche basse",
+     "Prétibiaux faibles",
+     "Spasticité des FP, prétibiaux faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Inverseurs faibles, arche basse",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "FP exagérée, douleur du talon",
+     "Spasticité des FP, prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : Inclinaison homolatérale → Abducteurs de hanche HL faibles, scoliose, dysmétrie.",
+    "src": "affiche"
    }
   ]
  },
@@ -1127,6 +1919,50 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : forward lean → quadriceps faible, FP contractée, extenseurs de hanche faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Quadriceps faible, douleur, spasticité",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Grand fessier spastique, FP exagérée"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Inverseurs faibles, arche basse",
+     "Spasticité des FP, prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -1253,6 +2089,72 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Inverseurs faibles, arche basse",
+     "Quadriceps faible, douleur, spasticité",
+     "FP exagérée, douleur du talon",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés"
+    ],
+    "e": "Affiche : Éversion exagérée → Inverseurs faibles, arche basse.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles"
+    ],
+    "e": "Affiche : Valgus → Éversion du pied, adduction ou rotation interne de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase OI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, douleur, spasticité",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Inverseurs faibles, arche basse",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : Flexion insuffisante → Quadriceps faible, douleur, spasticité.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase OM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, douleur, spasticité",
+     "Ischios, adducteurs, TFL spastiques",
+     "Grand fessier spastique, FP exagérée",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Flexion insuffisante → Quadriceps faible, douleur, spasticité.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase d'appui dans le plan transversal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, adducteurs, TFL spastiques",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Rotation interne exagérée → Ischios, adducteurs, TFL spastiques.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -1315,6 +2217,39 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Quadriceps faible, douleur, spasticité",
+     "Prétibiaux faibles",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "FP exagérée, douleur du talon",
+     "Inverseurs faibles, arche basse",
+     "Grand fessier spastique, FP exagérée"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Ischios, adducteurs, TFL spastiques",
+     "Abducteurs de hanche HL faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie"
+    ],
+    "e": "Affiche : Poussée en extension → Quadriceps faible ou spastique, FP bloquée.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contrôle moteur",
@@ -1364,6 +2299,17 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le tronc tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Inverseurs faibles, arche basse",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -1437,6 +2383,39 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le tronc tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "FP exagérée, douleur du talon",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible, douleur, spasticité",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "FP contractée ou prétibiaux faibles",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Grand fessier spastique, FP exagérée"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
    }
   ]
  },
@@ -1523,6 +2502,83 @@ window.MARCHE_VIDEO_BANK = [
     "src": "mg"
    },
    {
+    "q": "En observant la cheville pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la cheville pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des FP, prétibiaux faibles",
+     "Grand fessier spastique, FP exagérée",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Ischios, flexum, soléaire faible"
+    ],
+    "e": "Affiche : FD insuffisante → Spasticité des FP, prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Grand fessier spastique, FP exagérée",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "FP contractée ou prétibiaux faibles",
+     "Spasticité des inverseurs, pied bot varus équin"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Valgus → Éversion du pied, adduction ou rotation interne de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Triceps sural faible, douleur de l'avant-pied"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Grand fessier spastique, FP exagérée",
+     "Prétibiaux faibles"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
+   },
+   {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
     "o": [
      "Contracture",
@@ -1572,6 +2628,28 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le tronc tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Inverseurs faibles, arche basse",
+     "Ischios, flexum, soléaire faible",
+     "Prétibiaux faibles",
+     "Quadriceps faible ou spastique, FP bloquée"
+    ],
+    "e": "Affiche : Éversion exagérée → Inverseurs faibles, arche basse.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "FP exagérée, douleur du talon",
+     "Prétibiaux faibles",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Valgus → Éversion du pied, adduction ou rotation interne de la hanche.",
+    "src": "affiche"
    },
    {
     "q": "En observant les altérations de ce patient, quel type de cause pourrait les produire ?",
@@ -1645,6 +2723,50 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le tronc tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant la cheville pendant la phase CI dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP contractée ou prétibiaux faibles",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Abducteurs de hanche HL faibles",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Pied à plat → FP contractée ou prétibiaux faibles.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Ischios, adducteurs, TFL spastiques",
+     "Prétibiaux faibles",
+     "FP exagérée, douleur du talon"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "FP exagérée, douleur du talon"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : Rétroversion → Ischios courts ou fléchisseurs de hanche faibles.",
+    "src": "affiche"
    }
   ]
  },
@@ -1663,6 +2785,17 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : inversion exagérée → spasticité des inverseurs, pied bot varus équin.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Ischios, adducteurs, TFL spastiques",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles"
+    ],
+    "e": "Affiche : Inversion exagérée → Spasticité des inverseurs, pied bot varus équin.",
+    "src": "affiche"
    }
   ]
  },
@@ -1725,6 +2858,61 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : forward lean → quadriceps faible, FP contractée, extenseurs de hanche faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Ischios, adducteurs, TFL spastiques"
+    ],
+    "e": "Affiche : Le talon reste collé → Triceps sural faible, douleur de l'avant-pied.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le pied pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Spasticité des inverseurs, pied bot varus équin",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Quadriceps faible, douleur, spasticité",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Inversion exagérée → Spasticité des inverseurs, pied bot varus équin.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Grand fessier spastique, FP exagérée",
+     "FP exagérée, douleur du talon",
+     "Abducteurs de hanche HL faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Ischios courts ou fléchisseurs de hanche faibles"
+    ],
+    "e": "Affiche : Antéversion → Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
    }
   ]
  },
@@ -1765,6 +2953,28 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Le bassin tourne trop peu.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles"
+    ],
+    "e": "Affiche : Inclinaison homolatérale → Abducteurs de hanche HL faibles, scoliose, dysmétrie.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase d'appui dans le plan transversal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Grand fessier spastique, FP exagérée",
+     "Flexion de hanche ou de genou insuffisante, FP exagérée (évite le toe drag)",
+     "Quadriceps faible, douleur, spasticité",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Rotation externe exagérée → Grand fessier spastique, FP exagérée.",
+    "src": "affiche"
    }
   ]
  },
@@ -1816,6 +3026,50 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : forward lean → quadriceps faible, FP contractée, extenseurs de hanche faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Abducteurs de hanche HL faibles",
+     "FP contractée ou prétibiaux faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Grand fessier spastique, FP exagérée",
+     "Spasticité des FP, prétibiaux faibles"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Quadriceps faible, douleur, spasticité"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "FP exagérée, douleur du talon",
+     "Abducteurs de hanche HL faibles",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
    }
   ]
  },
@@ -1896,6 +3150,39 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Pour passer un pied qui tombe : pelvic hike, circumduction, steppage ou vaulting.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OI dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Inverseurs faibles, arche basse",
+     "FP exagérée, douleur du talon"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OM dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Éversion du pied, adduction ou rotation interne de la hanche",
+     "Quadriceps faible ou spastique, FP bloquée"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase OF dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche"
+    ],
+    "e": "Affiche : Pelvic hike → Flexion de hanche ou de genou insuffisante en oscillation, FP excessive.",
+    "src": "affiche"
    }
   ]
  },
@@ -1947,6 +3234,50 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : inclinaison homolatérale → abducteurs HL faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP exagérée, douleur du talon",
+     "Ischios courts ou fléchisseurs de hanche faibles",
+     "Ischios, adducteurs, TFL spastiques",
+     "Inverseurs faibles, arche basse"
+    ],
+    "e": "Affiche : Décollage précoce du talon → FP exagérée, douleur du talon.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "FP contractée ou prétibiaux faibles",
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le genou pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Ischios, flexum, soléaire faible",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Spasticité des fléchisseurs plantaires ou prétibiaux faibles",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche"
+    ],
+    "e": "Affiche : Extension inadéquate → Ischios, flexum, soléaire faible.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan frontal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Abducteurs de hanche HL faibles, scoliose, dysmétrie",
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Spasticité des FP, prétibiaux faibles"
+    ],
+    "e": "Affiche : Inclinaison homolatérale → Abducteurs de hanche HL faibles, scoliose, dysmétrie.",
+    "src": "affiche"
    }
   ]
  },
@@ -1976,6 +3307,28 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : antéversion → extenseurs de hanche faibles, fléchisseurs spastiques ou contracturés.",
     "src": "mg"
+   },
+   {
+    "q": "En observant le pied pendant la phase AM dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "FP exagérée, douleur du talon",
+     "Flexion de hanche ou de genou insuffisante en oscillation, FP excessive",
+     "Triceps sural faible, douleur de l'avant-pied",
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés"
+    ],
+    "e": "Affiche : Décollage précoce du talon → FP exagérée, douleur du talon.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le bassin pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés",
+     "Abducteurs de hanche HL faibles",
+     "Quadriceps faible ou spastique, FP bloquée",
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche"
+    ],
+    "e": "Affiche : Antéversion → Extenseurs de hanche faibles, fléchisseurs de hanche spastiques ou contracturés.",
+    "src": "affiche"
    }
   ]
  },
@@ -2005,6 +3358,28 @@ window.MARCHE_VIDEO_BANK = [
     ],
     "e": "Affiche : forward lean → quadriceps faible, FP contractée, extenseurs de hanche faibles.",
     "src": "mg"
+   },
+   {
+    "q": "En observant la hanche pendant la phase AF dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Flexum, spasticité des fléchisseurs, blocage de la hanche",
+     "FP contractée ou prétibiaux faibles",
+     "Inverseurs faibles, arche basse",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Extension inadéquate → Flexum, spasticité des fléchisseurs, blocage de la hanche.",
+    "src": "affiche"
+   },
+   {
+    "q": "En observant le tronc pendant la phase d'appui dans le plan sagittal, quel type de cause pourrait produire cette altération ?",
+    "o": [
+     "Quadriceps faible, FP contractée, extenseurs de hanche faibles",
+     "FP exagérée, douleur du talon",
+     "Prétibiaux faibles",
+     "Éversion du pied, adduction ou rotation interne de la hanche"
+    ],
+    "e": "Affiche : Forward lean → Quadriceps faible, FP contractée, extenseurs de hanche faibles.",
+    "src": "affiche"
    }
   ]
  }
