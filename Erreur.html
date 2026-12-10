@@ -43,6 +43,9 @@ select{padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460
 .score-num{font-size:3rem;font-weight:900;color:#2ecc71}
 </style>
 <link rel="stylesheet" href="theme.css">
+<script src="remote-config.js"></script>
+<script src="remote-sync.js"></script>
+<script src="report-btn.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -204,11 +207,13 @@ function render() {
       '<div class="error-q">'+escapeHtml(err.q)+'</div>'+
       '<div class="error-opts">'+optsHtml+'</div>'+
       '<div class="error-expl" style="display:block"><b>💡 Pourquoi ?</b> '+(err.e && String(err.e).trim() ? escapeHtml(err.e) : 'La bonne réponse est <b>'+escapeHtml(opts[err.a]||'')+'</b>. (Pas d\'explication écrite pour cette question dans la banque.)')+'</div>'+
-      '<div class="error-count">Raté '+(err.count||1)+' fois</div>'+
+      '<div class="error-count">Raté '+(err.count||1)+' fois <button class="qr-btn" data-key="'+escapeHtml(err.key||'')+'" onclick="reportErr(this)">🚩 Signaler</button></div>'+
       '</div>';
   }).join('');
 }
 
+function reportErr(btn){var k=btn.getAttribute('data-key');var err=errors.find(function(x){return (x.key||'')===k});if(!err||!window.qcmReport)return;
+  window.qcmReport({subject:getMatiere(err),chapter:err.ch||'',question:err.q},btn);}
 function toggleExpl(btn) {
   var expl = btn.nextElementSibling;
   var hidden = expl.style.display === 'none' || expl.style.display === '';
