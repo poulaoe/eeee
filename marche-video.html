@@ -38,7 +38,7 @@ button:disabled{opacity:.35;cursor:default}
 <div class="bar"><span class="tm" id="tm">00:00</span><button id="go">▶ Start</button>
 <label>Patients <select id="nb"><option>3</option><option selected>5</option><option>8</option><option>12</option><option value="999">Tous</option></select></label>
 <span class="grow"></span><span id="cnt"></span><button id="re">↺ Nouveau tirage</button><button id="exam" style="background:#c0392b;border-color:#e74c3c">⏱️ Mode examen</button></div>
-<p class="sub" id="examinfo" style="display:none">Mode examen, comme l'Activité 4 : 1 vidéo, 20 QCU, 40 minutes. Ton affiche est autorisée. Quand le temps est fini, c'est corrigé tout seul.</p>
+<p class="sub" id="examinfo" style="display:none">Mode examen, comme l'Activité 4 : 20 QCU, 40 minutes (1 vidéo, ou 2 si le patient a moins de 20 questions). Ton affiche est autorisée. Quand le temps est fini, c'est corrigé tout seul.</p>
 <div id="pills"></div>
 <div class="card">
  <div class="suj" id="suj"></div>
@@ -50,7 +50,7 @@ button:disabled{opacity:.35;cursor:default}
 <div style="text-align:center;margin:14px 0"><button id="fin" class="fin">✅ Terminer et corriger</button></div>
 <div id="res"></div>
 </div>
-<script src="Marche-video-bank.js?v=5"></script>
+<script src="Marche-video-bank.js?v=6"></script>
 <script>
 {
 const BANK=window.MARCHE_VIDEO_BANK||[],L='ABCD',$=id=>document.getElementById(id);
@@ -58,9 +58,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;const LIM=40*60;
 function draw(){
-  const big=BANK.filter(b=>b.questions.length>=20);let last='';try{last=localStorage.getItem('mvExamLast')||''}catch(_){}const fresh=big.filter(b=>b.video!==last);const pool=EXAM?(fresh.length?sh(fresh):big.length?sh(big):BANK.slice().sort((a,b)=>b.questions.length-a.questions.length)).slice(0,1):sh(BANK).slice(0,+$('nb').value);if(EXAM&&pool[0])try{localStorage.setItem('mvExamLast',pool[0].video)}catch(_){}
-  const pick=s=>EXAM?sh(s.questions.map((q,i)=>i)).slice(0,20).sort((a,b)=>a-b).map(i=>s.questions[i]):s.questions;
-  P=pool.map(s=>({s,qs:pick(s).map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
+  let last='';try{last=localStorage.getItem('mvExamLast')||''}catch(_){}
+  let P0;
+  if(EXAM){const order=sh(BANK);order.sort((x,y)=>(x.video===last)-(y.video===last));let left=20;P0=[];
+    for(const s of order){if(left<=0)break;const k=Math.min(left,s.questions.length);P0.push({s,qs:sh(s.questions.map((q,i)=>i)).slice(0,k).sort((x,y)=>x-y).map(i=>s.questions[i])});left-=k}
+    if(P0[0])try{localStorage.setItem('mvExamLast',P0[0].s.video)}catch(_){}}
+  else P0=sh(BANK).slice(0,+$('nb').value).map(s=>({s,qs:s.questions}));
+  P=P0.map(({s,qs})=>({s,qs:qs.map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
   let n=0;P.forEach(p=>p.qs.forEach(x=>x.n=n++));
   ans={};cur=0;done=false;loaded='';$('res').innerHTML='';show();
 }
@@ -96,7 +100,7 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
   show();$('res').scrollIntoView({behavior:'smooth'})};
 $('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;$('tm').textContent=EXAM?'40:00':'00:00';draw();scrollTo(0,0)};
-$('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;document.querySelector('.nav').style.display=EXAM?'none':'flex';$('re').click();if(EXAM&&!run)$('go').click()};
+$('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;$('re').click();if(EXAM&&!run)$('go').click()};
 $('nb').onchange=()=>$('re').click();
 draw();
 }
