@@ -18,7 +18,7 @@ button:disabled{opacity:.35;cursor:default}
 .suj{font-weight:800;color:#e74c3c;font-size:14px;letter-spacing:.3px;margin-bottom:8px}
 .vidbox{position:sticky;top:0;z-index:5;background:#16213e;padding:6px 0}
 .q{border-top:1px solid #2d2d50;padding:10px 0 4px}
-.vid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid{position:relative;width:min(100%,calc(36vh * 16 / 9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .alt{font-size:13px;color:#9fb0c8;margin:6px 0}.alt a{color:#7fb0ff}
 .qt{font-weight:650;font-size:18px;margin:12px 0 8px}
@@ -56,8 +56,11 @@ button:disabled{opacity:.35;cursor:default}
 .rqt{font-size:16px;margin-bottom:8px}.ra{font-weight:700;padding:6px 10px;border-radius:8px;margin:4px 0}.ra.ok{background:rgba(46,204,113,.12);color:#2ecc71}.ra.ko{background:rgba(231,76,60,.12);color:#ff7b6b}
 .rex{color:#b8c6da;font-size:14px;margin:8px 0}.rrep{background:transparent;border:2px solid #e67e22;color:#f0a35e;font-size:14px;min-height:38px;padding:6px 12px}
 .rcopy{margin:10px 0;color:#b8c6da}.rcopy summary{cursor:pointer;font-weight:700}
+body.setup .prow,body.setup .play-only,body.setup #pills,body.setup .card,body.setup #fin,body.setup #res,body.setup #examinfo{display:none!important}
+body:not(.setup) .setup-only{display:none!important}
+.bigstart{font-size:18px;min-height:56px;background:#27ae60;border-color:#27ae60;color:#fff}.bigstart.exambtn{background:#c0392b;border-color:#e74c3c}
 </style><link rel="stylesheet" href="theme.css">
-</head><body><div class="wrap">
+</head><body class="setup"><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
 <h1>🎥 Marche patho en vidéo</h1>
 <p class="sub">Un patient à la fois · vidéo sans son · vrais patients (Mission Gait).</p>
@@ -66,14 +69,15 @@ button:disabled{opacity:.35;cursor:default}
   <div class="clock"><span class="tm" id="tm">00:00</span><button id="go" class="gobtn">▶ Start</button></div>
   <div class="prog"><div class="progtxt" id="cnt">0 / 0 répondues</div><div class="progbar"><div id="progfill"></div></div></div>
  </div>
- <div class="pgrid">
+ <div class="pgrid setup-only">
   <label class="fld"><span>🎬 Vidéos</span><select id="set"><option value="prof" selected>Comme la prof</option><option value="all">Toutes</option></select></label>
   <label class="fld"><span>🧑 Patients</span><select id="nb"><option>3</option><option selected>5</option><option>8</option><option>12</option><option value="999">Tous</option></select></label>
   <label class="fld"><span>🧮 Barème</span><select id="bar"><option value="simple" selected>Simple (+1 / 0)</option><option value="bac">Bac (+0,25 / −0,083)</option><option value="custom">Personnalisé</option></select></label>
   <div class="fld" id="custbox" style="display:none"><span>Points</span><div class="cust">+<input id="cg" type="number" step="0.01" value="1"> −<input id="cb" type="number" step="0.01" value="0.33"></div></div>
  </div>
- <div class="pact"><button id="re">↺ Nouveau tirage</button><button id="exam" class="exambtn">⏱️ Mode examen</button></div>
- <details class="info"><summary>ℹ️ C'est quoi « Comme la prof » ?</summary>Hémiplégies, prothèses de genou et vidéos montrées dans son cours : les plus proches de l'examen. La vidéo reste en haut pendant les questions du patient et s'arrête quand tu passes au suivant.</details>
+ <div class="pact setup-only"><button id="startTrain" class="bigstart">▶ Commencer l'entraînement</button><button id="startExam" class="bigstart exambtn">⏱️ Commencer le mode examen</button></div>
+ <div class="pact play-only"><button id="toSetup">⚙️ Changer les réglages</button><button id="re">↺ Nouveau tirage</button><button id="exam" class="exambtn" style="display:none">⏱️ Mode examen</button></div>
+ <details class="info setup-only"><summary>ℹ️ C'est quoi « Comme la prof » ?</summary>Hémiplégies, prothèses de genou et vidéos montrées dans son cours : les plus proches de l'examen. La vidéo reste en haut pendant les questions du patient et s'arrête quand tu passes au suivant.</details>
 </div>
 <p class="examnote" id="examinfo" style="display:none">⏱️ <b>Mode examen</b> : 20 QCU · 40 min · ton affiche est autorisée · correction automatique à la fin.</p>
 <div id="pills"></div>
@@ -177,6 +181,12 @@ $('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;$('tm').textC
 $('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;$('re').click();if(EXAM&&!run)$('go').click()};
 $('nb').onchange=()=>$('re').click();
 $('set').onchange=()=>{BANK=$('set').value==='prof'?ALL.filter(s=>PROF.includes(s.video)):ALL;$('re').click()};
+
+document.body.classList.add('setup');
+function play(){document.body.classList.remove('setup');scrollTo(0,0)}
+$('startTrain').onclick=()=>{if(EXAM)$('exam').click();else $('re').click();play()};
+$('startExam').onclick=()=>{if(!EXAM)$('exam').click();else{$('re').click();if(!run)$('go').click()}play()};
+$('toSetup').onclick=()=>{if(run)$('go').click();yt('pauseVideo');document.body.classList.add('setup');scrollTo(0,0)};
 draw();
 }
 </script><script>(function(){var c=document.getElementById('cnt'),f=document.getElementById('progfill');function u(){var m=(c.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);f.style.width=m&&+m[2]?(100*m[1]/m[2])+'%':'0'}new MutationObserver(u).observe(c,{childList:true,characterData:true,subtree:true});u()})();</script>
