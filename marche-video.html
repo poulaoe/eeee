@@ -153,14 +153,24 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
     const lb=JSON.parse(localStorage.getItem('qcm_leaderboard_v1')||'[]');lb.unshift(r);localStorage.setItem('qcm_leaderboard_v1',JSON.stringify(lb.slice(0,100)));
     if(window.QCM_REMOTE&&typeof window.QCM_REMOTE.pushResult==='function')window.QCM_REMOTE.pushResult(r).catch?.(()=>{})}catch(_){}}
   const pct=nb?Math.round(ok/nb*100):0,col=note10>=5?'#2ecc71':'#e74c3c',blank=all().length-nb;
-  let h='<div class="rhead"><div class="rnote" style="color:'+col+'">'+note10.toFixed(1).replace('.',',')+'<small>/10</small></div><div class="rstats"><span class="st ok">✅ '+ok+' juste'+(ok>1?'s':'')+'</span><span class="st ko">❌ '+(nb-ok)+' faux</span><span class="st bl">⚪ '+blank+' sans réponse</span><div class="rmeta">Barème '+esc(B.l)+' · temps '+$('tm').textContent+'</div></div></div>';
+  const n10=note10.toFixed(1).replace('.',',');
+  let h='<div class="rmods"><div class="rmod rmod-note"><div class="ring" style="--p:'+Math.max(0,Math.min(100,note10*10))+';--c:'+col+'"><div class="ringin"><b style="color:'+col+'">'+n10+'</b><small>/10</small></div></div><div class="rmod-sub">'+pct+'% de bonnes réponses</div></div>'+
+    '<div class="rmod rmod-stats"><div class="rmod-t">📊 Bilan</div><div class="stl ok"><span>✅ Justes</span><b>'+ok+'</b></div><div class="stl ko"><span>❌ Faux</span><b>'+(nb-ok)+'</b></div><div class="stl"><span>⚪ Sans réponse</span><b>'+blank+'</b></div><div class="stl"><span>⏱ Temps</span><b>'+$('tm').textContent+'</b></div><div class="rmod-sub">Barème '+esc(B.l)+'</div></div></div>';
+  const prow=P.map(p=>{const r=p.qs.filter(x=>ans[x.n]!=null);if(!r.length)return'';const g=r.filter(x=>ans[x.n]===x.o.findIndex(o=>o.k===0)).length,ko=r.length-g,pc=Math.round(g/r.length*100),c=ko===0?'#2ecc71':g>=ko?'#f39c12':'#e74c3c';
+    return '<div class="chrow"><div class="chname">'+esc(p.s.sujet.split(' : ')[0].split(' (')[0])+'</div><div class="chbar"><div style="width:'+pc+'%;background:'+c+'"></div></div><div class="chval">'+g+'/'+r.length+(ko?' · <span style="color:#ff7b6b">'+ko+'✗</span>':'')+'</div></div>'}).join('');
+  if(prow)h+='<div class="rmod"><div class="rmod-t">🎥 Par patient</div>'+prow+'</div>';
+  h+='<div class="rmod"><div class="rmod-t">📋 Correction</div><div class="cfilt"><button class="cf on" data-f="rko">❌ Mes erreurs ('+(nb-ok)+')</button><button class="cf" data-f="rok">✅ Justes ('+ok+')</button><button class="cf" data-f="all">Tout</button></div><div id="mv-corr" data-f="rko">';
   P.forEach(p=>{const qs=p.qs.filter(x=>ans[x.n]!=null);if(!qs.length)return;
     h+='<div class="rpat"><div class="rpt">🎥 '+esc(p.s.sujet)+'</div>'+qs.map(x=>{const a=ans[x.n],g=x.o.findIndex(o=>o.k===0),good=a===g;
       return '<div class="rq '+(good?'rok':'rko')+'"><div class="rqt"><b>'+(good?'✅':'❌')+' '+(x.n+1)+'.</b> '+esc(x.q.q)+'</div>'+
       (good?'<div class="ra ok">Ta réponse : '+esc(x.o[a].t)+'</div>':'<div class="ra ko">Ta réponse : '+esc(x.o[a].t)+'</div><div class="ra ok">Bonne réponse : '+esc(x.o[g].t)+'</div>')+
       '<div class="rex">💡 '+esc(x.q.e)+(x.q.src==='claude'?' ⚠️ non officiel':'')+'</div><button class="rrep" data-rr="'+x.n+'">🚩 Je pense que la correction est fausse</button></div>'}).join('')+'</div>'});
+  h+='</div><div class="cempty">Rien ici 👌</div></div>';
   h+='<details class="rcopy"><summary>📋 Copier mes résultats (pour les envoyer à Claude)</summary><textarea readonly id="tx"></textarea><button id="cp">📋 Copier</button></details>';
   $('res').innerHTML=h;
+  (function(){const L=$('mv-corr'),bs=$('res').querySelectorAll('.cf'),em=$('res').querySelector('.cempty');const ap=f=>{L.dataset.f=f;bs.forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+    L.querySelectorAll('.rpat').forEach(pt=>{const v=[...pt.querySelectorAll('.rq')].filter(q=>f==='all'||q.classList.contains(f));pt.querySelectorAll('.rq').forEach(q=>q.style.display=(f==='all'||q.classList.contains(f))?'':'none');pt.style.display=v.length?'':'none'});
+    em.style.display=L.querySelector('.rpat:not([style*="none"])')?'none':'block'};bs.forEach(b=>b.onclick=()=>ap(b.dataset.f));ap(nb-ok?'rko':'all')})();
   $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
   $('res').onclick=e=>{const b=e.target.closest('button[data-rr]');if(!b)return;const it=all().find(o=>o.x.n===+b.dataset.rr);if(!it||!window.qcmReport)return;const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);
     qcmQuickReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
