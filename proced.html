@@ -3,7 +3,7 @@
 <head><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💔</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Banque Partiel — Proces II (150 questions)</title>
+<title>Banque Partiel — Procédure</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f0;min-height:100vh}
@@ -112,7 +112,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <button class="home-btn" type="button" onclick="window.location.href='index.html'">Accueil</button>
     </div>
     <div style="font-size:2.5rem;margin-bottom:8px">📋</div>
-    <h2>Banque Partiel — Proces II</h2>
+    <h2>Banque Partiel — Procédure</h2>
+    <p style="background:rgba(231,76,60,.15);border:1px solid #e74c3c;border-radius:10px;padding:10px;color:#ffd8d4">Pas encore de questions pour Procédure. Pour t'entraîner, va sur <a href="ProcedII.html" style="color:#fff">Proced II</a>.</p>
     <p>Banque locale au format Patho avec modules, partiel et chapitres.<br>
     Les partiels tirent un sous-ensemble de questions et affichent un timer 45 min si activé.</p>
     <div class="module-tabs">
@@ -214,7 +215,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
 </div>
 
 <div id="header">
-  <h1>📋 PARTIEL BLANC — Proces II (tirage aléatoire)</h1>
+  <h1>📋 PARTIEL BLANC — Procédure (tirage aléatoire)</h1>
   <div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end">
     <div id="timer">45:00</div>
     <button class="home-btn" type="button" onclick="goBack()">Retour</button>
@@ -243,12 +244,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
     </div>
   </div>
 </div>
-  <script src="ProcedII-bank.js"></script>
+  <script src="Proced-bank.js"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js"></script>
 <script>
-var BANK = window.ProcedII_BANK || [];
-var QC_BANK = window.ProcedII_QC_BANK || [];
+var BANK = window.Proced_BANK || [];
+var QC_BANK = window.Proced_QC_BANK || [];
 function shuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){
@@ -598,7 +599,7 @@ function bootstrapPage(){
     initHomeModules();
     renderAccountPanel();
   } catch (error) {
-    console.error('Erreur au démarrage de Proces II', error);
+    console.error('Erreur au démarrage de Procédure', error);
     const accountContent = document.getElementById('account-content');
     if(accountContent){
       accountContent.innerHTML = '<div class="history-item">La page a chargé, mais une erreur a bloqué l’initialisation du menu. Ouvre la console pour le détail.</div>';
