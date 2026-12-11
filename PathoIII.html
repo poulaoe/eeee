@@ -93,7 +93,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
     </div>
     <div style="font-size:2.5rem;margin-bottom:8px">📋</div>
     <h2 id="home-title">Bac à sable Patho III</h2>
-    <p id="home-desc">Patho III (cardio T10-T20), questions alignées sur la liste de la prof. Partiel : 20 QCM, +1 / −1/3 / blanc 0.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
+    <p id="home-desc">Patho III (cardio T10-T20), questions alignées sur la liste de la prof et les mémos du cours. Partiel : 20 QCM (+1 / −1/3, blanc 0) + 2 cas cliniques, et des questions courtes en plus (réglables).<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">Bac à sable</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel</button>
@@ -108,7 +108,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
     <div id="grading-box" style="background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
       <label for="partiel-grading" style="display:block;color:#ccd;margin-bottom:8px;font-size:.84rem">Barème</label>
       <select id="partiel-grading" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
-        <option value="bac" selected>Bac (+0,25 / -0,083)</option>
+        <option value="patho" selected>Partiel patho (+1 / −1/3, blanc 0)</option>
+        <option value="bac">Bac (+0,25 / -0,083)</option>
         <option value="simple">Simple (+1 / 0, sans points négatifs)</option>
         <option value="custom">Personnalisé</option>
       </select>
@@ -209,6 +210,7 @@ window.SUBJECT_NAME = 'Patho III';
 window.SUBJECT_DESC = 'Patho III (cardio T10-T20), questions alignées sur la liste de la prof. Partiel : 20 QCM, +1 / −1/3 / blanc 0.';
 window.BANK = window.PATHOIII_BANK || [];
 window.QC_BANK = window.QCPATHOIII_BANK || [];
+window.QC_DEFAULTS = { courtes: 4, grandes: 2 }; // comme la prof : 2 grandes questions, + des courtes
 window.QCBANK = window.QC_BANK;
 if (!Array.isArray(window.PATHOIII_BANK) || window.PATHOIII_BANK.length === 0) {
   const msg = document.getElementById('message-zone');
