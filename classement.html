@@ -59,7 +59,7 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
       <div>
         <div class="eyebrow">Classement en ligne</div>
         <h1>Les meilleurs scores enregistrés</h1>
-        <p class="lead">Cette page affiche uniquement le classement Supabase partagé entre tous les appareils, puis trie les meilleures performances par score, pourcentage et date.</p>
+        <p class="lead">Tous les scores sont ramenés sur 20, comme au partiel. Par défaut tu vois le meilleur score de chaque personne dans chaque matière.</p>
       </div>
       <div class="actions">
         <button class="btn btn-secondary" type="button" onclick="window.history.length > 1 ? history.back() : window.location.href='index.html'">Retour</button>
@@ -77,9 +77,12 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
       <div class="filters">
         <select id="subject-filter"></select>
         <select id="user-filter"></select>
+        <select id="mode-filter">
+          <option value="best">Meilleur score par personne</option>
+          <option value="all">Toutes les tentatives</option>
+        </select>
         <select id="sort-filter">
-          <option value="score">Trier par score</option>
-          <option value="pct">Trier par pourcentage</option>
+          <option value="note">Trier par note /20</option>
           <option value="date">Trier par date</option>
         </select>
         <button class="clear-btn" type="button" onclick="resetFilters()">Réinitialiser</button>
@@ -104,19 +107,45 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
 let cachedEntries = [];
 let remoteStatus = 'idle';
 
+// Ordre d'affichage des matières (pas alphabétique)
 const KNOWN_SUBJECTS = [
   'Anatomie',
   'Biomécanique',
-  'Douleur',
+  'Marche vidéo',
   'Pathologie',
+  'Patho III',
+  'Douleur',
   'Procédure',
   'Procédure II',
   'Valorisation I',
   'Valorisation II',
-  'Patho III',
-  'Marche vidéo',
   'Général'
 ];
+
+function subjectRank(subject) {
+  const i = KNOWN_SUBJECTS.indexOf(subject);
+  return i === -1 ? KNOWN_SUBJECTS.length : i;
+}
+
+function compareSubjects(a, b) {
+  return subjectRank(a) - subjectRank(b) || a.localeCompare(b, 'fr');
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Toutes les matières n'envoient pas la même échelle (points bruts /40, note /10...).
+// On ramène tout sur 20 pour pouvoir comparer.
+function noteOn20(item) {
+  const max = Number(item.max) || 0;
+  if (max <= 0) return 0;
+  return Math.round((Number(item.score) || 0) / max * 20 * 10) / 10;
+}
+
+function formatNote(value) {
+  return String(value).replace('.', ',');
+}
 
 function normalizeSubjectName(value) {
   const subject = String(value || 'Inconnu').trim().toLowerCase();
@@ -170,7 +199,8 @@ function normalizeEntry(item) {
     user: String(raw.user || 'Invité'),
     score: toNumber(raw.score, 0),
     max: toNumber(raw.max, 0),
-    pct: toNumber(raw.pct, 0)
+    pct: toNumber(raw.pct, 0),
+    note: noteOn20({ score: toNumber(raw.score, 0), max: toNumber(raw.max, 0) })
   };
 }
 
@@ -195,7 +225,7 @@ async function loadRemoteLeaderboard() {
     return [];
   }
   try {
-    const rows = await window.QCM_REMOTE.fetchResults({ limit: 300 });
+    const rows = await window.QCM_REMOTE.fetchResults({ limit: 1000 });
     remoteStatus = 'ready';
     return Array.isArray(rows) ? rows : [];
   } catch (e) {
@@ -207,7 +237,7 @@ async function loadRemoteLeaderboard() {
 function formatDateLabel(value) {
   if (!value) return '';
   const date = parseStoredDate(value);
-  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('fr-FR');
+  return !date ? String(value) : date.toLocaleString('fr-FR');
 }
 
 function buildFilters(entries) {
@@ -215,10 +245,10 @@ function buildFilters(entries) {
   const userSelect = document.getElementById('user-filter');
   const currentSubject = select.value || 'all';
   const currentUser = userSelect.value || 'all';
-  const subjects = Array.from(new Set(KNOWN_SUBJECTS.concat(entries.map(item => item.subject || 'Inconnu')))).sort((a, b) => a.localeCompare(b, 'fr'));
+  const subjects = Array.from(new Set(entries.map(item => item.subject || 'Inconnu'))).sort(compareSubjects);
   const users = Array.from(new Set(entries.map(item => item.user || 'Invité'))).sort((a, b) => a.localeCompare(b, 'fr'));
-  select.innerHTML = '<option value="all">Toutes les matières</option>' + subjects.map(s => `<option value="${s}">${s}</option>`).join('');
-  userSelect.innerHTML = '<option value="all">Tous les utilisateurs</option>' + users.map(u => `<option value="${u}">${u}</option>`).join('');
+  select.innerHTML = '<option value="all">Toutes les matières</option>' + subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+  userSelect.innerHTML = '<option value="all">Tous les utilisateurs</option>' + users.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
   select.value = subjects.includes(currentSubject) ? currentSubject : 'all';
   userSelect.value = users.includes(currentUser) ? currentUser : 'all';
 }
@@ -231,72 +261,58 @@ function summarize(entries) {
   entries.forEach(item => {
     const subject = item.subject || 'Inconnu';
     const user = item.user || 'Invité';
-    const bucket = bySubject.get(subject) || { count: 0, best: null, avg: 0 };
+    const bucket = bySubject.get(subject) || { count: 0, sum: 0, best: null };
     bucket.count += 1;
-    bucket.avg += parseFloat(item.pct || 0);
-    const score = parseFloat(item.score || 0);
-    if (!bucket.best || score > parseFloat(bucket.best.score || 0)) bucket.best = item;
+    bucket.sum += item.note;
+    if (!bucket.best || item.note > bucket.best.note) bucket.best = item;
     bySubject.set(subject, bucket);
-
-    const userBucket = byUser.get(user) || { count: 0, best: null, avg: 0 };
-    userBucket.count += 1;
-    userBucket.avg += parseFloat(item.pct || 0);
-    if (!userBucket.best || score > parseFloat(userBucket.best.score || 0)) userBucket.best = item;
-    byUser.set(user, userBucket);
+    byUser.set(user, (byUser.get(user) || 0) + 1);
   });
-  const allBest = entries[0] || null;
+  const allBest = entries.reduce((best, item) => (!best || item.note > best.note ? item : best), null);
   stats.innerHTML = [
-    { v: entries.length, l: 'Résultats' },
+    { v: entries.length, l: 'Tentatives' },
     { v: bySubject.size, l: 'Matières' },
-    { v: byUser.size, l: 'Utilisateurs' },
-    { v: allBest ? `${allBest.score}/${allBest.max}` : '0/0', l: 'Meilleur score' },
-    { v: allBest ? `${allBest.pct}%` : '0%', l: 'Meilleur taux' }
+    { v: byUser.size, l: 'Personnes' },
+    { v: allBest ? `${formatNote(allBest.note)}/20` : '—', l: 'Meilleure note' }
   ].map(item => `<div class="stat"><span>${item.v}</span>${item.l}</div>`).join('');
 
+  const subjectCards = Array.from(bySubject.entries()).sort((a, b) => compareSubjects(a[0], b[0])).map(([subject, data]) => {
+    const avg = data.count ? Math.round((data.sum / data.count) * 10) / 10 : 0;
+    const best = data.best ? `${formatNote(data.best.note)}/20 (${escapeHtml(data.best.user)})` : '—';
+    return `<div class="mini"><h3>${escapeHtml(subject)}</h3><p>${data.count} tentative(s)<br>Moyenne : ${formatNote(avg)}/20<br>Meilleur : ${best}</p></div>`;
+  }).join('');
+  const userCard = byUser.size
+    ? `<div class="mini"><h3>Personnes</h3><div class="tag-row">${Array.from(byUser.entries()).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([user, count]) => `<span class="tag">${escapeHtml(user)} • ${count}</span>`).join('')}</div></div>`
+    : '';
   summary.innerHTML = bySubject.size
-    ? Array.from(bySubject.entries()).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([subject, data]) => {
-        const avg = data.count ? Math.round((data.avg / data.count) * 10) / 10 : 0;
-        return `<div class="mini"><h3>${subject}</h3><p>${data.count} tentative(s)<br>Moyenne: ${avg}%<br>Meilleur: ${data.best ? `${data.best.score}/${data.best.max}` : '—'}</p></div>`;
-      }).join('')
-    : '<div class="mini"><h3>Aucun résultat</h3><p>Fais un partiel pour remplir le classement en ligne.</p></div>';
-
-  const userSummary = document.createElement('div');
-  userSummary.className = 'mini';
-  userSummary.style.marginTop = '10px';
-  userSummary.innerHTML = byUser.size
-    ? `<h3>Utilisateurs</h3><div class="tag-row">${Array.from(byUser.entries()).sort((a, b) => a[0].localeCompare(b[0], 'fr')).slice(0, 8).map(([user, data]) => `<span class="tag">${user} • ${data.count}</span>`).join('')}</div>`
-    : '<h3>Utilisateurs</h3><p>Aucun résultat cloud chargé.</p>';
-  if (!summary.querySelector('.mini[data-user-summary]')) {
-    userSummary.setAttribute('data-user-summary', '1');
-    summary.appendChild(userSummary);
-  } else {
-    const existing = summary.querySelector('.mini[data-user-summary]');
-    existing.replaceWith(userSummary);
-  }
+    ? subjectCards + userCard
+    : '<div class="mini"><h3>Aucun résultat</h3><p>Fais un partiel pour remplir le classement.</p></div>';
 }
 
 function renderBoard() {
   const source = cachedEntries;
-  const entries = source.slice().sort((a, b) => {
-    const scoreDiff = parseFloat(b.score || 0) - parseFloat(a.score || 0);
-    if (scoreDiff !== 0) return scoreDiff;
-    const pctDiff = parseFloat(b.pct || 0) - parseFloat(a.pct || 0);
-    if (pctDiff !== 0) return pctDiff;
-    return new Date(b.date || 0) - new Date(a.date || 0);
-  });
+  const byNote = (a, b) => (b.note - a.note) || (b.pct - a.pct) || (new Date(b.date) - new Date(a.date));
+  const entries = source.slice().sort(byNote);
 
   buildFilters(entries);
   summarize(entries);
 
   const subjectFilter = document.getElementById('subject-filter').value || 'all';
   const userFilter = document.getElementById('user-filter').value || 'all';
-  const sortFilter = document.getElementById('sort-filter').value || 'score';
+  const sortFilter = document.getElementById('sort-filter').value || 'note';
+  const modeFilter = document.getElementById('mode-filter').value || 'best';
   let filtered = entries.filter(item => (subjectFilter === 'all' || (item.subject || 'Inconnu') === subjectFilter) && (userFilter === 'all' || (item.user || 'Invité') === userFilter));
-  filtered = filtered.slice().sort((a, b) => {
-    if (sortFilter === 'pct') return parseFloat(b.pct || 0) - parseFloat(a.pct || 0);
-    if (sortFilter === 'date') return new Date(b.date || 0) - new Date(a.date || 0);
-    return parseFloat(b.score || 0) - parseFloat(a.score || 0);
-  });
+  if (modeFilter === 'best') {
+    // entries est déjà trié par note : la première tentative vue est la meilleure
+    const seen = new Set();
+    filtered = filtered.filter(item => {
+      const key = item.user + '|' + item.subject;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+  filtered = filtered.slice().sort(sortFilter === 'date' ? (a, b) => new Date(b.date) - new Date(a.date) : byNote);
 
   const list = document.getElementById('leaderboard-list');
   if (!filtered.length) {
@@ -316,11 +332,11 @@ function renderBoard() {
     return `<div class="entry">
       <div class="rank">${index + 1}</div>
       <div>
-        <div class="subject">${item.subject || 'Inconnu'}</div>
-        <div class="name">${item.user || 'Invité'}</div>
-        <div class="meta">${formatDateLabel(item.date)}<br>${item.max ? `Sur ${item.max}` : ''}</div>
+        <div class="subject">${escapeHtml(item.subject || 'Inconnu')}</div>
+        <div class="name">${escapeHtml(item.user || 'Invité')}</div>
+        <div class="meta">${escapeHtml(formatDateLabel(item.date))}</div>
       </div>
-      <div class="score">${item.score || '0'}/${item.max || '0'}<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0}%</span></div>
+      <div class="score">${formatNote(item.note)}/20<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
     </div>`;
   }).join('');
 }
@@ -339,7 +355,7 @@ async function refreshBoard() {
     const message = remoteStatus === 'ready'
       ? `Classement mis à jour: ${count} résultat(s) chargés.`
       : remoteStatus === 'unavailable'
-        ? 'Connexion Supabase indisponible sur cet appareil.'
+        ? 'Classement en ligne indisponible sur cet appareil.'
         : 'Impossible de joindre le classement en ligne.';
     status.textContent = message;
     status.className = `status ${remoteStatus === 'ready' ? '' : remoteStatus === 'unavailable' ? '' : 'error'}`.trim();
@@ -349,13 +365,15 @@ async function refreshBoard() {
 function resetFilters() {
   document.getElementById('subject-filter').value = 'all';
   document.getElementById('user-filter').value = 'all';
-  document.getElementById('sort-filter').value = 'score';
+  document.getElementById('mode-filter').value = 'best';
+  document.getElementById('sort-filter').value = 'note';
   renderBoard();
 }
 
 document.getElementById('subject-filter').addEventListener('change', renderBoard);
 document.getElementById('user-filter').addEventListener('change', renderBoard);
 document.getElementById('sort-filter').addEventListener('change', renderBoard);
+document.getElementById('mode-filter').addEventListener('change', renderBoard);
 refreshBoard();
 </script>
 </body>
