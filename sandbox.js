@@ -1445,10 +1445,12 @@ function startExam(options) {
   );
   let timerMins = 0;
 
+  // Barème choisi par l'utilisateur, pour tous les modes
+  const gradingConfig = getCurrentGradingConfig();
+  correctPoints = gradingConfig.good;
+  wrongPoints = gradingConfig.bad;
+
   if (activeModule === "partiel") {
-    const gradingConfig = getCurrentGradingConfig();
-    correctPoints = gradingConfig.good;
-    wrongPoints = gradingConfig.bad;
     const presetCount = parseInt(
       document.getElementById("partiel-size")?.value || "25",
       10,
@@ -1460,9 +1462,6 @@ function startExam(options) {
     requestedCount = Number.isFinite(customCount) ? customCount : presetCount;
     requestedCount = Math.max(5, requestedCount || 25);
     pool = questionBank;
-  } else {
-    correctPoints = 0.25;
-    wrongPoints = 0.083;
   }
 
   const timerValue =

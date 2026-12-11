@@ -45,6 +45,9 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
 .mini p{font-size:.84rem;color:#b7c7e6;line-height:1.5}
 .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-size:.74rem;color:#dbe8ff}
+.name .tag{margin-left:6px;padding:2px 8px;font-size:.68rem;vertical-align:middle}
+.guest-tag{background:rgba(148,163,184,.18)!important;color:#cbd5e1!important}
+.account-tag{background:rgba(46,204,113,.18)!important;color:#a7f3c4!important;border-color:rgba(46,204,113,.35)!important}
 .status{margin-top:10px;font-size:.82rem;color:#9fb0c8}
 .status.loading{color:#ffd8d4}
 .status.error{color:#ffb3a8}
@@ -77,6 +80,11 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
       <div class="filters">
         <select id="subject-filter"></select>
         <select id="user-filter"></select>
+        <select id="who-filter">
+          <option value="all">Comptes + invités</option>
+          <option value="accounts">Comptes seulement</option>
+          <option value="guests">Invités seulement</option>
+        </select>
         <select id="mode-filter">
           <option value="best">Meilleur score par personne</option>
           <option value="all">Toutes les tentatives</option>
@@ -141,6 +149,19 @@ function noteOn10(item) {
   const max = Number(item.max) || 0;
   if (max <= 0) return 0;
   return Math.round((Number(item.score) || 0) / max * 10 * 10) / 10;
+}
+
+function isGuest(user) {
+  return /^invit[ée]/i.test(String(user || '').trim()) || !String(user || '').trim();
+}
+
+function userLabel(user) {
+  const name = String(user || '').trim();
+  if (isGuest(name)) {
+    const label = /#\d+/.test(name) ? name : 'Invité (sans numéro)';
+    return `${escapeHtml(label)} <span class="tag guest-tag">invité</span>`;
+  }
+  return `${escapeHtml(name)} <span class="tag account-tag">compte</span>`;
 }
 
 function formatNote(value) {
@@ -301,7 +322,10 @@ function renderBoard() {
   const userFilter = document.getElementById('user-filter').value || 'all';
   const sortFilter = document.getElementById('sort-filter').value || 'note';
   const modeFilter = document.getElementById('mode-filter').value || 'best';
+  const whoFilter = document.getElementById('who-filter').value || 'all';
   let filtered = entries.filter(item => (subjectFilter === 'all' || (item.subject || 'Inconnu') === subjectFilter) && (userFilter === 'all' || (item.user || 'Invité') === userFilter));
+  if (whoFilter === 'accounts') filtered = filtered.filter(item => !isGuest(item.user));
+  if (whoFilter === 'guests') filtered = filtered.filter(item => isGuest(item.user));
   if (modeFilter === 'best') {
     // entries est déjà trié par note : la première tentative vue est la meilleure
     const seen = new Set();
@@ -333,7 +357,7 @@ function renderBoard() {
       <div class="rank">${index + 1}</div>
       <div>
         <div class="subject">${escapeHtml(item.subject || 'Inconnu')}</div>
-        <div class="name">${escapeHtml(item.user || 'Invité')}</div>
+        <div class="name">${userLabel(item.user)}</div>
         <div class="meta">${escapeHtml(formatDateLabel(item.date))}</div>
       </div>
       <div class="score">${formatNote(item.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
@@ -366,6 +390,7 @@ function resetFilters() {
   document.getElementById('subject-filter').value = 'all';
   document.getElementById('user-filter').value = 'all';
   document.getElementById('mode-filter').value = 'best';
+  document.getElementById('who-filter').value = 'all';
   document.getElementById('sort-filter').value = 'note';
   renderBoard();
 }
@@ -374,6 +399,7 @@ document.getElementById('subject-filter').addEventListener('change', renderBoard
 document.getElementById('user-filter').addEventListener('change', renderBoard);
 document.getElementById('sort-filter').addEventListener('change', renderBoard);
 document.getElementById('mode-filter').addEventListener('change', renderBoard);
+document.getElementById('who-filter').addEventListener('change', renderBoard);
 refreshBoard();
 </script>
 </body>

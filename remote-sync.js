@@ -127,12 +127,35 @@
     ].join("|");
   }
 
+  // Les invités (sans compte) reçoivent un numéro propre à l'appareil,
+  // pour qu'on puisse les différencier dans le classement.
+  function isGuestName(name) {
+    var n = String(name || "").trim().toLowerCase();
+    return !n || n === "invité" || n === "invite" || n === "guest";
+  }
+
+  function guestName(name) {
+    if (!isGuestName(name)) return name;
+    var code = "";
+    try {
+      code = localStorage.getItem("qcm_guest_code") || "";
+      if (!/^\d{4}$/.test(code)) {
+        code = String(Math.floor(1000 + Math.random() * 9000));
+        localStorage.setItem("qcm_guest_code", code);
+      }
+    } catch (e) {
+      code = "";
+    }
+    return code ? "Invité #" + code : "Invité";
+  }
+
   function pushResult(entry) {
     if (!hasRemote())
       return Promise.resolve({ ok: false, reason: "missing-config" });
 
     var cfg = getConfig();
     var payload = normalizeEntry(entry);
+    payload.user = guestName(payload.user);
     var signature = leaderboardSignature(payload);
     var now = Date.now();
 
