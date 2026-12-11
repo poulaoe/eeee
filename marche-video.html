@@ -31,18 +31,41 @@ button:disabled{opacity:.35;cursor:default}
 .fin{background:linear-gradient(135deg,#27ae60,#2ecc71);border:0;color:#fff}
 #res textarea{width:100%;min-height:150px;font:14px ui-monospace,monospace;background:#0f3460;color:#e8e8f0;border:1px solid #2d2d50;border-radius:8px;padding:8px;margin-top:8px}
 .score{font-size:22px;font-weight:800;margin:12px 0 4px}
+.panel{background:#16213e;border:1px solid #2d2d50;border-radius:14px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
+.prow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.clock{display:flex;align-items:center;gap:10px;background:#0f1a33;border-radius:12px;padding:6px 8px 6px 14px}
+.clock .tm{font:800 26px ui-monospace,monospace;min-width:86px}
+.gobtn{background:#27ae60;border-color:#27ae60;color:#fff}
+.prog{flex:1;min-width:180px}.progtxt{font-weight:700;font-size:15px;margin-bottom:5px;color:#cfd8e6}
+.progbar{height:10px;background:#0f1a33;border-radius:6px;overflow:hidden}#progfill{height:100%;width:0;background:linear-gradient(90deg,#3498db,#2ecc71);transition:width .3s}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#9fb0c8;text-transform:uppercase;letter-spacing:.4px}
+.fld select{width:100%;text-transform:none;letter-spacing:0}
+.cust{display:flex;align-items:center;gap:6px;color:#e8e8f0;font-size:16px}.cust input{width:72px;padding:9px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff;font:700 15px system-ui}
+.pact{display:flex;gap:10px;flex-wrap:wrap}.pact button{flex:1;min-width:160px}
+.exambtn{background:#c0392b;border-color:#e74c3c;color:#fff}
+.info{font-size:14px;color:#9fb0c8}.info summary{cursor:pointer;font-weight:700;color:#b8c6da}
+.examnote{background:rgba(192,57,43,.15);border-left:4px solid #e74c3c;padding:8px 12px;border-radius:8px;margin:0 0 12px;font-size:15px}
 </style><link rel="stylesheet" href="theme.css">
 </head><body><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
 <h1>🎥 Marche patho en vidéo</h1>
-<p class="sub">« Comme la prof » = hémiplégies, prothèses de genou et vidéos montrées dans son cours (les plus proches de l'examen). Un patient à la fois : sa vidéo reste en haut pendant toutes ses questions, et elle s'arrête quand tu passes au patient suivant. Son coupé au départ. Vrais patients : Mission Gait.</p>
-<div class="bar"><span class="tm" id="tm">00:00</span><button id="go">▶ Start</button>
-<label>Vidéos <select id="set"><option value="prof" selected>Comme la prof</option><option value="all">Toutes</option></select></label>
-<label>Patients <select id="nb"><option>3</option><option selected>5</option><option>8</option><option>12</option><option value="999">Tous</option></select></label>
-<label>Barème <select id="bar"><option value="simple" selected>Simple (+1 / 0)</option><option value="bac">Bac (+0,25 / −0,083)</option><option value="custom">Personnalisé</option></select></label>
-<span id="custbox" style="display:none">+<input id="cg" type="number" step="0.01" value="1" style="width:70px;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff"> −<input id="cb" type="number" step="0.01" value="0.33" style="width:70px;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff"></span>
-<span class="grow"></span><span id="cnt"></span><button id="re">↺ Nouveau tirage</button><button id="exam" style="background:#c0392b;border-color:#e74c3c">⏱️ Mode examen</button></div>
-<p class="sub" id="examinfo" style="display:none">Mode examen, comme l'Activité 4 : 20 QCU, 40 minutes (1 vidéo, ou 2 si le patient a moins de 20 questions). Ton affiche est autorisée. Quand le temps est fini, c'est corrigé tout seul.</p>
+<p class="sub">Un patient à la fois · vidéo sans son · vrais patients (Mission Gait).</p>
+<div class="panel">
+ <div class="prow">
+  <div class="clock"><span class="tm" id="tm">00:00</span><button id="go" class="gobtn">▶ Start</button></div>
+  <div class="prog"><div class="progtxt" id="cnt">0 / 0 répondues</div><div class="progbar"><div id="progfill"></div></div></div>
+ </div>
+ <div class="pgrid">
+  <label class="fld"><span>🎬 Vidéos</span><select id="set"><option value="prof" selected>Comme la prof</option><option value="all">Toutes</option></select></label>
+  <label class="fld"><span>🧑 Patients</span><select id="nb"><option>3</option><option selected>5</option><option>8</option><option>12</option><option value="999">Tous</option></select></label>
+  <label class="fld"><span>🧮 Barème</span><select id="bar"><option value="simple" selected>Simple (+1 / 0)</option><option value="bac">Bac (+0,25 / −0,083)</option><option value="custom">Personnalisé</option></select></label>
+  <div class="fld" id="custbox" style="display:none"><span>Points</span><div class="cust">+<input id="cg" type="number" step="0.01" value="1"> −<input id="cb" type="number" step="0.01" value="0.33"></div></div>
+ </div>
+ <div class="pact"><button id="re">↺ Nouveau tirage</button><button id="exam" class="exambtn">⏱️ Mode examen</button></div>
+ <details class="info"><summary>ℹ️ C'est quoi « Comme la prof » ?</summary>Hémiplégies, prothèses de genou et vidéos montrées dans son cours : les plus proches de l'examen. La vidéo reste en haut pendant les questions du patient et s'arrête quand tu passes au suivant.</details>
+</div>
+<p class="examnote" id="examinfo" style="display:none">⏱️ <b>Mode examen</b> : 20 QCU · 40 min · ton affiche est autorisée · correction automatique à la fin.</p>
 <div id="pills"></div>
 <div class="card">
  <div class="suj" id="suj"></div>
@@ -104,7 +127,7 @@ $('go').onclick=()=>{run=!run;if(run){iv=setInterval(tick,1000);$('go').textCont
 function bareme(){const v=$('bar').value;if(v==='bac')return{g:.25,b:.083,l:'Bac (+0,25 / −0,083)'};
   if(v==='custom'){const n=(id,f)=>{const x=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(x)?x:f};const g=n('cg',1),b=n('cb',0);return{g,b,l:'Personnalisé (+'+g+' / −'+b+')'}}
   return{g:1,b:0,l:'Simple (+1 / 0)'}}
-$('bar').onchange=()=>{$('custbox').style.display=$('bar').value==='custom'?'inline':'none'};
+$('bar').onchange=()=>{$('custbox').style.display=$('bar').value==='custom'?'flex':'none'};
 $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').click();let ok=0,nb=0;const lines=[];
   all().forEach(({x,s})=>{const a=ans[x.n];if(a==null)return;nb++;const g=x.o.findIndex(o=>o.k===0);if(a===g)ok++;
     lines.push((x.n+1)+' ('+s.sujet+') '+(a===g?'correct':'faux, j\'ai répondu : '+x.o[a].t+' / bonne réponse : '+x.o[g].t))});
@@ -127,4 +150,5 @@ $('nb').onchange=()=>$('re').click();
 $('set').onchange=()=>{BANK=$('set').value==='prof'?ALL.filter(s=>PROF.includes(s.video)):ALL;$('re').click()};
 draw();
 }
-</script></body></html>
+</script><script>(function(){var c=document.getElementById('cnt'),f=document.getElementById('progfill');function u(){var m=(c.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);f.style.width=m&&+m[2]?(100*m[1]/m[2])+'%':'0'}new MutationObserver(u).observe(c,{childList:true,characterData:true,subtree:true});u()})();</script>
+</body></html>
