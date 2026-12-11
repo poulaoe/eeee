@@ -71,7 +71,7 @@ body:not(.setup) .setup-only{display:none!important}
  </div>
  <div class="pgrid setup-only">
   <label class="fld"><span>🎬 Vidéos</span><select id="set"><option value="prof" selected>Comme la prof</option><option value="all">Toutes</option></select></label>
-  <label class="fld"><span>🧑 Patients</span><select id="nb"><option>3</option><option selected>5</option><option>8</option><option>12</option><option value="999">Tous</option></select></label>
+  <label class="fld"><span>📝 Questions</span><select id="nb"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option value="999">Toutes</option></select></label>
   <label class="fld"><span>🧮 Barème</span><select id="bar"><option value="simple" selected>Simple (+1 / 0)</option><option value="bac">Bac (+0,25 / −0,083)</option><option value="custom">Personnalisé</option></select></label>
   <div class="fld" id="custbox" style="display:none"><span>Points</span><div class="cust">+<input id="cg" type="number" step="0.01" value="1"> −<input id="cb" type="number" step="0.01" value="0.33"></div></div>
  </div>
@@ -100,14 +100,18 @@ body:not(.setup) .setup-only{display:none!important}
 const ALL=window.MARCHE_VIDEO_BANK||[];const PROF=['IV_IsstW-gA','ihz74Zv6D84','khuHQ-Nx5bM','0CdEPm-VYwA','7jJVj2ZNk_E','ntzzSZW8plk','9PO8BwtrBSU','Rk7vzPpvQ_E','O1QibgYaKbY','N9tJ7I4ls6I','4WzMGykqM1Q','9D8CmMabNJY','3AzshMAnImg'];let BANK=ALL.filter(s=>PROF.includes(s.video)),L='ABCD',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;const LIM=40*60;
+let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;let LIM=40*60;const NQ=()=>+$('nb').value;
 function draw(){
   let last='';try{last=localStorage.getItem('mvExamLast')||''}catch(_){}
   let P0;
-  if(EXAM){const order=sh(BANK);order.sort((x,y)=>((x.video===last)-(y.video===last))||((x.questions.length<20)-(y.questions.length<20)));let left=20;P0=[];
-    for(const s of order){if(left<=0)break;const k=Math.min(left,s.questions.length);P0.push({s,qs:sh(s.questions.map((q,i)=>i)).slice(0,k).sort((x,y)=>x-y).map(i=>s.questions[i])});left-=k}
-    if(P0[0])try{localStorage.setItem('mvExamLast',P0[0].s.video)}catch(_){}}
-  else P0=sh(BANK).slice(0,+$('nb').value).map(s=>({s,qs:s.questions}));
+  const N=EXAM&&NQ()>=999?20:NQ();
+  // complète avec d'autres vidéos jusqu'à N questions ; si le jeu choisi ne suffit pas, puise dans toutes les vidéos
+  const pool=sh(BANK).concat(sh(ALL.filter(s=>!BANK.includes(s))));
+  const order=EXAM?pool.slice().sort((x,y)=>(BANK.includes(y)-BANK.includes(x))||((x.video===last)-(y.video===last))||((x.questions.length<N)-(y.questions.length<N))):pool;
+  let left=N;P0=[];
+  for(const s of order){if(left<=0)break;if(!EXAM&&N>=999&&!BANK.includes(s))break;const k=Math.min(left,s.questions.length);
+    P0.push({s,qs:k===s.questions.length?s.questions:sh(s.questions.map((q,i)=>i)).slice(0,k).sort((x,y)=>x-y).map(i=>s.questions[i])});left-=k}
+  if(EXAM){LIM=N*2*60;if(P0[0])try{localStorage.setItem('mvExamLast',P0[0].s.video)}catch(_){}}
   P=P0.map(({s,qs})=>({s,qs:qs.map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
   let n=0;P.forEach(p=>p.qs.forEach(x=>x.n=n++));
   ans={};cur=0;done=false;loaded='';$('res').innerHTML='';show();
@@ -177,8 +181,8 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   $('res').onclick=e=>{const b=e.target.closest('button[data-rr]');if(!b)return;const it=all().find(o=>o.x.n===+b.dataset.rr);if(!it||!window.qcmReport)return;const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);
     qcmQuickReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
   show();$('res').scrollIntoView({behavior:'smooth'})};
-$('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;$('tm').textContent=EXAM?'40:00':'00:00';draw();scrollTo(0,0)};
-$('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;$('re').click();if(EXAM&&!run)$('go').click()};
+$('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;draw();$('tm').textContent=EXAM?String(LIM/60).padStart(2,'0')+':00':'00:00';const ei=$('examinfo');if(ei)ei.innerHTML='⏱️ <b>Mode examen</b> : '+P.reduce((a,p)=>a+p.qs.length,0)+' QCU sur '+P.length+' vidéo'+(P.length>1?'s':'')+' · '+LIM/60+' min · ton affiche est autorisée · correction automatique à la fin.';scrollTo(0,0)};
+$('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('re').click();if(EXAM&&!run)$('go').click()};
 $('nb').onchange=()=>$('re').click();
 $('set').onchange=()=>{BANK=$('set').value==='prof'?ALL.filter(s=>PROF.includes(s.video)):ALL;$('re').click()};
 
