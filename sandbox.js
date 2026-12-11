@@ -1754,7 +1754,6 @@ function buildUI() {
         <button class="btn btn-prev" onclick="goTo(${i - 1})" ${i === 0 ? "disabled" : ""}>← Précédent</button>
         <button class="btn btn-skip" onclick="clearOpt(${i})">Effacer la sélection</button>
         <button class="btn btn-skip btn-skip-next" onclick="goTo(${i < currentSession.length - 1 ? i + 1 : i})">Passer →</button>
-        <button class="report-btn" onclick="openReportModal(${i})" style="background:transparent;border:1px solid #e74c3c;color:#e74c3c;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:700;margin-left:auto">🚩 Signaler</button>
         ${i < currentSession.length - 1 ? `<button class="btn btn-next" onclick="goTo(${i + 1})">Suivant →</button>` : "<span></span>"}
       </div>`;
     document.getElementById("questions-zone").appendChild(card);
@@ -1868,7 +1867,7 @@ function showResults() {
         <div class="corr-ans">Ta réponse : <span class="${ua === ca ? "corr-ok" : "corr-ko"}">${escapeHtml(ut)}</span></div>
         <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
         <div class="corr-expl">💡 ${escapeHtml(item.e || "Explication indisponible")}</div>
-        <div style="margin-top:8px"><button onclick="openReportModal(${i})" style="background:transparent;border:1px solid #e74c3c;color:#e74c3c;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:.7rem;font-weight:700">🚩 Signaler cette question</button></div>
+        <div style="margin-top:8px"><button class="corr-rep" onclick="openReportModal(${i})">🚩 Je pense que la correction est fausse</button></div>
       </div>`;
   });
   const sessionSize = Math.max(
@@ -1925,7 +1924,7 @@ function showResults() {
     <div class="score-card">
       <div style="font-size:2rem;margin-bottom:6px">${emoji}</div>
       <div class="score-num" style="color:${finalNoteValue >= 10 ? "#2ecc71" : finalNoteValue >= 8 ? "#f39c12" : "#e74c3c"}">${(finalNoteValue / 2).toFixed(2)}<span style="font-size:1.4rem">/10</span></div>
-      <div style="color:#aaa;font-size:.82rem;margin-top:4px">Note finale sur 20 • Score brut : ${rawScore}/${maxScore} • ${pct}% de bonnes réponses</div>
+      <div style="color:#aaa;font-size:.82rem;margin-top:4px">Note sur 10 • Score brut : ${rawScore}/${maxScore} • ${pct}% de bonnes réponses</div>
       <div class="score-detail">
         <div class="sc-box" style="color:#2ecc71">✅ ${correct} correctes</div>
         <div class="sc-box" style="color:#e74c3c">❌ ${wrong} incorrectes</div>

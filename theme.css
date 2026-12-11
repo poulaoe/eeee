@@ -13,3 +13,17 @@ button:not(:disabled):hover{filter:brightness(1.12)}
 button:not(:disabled):active{transform:scale(.98)}
 ::selection{background:rgba(124,92,255,.45)}
 *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+
+/* Corrections : cartes lisibles (toutes matières) */
+.corr-item{border-left-width:6px!important;padding:14px 16px!important;border-radius:12px!important}
+.corr-item .ch-badge{opacity:.6;font-size:.7rem}
+.corr-item .corr-q{font-size:1rem;font-weight:600;margin:4px 0 8px}
+.corr-item .corr-ans{padding:6px 10px;border-radius:8px;margin:4px 0;font-weight:600}
+.corr-item .corr-ans:has(.corr-ko){background:rgba(231,76,60,.12)}
+.corr-item .corr-ans:has(.corr-ok){background:rgba(46,204,113,.12)}
+.corr-rep{background:transparent;border:2px solid #e67e22;color:#f0a35e;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:10px;cursor:pointer}
+/* Carte de score (toutes matières) */
+.score-card{background:linear-gradient(135deg,#0f3460,#16213e);border-radius:16px;padding:24px;text-align:center;margin:10px 0 20px;border:1px solid #2d2d50}
+.score-num{font-size:3.4rem;font-weight:900;line-height:1.1;margin-bottom:4px}
+.score-detail{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sc-box{background:rgba(255,255,255,.06);border-radius:20px;padding:7px 14px;font-size:.95rem;font-weight:700}

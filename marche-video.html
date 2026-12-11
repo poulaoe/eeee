@@ -46,6 +46,16 @@ button:disabled{opacity:.35;cursor:default}
 .exambtn{background:#c0392b;border-color:#e74c3c;color:#fff}
 .info{font-size:14px;color:#9fb0c8}.info summary{cursor:pointer;font-weight:700;color:#b8c6da}
 .examnote{background:rgba(192,57,43,.15);border-left:4px solid #e74c3c;padding:8px 12px;border-radius:8px;margin:0 0 12px;font-size:15px}
+.rhead{display:flex;gap:18px;align-items:center;background:#16213e;border:1px solid #2d2d50;border-radius:14px;padding:16px;margin:10px 0 14px;flex-wrap:wrap}
+.rnote{font:900 52px system-ui;line-height:1}.rnote small{font-size:22px;color:#9fb0c8}
+.rstats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1}.st{padding:6px 12px;border-radius:20px;font-weight:800;font-size:15px}
+.st.ok{background:rgba(46,204,113,.15);color:#2ecc71}.st.ko{background:rgba(231,76,60,.15);color:#ff7b6b}.st.bl{background:rgba(255,255,255,.07);color:#aab}
+.rmeta{width:100%;color:#9fb0c8;font-size:14px}
+.rpat{margin:0 0 16px}.rpt{font-weight:800;color:#e74c3c;font-size:15px;margin:0 0 8px}
+.rq{background:#16213e;border:1px solid #2d2d50;border-left:6px solid;border-radius:12px;padding:12px 14px;margin:0 0 10px}.rq.rok{border-left-color:#2ecc71}.rq.rko{border-left-color:#e74c3c}
+.rqt{font-size:16px;margin-bottom:8px}.ra{font-weight:700;padding:6px 10px;border-radius:8px;margin:4px 0}.ra.ok{background:rgba(46,204,113,.12);color:#2ecc71}.ra.ko{background:rgba(231,76,60,.12);color:#ff7b6b}
+.rex{color:#b8c6da;font-size:14px;margin:8px 0}.rrep{background:transparent;border:2px solid #e67e22;color:#f0a35e;font-size:14px;min-height:38px;padding:6px 12px}
+.rcopy{margin:10px 0;color:#b8c6da}.rcopy summary{cursor:pointer;font-weight:700}
 </style><link rel="stylesheet" href="theme.css">
 </head><body><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
@@ -107,7 +117,7 @@ function show(){
   $('qs').innerHTML=p.qs.map(x=>{const g=x.o.findIndex(o=>o.k===0),a=ans[x.n];
     return '<div class="q"><div class="qt">'+(x.n+1)+'. '+esc(x.q.q)+'</div>'+x.o.map((o,m)=>{let c='op';if(done&&a!=null){if(m===g)c+=' ok';else if(m===a)c+=' ko'}else if(m===a)c+=' sel';return '<button class="'+c+'" data-n="'+x.n+'" data-m="'+m+'">'+L[m]+'. '+esc(o.t)+'</button>'}).join('')+
     (done&&a!=null?'<div class="ex">'+(a===g?'✅ ':'❌ ')+esc(x.q.e)+(x.q.src==='mg'?' (étiquette officielle Mission Gait)':x.q.src==='claude'?' ⚠️ non officiel':'')+'</div>':'')+
-    '<button class="qr-btn" data-r="'+x.n+'">🚩 Signaler</button> '+(!done?'<button class="clrq" data-c="'+x.n+'"'+(a==null?' disabled':'')+' style="margin-top:6px;background:transparent;border:2px solid #e74c3c;color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;opacity:'+(a==null?'.4':'1')+'">✖ Effacer la sélection</button>':'')+'</div>'}).join('');
+    (done&&a!=null?'<button class="rrep" data-rr="'+x.n+'">🚩 Je pense que la correction est fausse</button>':'')+(!done?'<button class="clrq" data-c="'+x.n+'"'+(a==null?' disabled':'')+' style="margin-top:6px;background:transparent;border:2px solid #e74c3c;color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;opacity:'+(a==null?'.4':'1')+'">✖ Effacer la sélection</button>':'')+'</div>'}).join('');
   $('prev').disabled=cur===0;$('next').disabled=cur===P.length-1;
   $('pills').innerHTML=P.map((p,i)=>{let c='pill';const ns=p.qs.map(x=>x.n);
     if(done){const r=p.qs.filter(x=>ans[x.n]!=null);c+=!r.length?' skip':(r.every(x=>ans[x.n]===x.o.findIndex(o=>o.k===0))?' ok':' ko')}else if(ns.some(n=>ans[n]!=null))c+=' ans';
@@ -116,6 +126,7 @@ function show(){
 }
 function go(i){if(i<0||i>=P.length||i===cur)return;yt('pauseVideo');cur=i;show();$('suj').scrollIntoView({behavior:'smooth'})}
 $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rr!=null){const it=all().find(o=>o.x.n===+b.dataset.rr);if(it&&window.qcmReport){const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)}return}
   if(b.dataset.r!=null){const it=all().find(o=>o.x.n===+b.dataset.r);if(it&&window.qcmReport)qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:it.x.q.q},b);return}
   if(done)return;
   if(b.dataset.c!=null){delete ans[+b.dataset.c];show();return}
@@ -141,8 +152,18 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   if(nb){try{const user=(localStorage.getItem('qcm_signed_user')||'').trim()||'Invité';const r={date:new Date().toISOString(),subject:'Marche vidéo',user,score:+note10.toFixed(2),max:10,pct:Math.round(ok/nb*100)};
     const lb=JSON.parse(localStorage.getItem('qcm_leaderboard_v1')||'[]');lb.unshift(r);localStorage.setItem('qcm_leaderboard_v1',JSON.stringify(lb.slice(0,100)));
     if(window.QCM_REMOTE&&typeof window.QCM_REMOTE.pushResult==='function')window.QCM_REMOTE.pushResult(r).catch?.(()=>{})}catch(_){}}
-  $('res').innerHTML='<div class="score">'+ok+' / '+nb+' répondues · '+note10.toFixed(1).replace('.',',')+'/10</div><div class="alt">Barème : '+B.l+'</div><div class="alt">Les numéros en rouge = patients avec une erreur. Clique dessus pour revoir la vidéo et la correction.</div><textarea readonly id="tx"></textarea><button id="cp">📋 Copier mes résultats</button>';
+  const pct=nb?Math.round(ok/nb*100):0,col=note10>=5?'#2ecc71':'#e74c3c',blank=all().length-nb;
+  let h='<div class="rhead"><div class="rnote" style="color:'+col+'">'+note10.toFixed(1).replace('.',',')+'<small>/10</small></div><div class="rstats"><span class="st ok">✅ '+ok+' juste'+(ok>1?'s':'')+'</span><span class="st ko">❌ '+(nb-ok)+' faux</span><span class="st bl">⚪ '+blank+' sans réponse</span><div class="rmeta">Barème '+esc(B.l)+' · temps '+$('tm').textContent+'</div></div></div>';
+  P.forEach(p=>{const qs=p.qs.filter(x=>ans[x.n]!=null);if(!qs.length)return;
+    h+='<div class="rpat"><div class="rpt">🎥 '+esc(p.s.sujet)+'</div>'+qs.map(x=>{const a=ans[x.n],g=x.o.findIndex(o=>o.k===0),good=a===g;
+      return '<div class="rq '+(good?'rok':'rko')+'"><div class="rqt"><b>'+(good?'✅':'❌')+' '+(x.n+1)+'.</b> '+esc(x.q.q)+'</div>'+
+      (good?'<div class="ra ok">Ta réponse : '+esc(x.o[a].t)+'</div>':'<div class="ra ko">Ta réponse : '+esc(x.o[a].t)+'</div><div class="ra ok">Bonne réponse : '+esc(x.o[g].t)+'</div>')+
+      '<div class="rex">💡 '+esc(x.q.e)+(x.q.src==='claude'?' ⚠️ non officiel':'')+'</div><button class="rrep" data-rr="'+x.n+'">🚩 Je pense que la correction est fausse</button></div>'}).join('')+'</div>'});
+  h+='<details class="rcopy"><summary>📋 Copier mes résultats (pour les envoyer à Claude)</summary><textarea readonly id="tx"></textarea><button id="cp">📋 Copier</button></details>';
+  $('res').innerHTML=h;
   $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
+  $('res').onclick=e=>{const b=e.target.closest('button[data-rr]');if(!b)return;const it=all().find(o=>o.x.n===+b.dataset.rr);if(!it||!window.qcmReport)return;const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);
+    qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
   show();$('res').scrollIntoView({behavior:'smooth'})};
 $('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;$('tm').textContent=EXAM?'40:00':'00:00';draw();scrollTo(0,0)};
 $('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;$('re').click();if(EXAM&&!run)$('go').click()};
