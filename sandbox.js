@@ -322,6 +322,8 @@ function getCurrentGradingConfig() {
     document.getElementById("partiel-grading")?.value || "bac";
   if (gradingMode === "simple")
     return { good: 1, bad: 0, label: "Simple (+1 / 0)" };
+  if (gradingMode === "patho")
+    return { good: 1, bad: 1 / 3, label: "Partiel patho (+1 / −1/3)" };
   if (gradingMode === "custom") {
     const parseCustomValue = (value, fallback) => {
       const normalized = String(value ?? "")
@@ -812,8 +814,100 @@ function cleanupDuplicateHomeUI() {
     });
 }
 
+// ── Questions rédigées : nombre de questions courtes et de cas cliniques réglable ──
+function qcSourceList() {
+  const src = window.QCBANK || window.QC_BANK || QC_BANK || [];
+  return Array.isArray(src) ? src.filter(Boolean) : [];
+}
+
+function qcHasKinds() {
+  return qcSourceList().some((x) => x.kind === "courte" || x.kind === "grande");
+}
+
+function qcSettingsKey() {
+  return "qcm_qc_settings::" + (window.SUBJECT_NAME || SUBJECT_NAME || "");
+}
+
+function readQcSettings() {
+  const defaults = Object.assign({ courtes: 4, grandes: 0 }, window.QC_DEFAULTS || {});
+  try {
+    const saved = JSON.parse(localStorage.getItem(qcSettingsKey()) || "null");
+    if (saved && Number.isFinite(saved.courtes) && Number.isFinite(saved.grandes)) return saved;
+  } catch (e) {}
+  return defaults;
+}
+
+function currentQcSettings() {
+  const c = parseInt(document.getElementById("qc-courtes")?.value, 10);
+  const g = parseInt(document.getElementById("qc-grandes")?.value, 10);
+  const saved = readQcSettings();
+  return {
+    courtes: Number.isFinite(c) ? c : saved.courtes,
+    grandes: Number.isFinite(g) ? g : saved.grandes,
+  };
+}
+
+function drawWrittenQuestions() {
+  const src = qcSourceList();
+  const { courtes, grandes } = currentQcSettings();
+  const pick = (list, n) => shuffle(list.slice()).slice(0, Math.max(0, n));
+  if (!qcHasKinds()) return pick(src, courtes);
+  const grandesList = src.filter((x) => x.kind === "grande");
+  const courtesList = src.filter((x) => x.kind !== "grande");
+  // questions courtes réparties sur des chapitres différents
+  const byCh = new Map();
+  shuffle(courtesList.slice()).forEach((x) => {
+    const k = x.ch || "";
+    if (!byCh.has(k)) byCh.set(k, []);
+    byCh.get(k).push(x);
+  });
+  const buckets = shuffle(Array.from(byCh.values()));
+  const chosen = [];
+  while (chosen.length < Math.min(courtes, courtesList.length)) {
+    buckets.forEach((bk) => { if (chosen.length < courtes && bk.length) chosen.push(bk.shift()); });
+  }
+  return pick(grandesList, grandes).concat(chosen);
+}
+
+function ensureQcControls() {
+  if (document.getElementById("qc-box")) return;
+  const src = qcSourceList();
+  if (!src.length) return;
+  const anchor = document.getElementById("grading-box");
+  if (!anchor) return;
+  const kinds = qcHasKinds();
+  const nC = src.filter((x) => x.kind !== "grande").length;
+  const nG = src.filter((x) => x.kind === "grande").length;
+  const saved = readQcSettings();
+  const opts = (max, val) =>
+    Array.from({ length: max + 1 }, (_, i) => `<option value="${i}"${i === val ? " selected" : ""}>${i}</option>`).join("");
+  const selStyle = "width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff";
+  const lblStyle = "display:block;color:#ccd;margin-bottom:6px;font-size:.84rem";
+  const box = document.createElement("div");
+  box.id = "qc-box";
+  box.style.cssText = "background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
+  box.innerHTML = `
+    <div style="display:grid;grid-template-columns:${kinds ? "1fr 1fr" : "1fr"};gap:10px">
+      <div>
+        <label for="qc-courtes" style="${lblStyle}">${kinds ? "Questions courtes" : "Questions rédigées"} (${nC} dispo)</label>
+        <select id="qc-courtes" style="${selStyle}">${opts(Math.min(nC, 15), Math.min(saved.courtes, nC))}</select>
+      </div>
+      ${kinds ? `<div>
+        <label for="qc-grandes" style="${lblStyle}">Cas cliniques / grandes questions (${nG} dispo)</label>
+        <select id="qc-grandes" style="${selStyle}">${opts(Math.min(nG, 6), Math.min(saved.grandes, nG))}</select>
+      </div>` : ""}
+    </div>
+    <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">À la fin du quiz, sous la note. Mets 0 pour ne pas en avoir.</div>`;
+  anchor.insertAdjacentElement("afterend", box);
+  const save = () => {
+    try { localStorage.setItem(qcSettingsKey(), JSON.stringify(currentQcSettings())); } catch (e) {}
+  };
+  box.querySelectorAll("select").forEach((el) => el.addEventListener("change", save));
+}
+
 function initSandboxPage() {
   cleanupDuplicateHomeUI();
+  try { ensureQcControls(); } catch (e) { console.warn(e); }
   SUBJECT_NAME = window.SUBJECT_NAME || SUBJECT_NAME;
   SUBJECT_DESC = window.SUBJECT_DESC || SUBJECT_DESC;
   BANK = window.BANK || BANK;
@@ -1222,45 +1316,45 @@ function saveRecentQuestionKeys(subjectName, keys) {
 }
 
 function pickSessionWithHistory(pool, totalCount, options) {
+  // Chaque tirage couvre tous les chapitres (tour à tour), en privilégiant
+  // dans chaque chapitre les questions pas vues récemment.
   const wanted = Math.min(totalCount, pool.length);
   if (wanted <= 0) return [];
   const config = options || {};
   const recent = loadRecentQuestionKeys(SUBJECT_NAME);
   const recentWindow = Math.max(wanted * 3, 60);
   const recentSet = new Set(recent.slice(0, recentWindow));
-  let candidatePool = pool;
-  if (pool.length > wanted && recentSet.size) {
-    const fresh = pool.filter((q) => !recentSet.has(questionKey(q)));
-    if (fresh.length >= wanted) candidatePool = fresh;
-    else if (fresh.length > 0) {
-      const older = shuffle(pool.filter((q) => recentSet.has(questionKey(q))));
-      candidatePool = fresh.concat(older.slice(0, wanted - fresh.length));
+  const previousSet = new Set(config.forceDifferent ? lastDrawQuestionKeys : []);
+  const staleness = (q) => {
+    const k = questionKey(q);
+    return (previousSet.has(k) ? 2 : 0) + (recentSet.has(k) ? 1 : 0);
+  };
+  const byChapter = new Map();
+  pool.forEach((q) => {
+    const ch = q.ch || "Sans chapitre";
+    if (!byChapter.has(ch)) byChapter.set(ch, []);
+    byChapter.get(ch).push(q);
+  });
+  const buckets = shuffle(Array.from(byChapter.values())).map((list) =>
+    shuffle(list).sort((a, b) => staleness(a) - staleness(b)),
+  );
+  const draw = [];
+  while (draw.length < wanted) {
+    let progressed = false;
+    for (const bucket of buckets) {
+      if (draw.length >= wanted) break;
+      if (bucket.length) {
+        draw.push(bucket.shift());
+        progressed = true;
+      }
     }
+    if (!progressed) break;
   }
-  if (
-    config.forceDifferent &&
-    lastDrawQuestionKeys.length &&
-    candidatePool.length > wanted
-  ) {
-    const previousSet = new Set(lastDrawQuestionKeys);
-    const fresh = candidatePool.filter((q) => !previousSet.has(questionKey(q)));
-    if (fresh.length >= wanted) candidatePool = fresh;
-    else if (fresh.length > 0) {
-      const older = shuffle(
-        candidatePool.filter((q) => previousSet.has(questionKey(q))),
-      );
-      candidatePool = fresh.concat(older.slice(0, wanted - fresh.length));
-    }
-  }
-  let draw = getVariedBalancedDraw(candidatePool, wanted);
-  if (draw.length < wanted) {
-    const used = new Set(draw.map(questionKey));
-    const rest = shuffle(pool.filter((q) => !used.has(questionKey(q))));
-    draw = draw.concat(rest).slice(0, wanted);
-  }
-  saveRecentQuestionKeys(SUBJECT_NAME, draw.map(questionKey).concat(recent));
-  lastDrawQuestionKeys = draw.map(questionKey);
-  return draw;
+  const finalDraw = shuffle(draw);
+  saveRecentQuestionKeys(SUBJECT_NAME, finalDraw.map(questionKey).concat(recent));
+  lastDrawQuestionKeys = finalDraw.map(questionKey);
+  lastSessionSignature = examSignature(finalDraw);
+  return finalDraw;
 }
 
 function getBalancedDraw(pool, totalCount) {
@@ -1514,9 +1608,7 @@ function startExam(options) {
   } else {
     setMessageZone("");
   }
-  const qcSource = window.QCBANK || window.QC_BANK || QC_BANK || [];
-  const shuffledQC = shuffle([...Array(qcSource.length).keys()]);
-  currentQC = shuffledQC.slice(0, 4).map((i) => qcSource[i]);
+  currentQC = drawWrittenQuestions();
 
   answers = new Array(currentSession.length).fill(null);
   shuffledOpts = [];
@@ -1752,7 +1844,8 @@ function showResults() {
   const qcHTML = (Array.isArray(currentQC) ? currentQC : [])
     .map((qc, i) => {
       const item = qc || {};
-      return `<div class="qc-item"><div class="qc-q">Q${i + 1}. ${escapeHtml(item.q || "Question courte")}</div><button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible")}</div></div>`;
+      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
+      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div><button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div></div>`;
     })
     .join("");
   resultsEl.innerHTML = `
@@ -1767,7 +1860,7 @@ function showResults() {
         <div class="sc-box">⏱ ${mu}min ${su.toString().padStart(2, "0")}s</div>
       </div>
     </div>
-    <div id="qc-section"><h2>📝 QUESTIONS COURTES — Rédige d'abord, puis dévoile</h2>${qcHTML}</div>
+    ${qcHTML ? `<div id="qc-section"><h2>📝 QUESTIONS RÉDIGÉES — Rédige d'abord, puis dévoile</h2>${qcHTML}</div>` : ""}
     <div style="margin-top:14px">
       <h3 style="color:#e74c3c;margin-bottom:10px;font-size:.92rem">📋 CORRECTIONS DÉTAILLÉES</h3>
       ${corrHTML || '<div class="corr-item skipped">Aucune correction disponible.</div>'}
