@@ -943,8 +943,8 @@ function buildUI(){
     card.className='qcard' + (i === 0 ? ' active' : '');
     card.id='qcard-'+i;
     card.innerHTML=`
-      <div class="chapitre-tag">${escapeHtml(q.ch)} — ${escapeHtml(q.label)}</div>
-      <div class="qtag ${tc}">${tt}</div>
+
+      ${q.type === 'fausse' || q.type === 'vraie' ? `<div class="qtag ${tc}">${tt}</div>` : ''}
       <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>
       <div class="opts" id="opts-${i}">
         ${shuffledOpts[i].map((o, oi) => `<button class="opt" id="opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join('')}

@@ -908,6 +908,7 @@ function ensureQcControls() {
 function initSandboxPage() {
   cleanupDuplicateHomeUI();
   try { ensureQcControls(); } catch (e) { console.warn(e); }
+  try { ensureDisplayToggle(); } catch (e) { console.warn(e); }
   SUBJECT_NAME = window.SUBJECT_NAME || SUBJECT_NAME;
   SUBJECT_DESC = window.SUBJECT_DESC || SUBJECT_DESC;
   BANK = window.BANK || BANK;
@@ -1682,12 +1683,44 @@ function startExam(options) {
   document.getElementById("nav-pills").style.display = "flex";
   document.getElementById("main").style.display = "block";
   const floatingClearBtn = document.getElementById("floating-clear-btn");
-  if (floatingClearBtn) floatingClearBtn.style.display = "inline-flex";
+  if (floatingClearBtn) floatingClearBtn.style.display = "none"; // doublon du bouton de la question
   buildUI();
+}
+
+// Affichage : une question à la fois, ou toutes à la suite (comme une copie papier)
+function isAllOnOnePage() {
+  try { return localStorage.getItem("qcm_display_all") === "1"; } catch (e) { return false; }
+}
+
+function ensureDisplayToggle() {
+  if (document.getElementById("display-box")) return;
+  const anchor = document.getElementById("qc-box") || document.getElementById("grading-box");
+  if (!anchor) return;
+  const box = document.createElement("div");
+  box.id = "display-box";
+  box.style.cssText = "background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
+  box.innerHTML = `<label for="display-mode" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Affichage des questions</label>
+    <select id="display-mode" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+      <option value="one">Une par une</option>
+      <option value="all">Toutes à la suite (comme une copie)</option>
+    </select>`;
+  anchor.insertAdjacentElement("afterend", box);
+  const sel = box.querySelector("select");
+  sel.value = isAllOnOnePage() ? "all" : "one";
+  sel.addEventListener("change", () => {
+    try { localStorage.setItem("qcm_display_all", sel.value === "all" ? "1" : "0"); } catch (e) {}
+  });
+  if (!document.getElementById("all-mode-style")) {
+    const st = document.createElement("style");
+    st.id = "all-mode-style";
+    st.textContent = `#questions-zone.all-mode .qcard{display:block}#questions-zone.all-mode .btn-prev,#questions-zone.all-mode .btn-next,#questions-zone.all-mode .btn-skip-next{display:none}`;
+    document.head.appendChild(st);
+  }
 }
 
 function buildUI() {
   document.getElementById("questions-zone").innerHTML = "";
+  document.getElementById("questions-zone").classList.toggle("all-mode", isAllOnOnePage());
   document.getElementById("nav-pills").innerHTML = "";
   currentSession.forEach((q, i) => {
     const p = document.createElement("button");
@@ -1712,8 +1745,7 @@ function buildUI() {
     card.className = "qcard" + (i === 0 ? " active" : "");
     card.id = "qcard-" + i;
     card.innerHTML = `
-      <div class="chapitre-tag">${escapeHtml(q.ch)} — ${escapeHtml(q.label)}</div>
-      <div class="qtag ${tc}">${tt}</div>
+      ${q.type === "fausse" || q.type === "vraie" ? `<div class="qtag ${tc}">${tt}</div>` : ""}
       <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>
       <div class="opts" id="opts-${i}">
         ${shuffledOpts[i].map((o, oi) => `<button class="opt" id="opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join("")}
@@ -1721,7 +1753,7 @@ function buildUI() {
       <div class="qnav">
         <button class="btn btn-prev" onclick="goTo(${i - 1})" ${i === 0 ? "disabled" : ""}>← Précédent</button>
         <button class="btn btn-skip" onclick="clearOpt(${i})">Effacer la sélection</button>
-        <button class="btn btn-skip" onclick="goTo(${i < currentSession.length - 1 ? i + 1 : i})">Passer →</button>
+        <button class="btn btn-skip btn-skip-next" onclick="goTo(${i < currentSession.length - 1 ? i + 1 : i})">Passer →</button>
         <button class="report-btn" onclick="openReportModal(${i})" style="background:transparent;border:1px solid #e74c3c;color:#e74c3c;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:700;margin-left:auto">🚩 Signaler</button>
         ${i < currentSession.length - 1 ? `<button class="btn btn-next" onclick="goTo(${i + 1})">Suivant →</button>` : "<span></span>"}
       </div>`;
@@ -1759,7 +1791,8 @@ function goTo(idx) {
   currentQ = idx;
   document.getElementById("qcard-" + idx).classList.add("active");
   document.getElementById("pill-" + idx).classList.add("current");
-  window.scrollTo(0, 0);
+  if (isAllOnOnePage()) document.getElementById("qcard-" + idx).scrollIntoView({ behavior: "smooth", block: "start" });
+  else window.scrollTo(0, 0);
 }
 function updateProgress() {
   const done = answers.filter((a) => a !== null).length;
