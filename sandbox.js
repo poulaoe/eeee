@@ -1754,7 +1754,6 @@ function buildUI() {
         <button class="btn btn-prev" onclick="goTo(${i - 1})" ${i === 0 ? "disabled" : ""}>← Précédent</button>
         <button class="btn btn-skip" onclick="clearOpt(${i})">Effacer la sélection</button>
         <button class="btn btn-skip btn-skip-next" onclick="goTo(${i < currentSession.length - 1 ? i + 1 : i})">Passer →</button>
-        <button class="report-btn" onclick="openReportModal(${i})" style="background:transparent;border:1px solid #e74c3c;color:#e74c3c;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:700;margin-left:auto">🚩 Signaler</button>
         ${i < currentSession.length - 1 ? `<button class="btn btn-next" onclick="goTo(${i + 1})">Suivant →</button>` : "<span></span>"}
       </div>`;
     document.getElementById("questions-zone").appendChild(card);
