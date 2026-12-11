@@ -27,3 +27,24 @@ button:not(:disabled):active{transform:scale(.98)}
 .score-num{font-size:3.4rem;font-weight:900;line-height:1.1;margin-bottom:4px}
 .score-detail{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .sc-box{background:rgba(255,255,255,.06);border-radius:20px;padding:7px 14px;font-size:.95rem;font-weight:700}
+/* Résultats en modules */
+.rmods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0 12px}
+.rmod{background:#16213e;border:1px solid #2d2d50;border-radius:16px;padding:16px;margin:0 0 12px}
+.rmods .rmod{margin:0}
+.rmod-t{font-weight:800;font-size:1.05rem;margin-bottom:10px;color:#e8e8f0}.rmod-hint{font-weight:500;font-size:.8rem;color:#9fb0c8;margin-left:6px}
+.rmod-sub{color:#9fb0c8;font-size:.85rem;margin-top:8px;text-align:center}
+.rmod-note{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center}
+.ringin{width:120px;height:120px;border-radius:50%;background:#16213e;display:flex;align-items:baseline;justify-content:center;padding-top:34px}
+.ringin b{font-size:2.6rem;font-weight:900;line-height:1}.ringin small{font-size:1rem;color:#9fb0c8;margin-left:2px}
+.stl{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);margin:5px 0;font-weight:600}
+.stl.ok{background:rgba(46,204,113,.1);color:#2ecc71}.stl.ko{background:rgba(231,76,60,.1);color:#ff7b6b}
+.chrow{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto;gap:10px;align-items:center;margin:7px 0;font-size:.9rem}
+.chname{color:#cfd8e6}.chbar{height:10px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}.chbar div{height:100%;border-radius:6px}
+.chval{font-weight:700;white-space:nowrap}
+.cfilt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cf{background:#0f3460;border:1px solid #2d2d50;color:#cfd8e6;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.88rem}
+.cf.on{background:#3498db;border-color:#3498db;color:#fff}
+#corr-list[data-f="wrong"]>.corr-item:not([data-kind="wrong"]),#corr-list[data-f="good"]>.corr-item:not([data-kind="good"]),#corr-list[data-f="skipped"]>.corr-item:not([data-kind="skipped"]){display:none}
+.cempty{display:none;color:#9fb0c8;text-align:center;padding:10px}
+#qc-section h2{display:none}

@@ -2837,7 +2837,7 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "courte",
   "ch": "T10 · Anatomie-physio",
-  "q": "Phases 0, 2 et 3 du potentiel d'action ventriculaire : quel ion pour chacune ?",
+  "q": "Quel ion est responsable de chacune des phases 0, 2 et 3 du potentiel d'action ventriculaire ?",
   "r": "Phase 0 : entrée Na+ (dépolarisation). Phase 2 : plateau, entrée Ca2+. Phase 3 : sortie K+ (repolarisation)."
  },
  {
@@ -3017,13 +3017,13 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "courte",
   "ch": "T15 · Valvulopathies",
-  "q": "Souffle systolique au foyer aortique qui irradie aux carotides : quelle valvulopathie ?",
+  "q": "Tu entends un souffle systolique au foyer aortique qui irradie aux carotides. Quelle valvulopathie évoques-tu ?",
   "r": "Rétrécissement aortique."
  },
  {
   "kind": "courte",
   "ch": "T15 · Valvulopathies",
-  "q": "Souffle systolique au foyer mitral qui irradie vers l'aisselle : quelle valvulopathie ?",
+  "q": "Tu entends un souffle systolique au foyer mitral qui irradie vers l'aisselle. Quelle valvulopathie évoques-tu ?",
   "r": "Insuffisance mitrale."
  },
  {
@@ -3053,7 +3053,7 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "courte",
   "ch": "T15 · Valvulopathies",
-  "q": "Patient porteur d'une valve mécanique sous AVK : quel examen biologique on surveille et pourquoi c'est important pour le kiné ?",
+  "q": "Ton patient porteur d'une valve mécanique est sous AVK. Quel examen biologique surveille-t-on et pourquoi est-ce important pour le kiné ?",
   "r": "L'INR. Risque de saignement : attention aux massages appuyés, chutes, hématomes."
  },
  {
@@ -3083,7 +3083,7 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "courte",
   "ch": "T18 · Pharmacologie",
-  "q": "Patient sous diurétique, IECA et dérivé nitré : quel risque en séance et quelle précaution ?",
+  "q": "Ton patient est sous diurétique, IECA et dérivé nitré. Quel est le risque en séance et quelle précaution prends-tu ?",
   "r": "Hypotension (orthostatique) : lever progressif, surveiller TA et malaise."
  },
  {

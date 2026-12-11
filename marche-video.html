@@ -126,7 +126,7 @@ function show(){
 }
 function go(i){if(i<0||i>=P.length||i===cur)return;yt('pauseVideo');cur=i;show();$('suj').scrollIntoView({behavior:'smooth'})}
 $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rr!=null){const it=all().find(o=>o.x.n===+b.dataset.rr);if(it&&window.qcmReport){const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)}return}
+  if(b.dataset.rr!=null){const it=all().find(o=>o.x.n===+b.dataset.rr);if(it&&window.qcmReport){const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);qcmQuickReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)}return}
   if(b.dataset.r!=null){const it=all().find(o=>o.x.n===+b.dataset.r);if(it&&window.qcmReport)qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:it.x.q.q},b);return}
   if(done)return;
   if(b.dataset.c!=null){delete ans[+b.dataset.c];show();return}
@@ -163,7 +163,7 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   $('res').innerHTML=h;
   $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
   $('res').onclick=e=>{const b=e.target.closest('button[data-rr]');if(!b)return;const it=all().find(o=>o.x.n===+b.dataset.rr);if(!it||!window.qcmReport)return;const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);
-    qcmReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
+    qcmQuickReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
   show();$('res').scrollIntoView({behavior:'smooth'})};
 $('re').onclick=()=>{yt('pauseVideo');if(run)$('go').click();sec=0;$('tm').textContent=EXAM?'40:00':'00:00';draw();scrollTo(0,0)};
 $('exam').onclick=()=>{EXAM=!EXAM;$('exam').textContent=EXAM?'↩ Mode entraînement':'⏱️ Mode examen';$('examinfo').style.display=EXAM?'block':'none';$('nb').disabled=EXAM;$('re').click();if(EXAM&&!run)$('go').click()};

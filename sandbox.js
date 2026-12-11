@@ -1841,6 +1841,7 @@ function showResults() {
   const mu = Math.floor(timeUsed / 60),
     su = timeUsed % 60;
   let corrHTML = "";
+  const chStats = {};
   (Array.isArray(currentSession) ? currentSession : []).forEach((q, i) => {
     const item = q || {};
     const opts = Array.isArray(shuffledOpts[i]) ? shuffledOpts[i] : [];
@@ -1861,13 +1862,16 @@ function showResults() {
         ? opts[ua]
         : "—";
     const ct = ca >= 0 && ca < opts.length ? opts[ca] : "—";
-    corrHTML += `<div class="corr-item ${cls}">
+    (window.__corrRep = window.__corrRep || [])[i] = { subject: SUBJECT_NAME, chapter: item.ch || "", question: String(item.q || "") + " | Réponse du site : " + ct + " | Ma réponse : " + ut };
+    { const k = String(item.ch || "Autre"); const c = (chStats[k] = chStats[k] || { ok: 0, ko: 0, sk: 0 });
+      if (ua === null || ua === undefined) c.sk++; else if (ua === ca) c.ok++; else c.ko++; }
+    corrHTML += `<div class="corr-item ${cls || "good"}" data-kind="${cls || "good"}">
         <div class="ch-badge">${escapeHtml(item.ch || "Chapitre")}</div>
         <div class="corr-q">${escapeHtml(item.q || "Question")}</div>
         <div class="corr-ans">Ta réponse : <span class="${ua === ca ? "corr-ok" : "corr-ko"}">${escapeHtml(ut)}</span></div>
         <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
         <div class="corr-expl">💡 ${escapeHtml(item.e || "Explication indisponible")}</div>
-        <div style="margin-top:8px"><button class="corr-rep" onclick="openReportModal(${i})">🚩 Je pense que la correction est fausse</button></div>
+        ${ua !== null && ua !== undefined ? `<div style="margin-top:8px"><button class="corr-rep" onclick="(window.qcmQuickReport||function(){openReportModal(${i})})(window.__corrRep[${i}],this)">🚩 Je pense que la correction est fausse</button></div>` : ""}
       </div>`;
   });
   const sessionSize = Math.max(
@@ -1920,28 +1924,53 @@ function showResults() {
       return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div><button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div></div>`;
     })
     .join("");
+  const note10 = finalNoteValue / 2;
+  const noteCol = note10 >= 5 ? "#2ecc71" : note10 >= 4 ? "#f39c12" : "#e74c3c";
+  const answered = correct + wrong;
+  const chRows = Object.keys(chStats).sort().map((k) => {
+    const c = chStats[k], tot = c.ok + c.ko + c.sk, p = tot ? Math.round((c.ok / tot) * 100) : 0;
+    const col = c.ko === 0 && c.ok > 0 ? "#2ecc71" : c.ok >= c.ko ? "#f39c12" : "#e74c3c";
+    return `<div class="chrow"><div class="chname">${escapeHtml(k)}</div><div class="chbar"><div style="width:${p}%;background:${col}"></div></div><div class="chval">${c.ok}/${tot}${c.ko ? ` · <span style="color:#ff7b6b">${c.ko}✗</span>` : ""}</div></div>`;
+  }).join("");
   resultsEl.innerHTML = `
-    <div class="score-card">
-      <div style="font-size:2rem;margin-bottom:6px">${emoji}</div>
-      <div class="score-num" style="color:${finalNoteValue >= 10 ? "#2ecc71" : finalNoteValue >= 8 ? "#f39c12" : "#e74c3c"}">${(finalNoteValue / 2).toFixed(2)}<span style="font-size:1.4rem">/10</span></div>
-      <div style="color:#aaa;font-size:.82rem;margin-top:4px">Note sur 10 • Score brut : ${rawScore}/${maxScore} • ${pct}% de bonnes réponses</div>
-      <div class="score-detail">
-        <div class="sc-box" style="color:#2ecc71">✅ ${correct} correctes</div>
-        <div class="sc-box" style="color:#e74c3c">❌ ${wrong} incorrectes</div>
-        <div class="sc-box">⏭ ${skipped} passées</div>
-        <div class="sc-box">⏱ ${mu}min ${su.toString().padStart(2, "0")}s</div>
+    <div class="rmods">
+      <div class="rmod rmod-note">
+        <div class="ring" style="--p:${Math.max(0, Math.min(100, note10 * 10))};--c:${noteCol}"><div class="ringin"><b style="color:${noteCol}">${note10.toFixed(1).replace(".", ",")}</b><small>/10</small></div></div>
+        <div class="rmod-sub">${emoji} ${pct}% de bonnes réponses</div>
+      </div>
+      <div class="rmod rmod-stats">
+        <div class="rmod-t">📊 Bilan</div>
+        <div class="stl ok"><span>✅ Justes</span><b>${correct}</b></div>
+        <div class="stl ko"><span>❌ Faux</span><b>${wrong}</b></div>
+        <div class="stl"><span>⚪ Sans réponse</span><b>${skipped}</b></div>
+        <div class="stl"><span>⏱ Temps</span><b>${mu} min ${su.toString().padStart(2, "0")}</b></div>
+        <div class="rmod-sub">Barème +${+Number(correctPoints).toFixed(2)} / −${+Number(wrongPoints).toFixed(2)} · brut ${rawScore}/${maxScore}</div>
       </div>
     </div>
-    ${qcHTML ? `<div id="qc-section"><h2>📝 QUESTIONS RÉDIGÉES — Rédige d'abord, puis dévoile</h2>${qcHTML}</div>` : ""}
-    <div style="margin-top:14px">
-      <h3 style="color:#e74c3c;margin-bottom:10px;font-size:.92rem">📋 CORRECTIONS DÉTAILLÉES</h3>
-      ${corrHTML || '<div class="corr-item skipped">Aucune correction disponible.</div>'}
+    ${chRows ? `<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>${chRows}</div>` : ""}
+    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">rédige d'abord, puis dévoile</span></div>${qcHTML}</div>` : ""}
+    <div class="rmod">
+      <div class="rmod-t">📋 Correction</div>
+      <div class="cfilt">
+        <button class="cf on" data-f="wrong">❌ Mes erreurs (${wrong})</button>
+        <button class="cf" data-f="good">✅ Justes (${correct})</button>
+        <button class="cf" data-f="skipped">⚪ Sans réponse (${skipped})</button>
+        <button class="cf" data-f="all">Tout</button>
+      </div>
+      <div id="corr-list" data-f="wrong">${corrHTML || '<div class="corr-item skipped">Aucune correction disponible.</div>'}</div>
+      <div class="cempty">Rien ici 👌</div>
     </div>
     <div style="text-align:center;padding:20px">
-      <div style="color:#aaa;font-size:.82rem;margin-bottom:10px">Banque : ${BANK.length} questions • ${QC_BANK.length} questions courtes • Barème : ${correctPoints} / −${wrongPoints}</div>
-      <div style="color:#8fb3a8;font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte: ${currentUser}` : "Connecte-toi avec un compte local pour sauvegarder tes résultats."}</div>
+      <div style="color:#8fb3a8;font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte : ${escapeHtml(currentUser)}` : "Connecte-toi pour sauvegarder tes résultats."}</div>
       <button class="restart-btn" onclick="newExam()">🔄 Nouveau partiel (tirage différent)</button>
     </div>`;
+  (function () {
+    const list = resultsEl.querySelector("#corr-list"), btns = resultsEl.querySelectorAll(".cf"), empty = resultsEl.querySelector(".cempty");
+    const apply = (f) => { list.dataset.f = f; btns.forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+      const n = f === "all" ? list.children.length : list.querySelectorAll('[data-kind="' + f + '"]').length; empty.style.display = n ? "none" : "block"; };
+    btns.forEach((b) => (b.onclick = () => apply(b.dataset.f)));
+    apply(wrong ? "wrong" : "all");
+  })();
   resultsEl.style.display = "block";
   window.scrollTo(0, 0);
   // Sauvegarder les erreurs

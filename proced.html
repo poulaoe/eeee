@@ -1045,7 +1045,7 @@ function showResults(){
       <div class="corr-ans">Ta réponse : <span class="${ua === ca ? 'corr-ok' : 'corr-ko'}">${escapeHtml(ut)}</span></div>
       <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
       <div class="corr-expl">💡 ${escapeHtml(q.e)}</div>
-      ${ua !== null ? `<div style="margin-top:8px"><button class="corr-rep" onclick="qcmReport(window.__corrRep[${i}],this)">🚩 Je pense que la correction est fausse</button></div>` : ''}
+      ${ua !== null ? `<div style="margin-top:8px"><button class="corr-rep" onclick="qcmQuickReport(window.__corrRep[${i}],this)">🚩 Je pense que la correction est fausse</button></div>` : ''}
     </div>`;
     (window.__corrRep = window.__corrRep || [])[i] = {subject:'Procédure', chapter:q.ch||'', question:q.q+' | Réponse du site : '+ct+' | Ma réponse : '+ut};
   });
