@@ -166,12 +166,10 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
       (good?'<div class="ra ok">Ta réponse : '+esc(x.o[a].t)+'</div>':'<div class="ra ko">Ta réponse : '+esc(x.o[a].t)+'</div><div class="ra ok">Bonne réponse : '+esc(x.o[g].t)+'</div>')+
       '<div class="rex">💡 '+esc(x.q.e)+(x.q.src==='claude'?' ⚠️ non officiel':'')+'</div><button class="rrep" data-rr="'+x.n+'">🚩 Je pense que la correction est fausse</button></div>'}).join('')+'</div>'});
   h+='</div><div class="cempty">Rien ici 👌</div></div>';
-  h+='<details class="rcopy"><summary>📋 Copier mes résultats (pour les envoyer à Claude)</summary><textarea readonly id="tx"></textarea><button id="cp">📋 Copier</button></details>';
   $('res').innerHTML=h;
   (function(){const L=$('mv-corr'),bs=$('res').querySelectorAll('.cf'),em=$('res').querySelector('.cempty');const ap=f=>{L.dataset.f=f;bs.forEach(b=>b.classList.toggle('on',b.dataset.f===f));
     L.querySelectorAll('.rpat').forEach(pt=>{const v=[...pt.querySelectorAll('.rq')].filter(q=>f==='all'||q.classList.contains(f));pt.querySelectorAll('.rq').forEach(q=>q.style.display=(f==='all'||q.classList.contains(f))?'':'none');pt.style.display=v.length?'':'none'});
     em.style.display=L.querySelector('.rpat:not([style*="none"])')?'none':'block'};bs.forEach(b=>b.onclick=()=>ap(b.dataset.f));ap(nb-ok?'rko':'all')})();
-  $('tx').value=txt;$('cp').onclick=()=>{$('tx').select();try{document.execCommand('copy')}catch(_){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});$('cp').textContent='✔ Copié'};
   $('res').onclick=e=>{const b=e.target.closest('button[data-rr]');if(!b)return;const it=all().find(o=>o.x.n===+b.dataset.rr);if(!it||!window.qcmReport)return;const x=it.x,a=ans[x.n],g=x.o.findIndex(o=>o.k===0);
     qcmQuickReport({subject:'Marche vidéo',chapter:it.s.sujet+' ['+it.s.video+']',question:x.q.q+' | Réponse du site : '+x.o[g].t+' | Ma réponse : '+x.o[a].t},b)};
   show();$('res').scrollIntoView({behavior:'smooth'})};
