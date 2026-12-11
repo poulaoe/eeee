@@ -20,4 +20,13 @@
     try{if(window.QCM_REMOTE&&typeof window.QCM_REMOTE.pushFeedback==='function')window.QCM_REMOTE.pushFeedback(r).catch(function(){})}catch(_){}
     if(btnRef){btnRef.textContent='✔ Signalé';btnRef.disabled=true}}
   window.qcmReport=function(info,btn){cur=info;btnRef=btn||null;var m=modal();document.getElementById('qr-q').textContent=info.question||'';document.getElementById('qr-d').value='';m.style.display='flex';document.getElementById('qr-d').focus()};
+
+  // Signalement en 1 clic : envoi direct, puis champ optionnel pour préciser.
+  window.qcmQuickReport=function(info,btn){cur=info;btnRef=null;send('Correction contestée (1 clic)');
+    if(!btn)return;var w=document.createElement('div');w.className='qr-quick';
+    w.innerHTML='<span class="qr-ok">✔ Signalé, merci !</span> <input class="qr-in" placeholder="Pourquoi ? (facultatif)"><button class="qr-plus">Ajouter</button>';
+    btn.replaceWith(w);var inp=w.querySelector('.qr-in'),b=w.querySelector('.qr-plus');
+    var go=function(){var t=inp.value.trim();if(!t)return;cur=info;send(t);w.innerHTML='<span class="qr-ok">✔ Signalé avec ton commentaire, merci !</span>'};
+    b.onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()}};
+  var st2=document.createElement('style');st2.textContent='.qr-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.qr-ok{color:#86efac;font-weight:800}.qr-in{flex:1;min-width:160px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0b1020;color:#fff;padding:8px 10px;font:inherit}.qr-plus{border-radius:10px;padding:8px 12px;font-weight:800;border:1px solid #3498db;background:#3498db;color:#fff;cursor:pointer}';document.head.appendChild(st2);
 })();
