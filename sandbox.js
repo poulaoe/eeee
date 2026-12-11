@@ -976,12 +976,16 @@ function initSandboxPage() {
   renderAccountPanel();
   renderChapterList();
   refreshExamSizeFromFilters();
+  try { setupHomeStats(); } catch (e) { console.warn(e); }
   if (IS_ANAT_SUBJECT()) {
     const partielSizeSelect = document.getElementById("partiel-size");
     if (partielSizeSelect) {
       partielSizeSelect.innerHTML = '<option value="50">50 QCM</option>';
       partielSizeSelect.value = "50";
     }
+    const partielCustom = document.getElementById("partiel-size-custom");
+    if (partielCustom) partielCustom.value = "50";
+    refreshHomeStats();
   }
   examSize.addEventListener("change", function () {
     questionCount.textContent = this.value;
@@ -1126,28 +1130,63 @@ function renderChapterList() {
 }
 
 function ensurePartielCustomQuestionInput() {
+  // Un seul champ « Nombre de QCM » pour le partiel (au lieu d'une liste + un champ perso).
   const partielPanel = document.getElementById("module-partiel");
   const sizeSelect = document.getElementById("partiel-size");
-  if (
-    !partielPanel ||
-    !sizeSelect ||
-    document.getElementById("partiel-size-custom")
-  )
-    return;
-  const block = document.createElement("div");
-  block.style.marginTop = "10px";
-  block.innerHTML = `<label for="partiel-size-custom">Nombre de QCM personnalisé (min 5)</label><input id="partiel-size-custom" type="number" min="5" step="1" value="${parseInt(sizeSelect.value || "25", 10) || 25}">`;
-  const hint = partielPanel.querySelector(".module-hint");
-  if (hint) partielPanel.insertBefore(block, hint);
-  else partielPanel.appendChild(block);
-  sizeSelect.addEventListener("change", () => {
-    const customInput = document.getElementById("partiel-size-custom");
-    if (customInput) {
-      const value = parseInt(sizeSelect.value || "25", 10);
-      if (Number.isFinite(value) && value > 0)
-        customInput.value = String(value);
-    }
+  if (!partielPanel || !sizeSelect || document.getElementById("partiel-size-custom")) return;
+  const start = parseInt(sizeSelect.value || "20", 10) || 20;
+  const holder = sizeSelect.parentElement;
+  const label = holder ? holder.querySelector('label[for="partiel-size"]') : null;
+  sizeSelect.style.display = "none";
+  const input = document.createElement("input");
+  input.id = "partiel-size-custom";
+  input.type = "number";
+  input.min = "5";
+  input.step = "1";
+  input.value = String(start);
+  sizeSelect.insertAdjacentElement("afterend", input);
+  if (label) {
+    label.setAttribute("for", "partiel-size-custom");
+    label.textContent = "Nombre de QCM";
+  }
+  // La durée se règle déjà en haut (« Durée du quiz »), on cache le doublon.
+  const timer = document.getElementById("partiel-timer");
+  if (timer && document.getElementById("global-timer") && timer.parentElement)
+    timer.parentElement.style.display = "none";
+  input.addEventListener("input", refreshHomeStats);
+}
+
+function refreshHomeStats() {
+  const qc = document.getElementById("question-count");
+  if (qc) {
+    const el = activeModule === "partiel"
+      ? document.getElementById("partiel-size-custom") || document.getElementById("partiel-size")
+      : document.getElementById("exam-size");
+    const n = parseInt(el && el.value, 10);
+    if (Number.isFinite(n)) qc.textContent = String(n);
+  }
+  const t = document.getElementById("stat-timer");
+  const gt = document.getElementById("global-timer");
+  if (t && gt) {
+    const m = parseInt(gt.value, 10);
+    t.textContent = Number.isFinite(m) && m > 0 ? `${m}'` : "—";
+  }
+}
+
+function setupHomeStats() {
+  const grid = document.querySelector(".stat-grid");
+  if (!grid) return;
+  Array.from(grid.querySelectorAll(".stat")).forEach((stat) => {
+    const span = stat.querySelector("span");
+    if (!span || span.id) return;
+    if (/Timer/.test(stat.textContent)) span.id = "stat-timer";
+    else if (/Partiels possibles/.test(stat.textContent)) stat.remove();
   });
+  const label = document.getElementById("question-count")?.parentElement;
+  if (label && label.lastChild && label.lastChild.nodeType === 3) label.lastChild.textContent = "QCM par quiz";
+  document.getElementById("global-timer")?.addEventListener("input", refreshHomeStats);
+  document.getElementById("exam-size")?.addEventListener("change", refreshHomeStats);
+  refreshHomeStats();
 }
 
 function injectExamOptions() {
@@ -1162,6 +1201,7 @@ function switchTab(id) {
 
 function switchModule(moduleId) {
   activeModule = moduleId;
+  setTimeout(() => { try { refreshHomeStats(); } catch (e) {} }, 0);
   ["sandbox", "partiel", "chapitres", "feedback", "chat"].forEach((id) => {
     const panel = document.getElementById(`module-${id}`);
     const tab = document.getElementById(`tab-${id}`);
