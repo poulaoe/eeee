@@ -798,7 +798,7 @@ window.ANAT_BANK = [
     ch: "Chap. 7",
     label: "Chap. 7",
     type: "direct",
-    q: "Pour une flexion + rotation de tronc vers la gauche :",
+    q: "Quels muscles réalisent une flexion associée à une rotation du tronc vers la gauche ?",
     opts: [
       "Toutes les réponses sont fausses",
       "Seulement l'oblique interne",
@@ -1575,7 +1575,7 @@ window.ANAT_BANK = [
     ch: "Chap. 2.6",
     label: "Chap. 2.6",
     type: "direct",
-    q: "À quel muscle appartient cette insertion : naviculaire + cuboïde + cunéiforme + base 2e–4e métatarsien ?",
+    q: "À quel muscle appartient l'insertion sur le naviculaire, le cuboïde, les cunéiformes et la base des 2e à 4e métatarsiens ?",
     opts: [
       "Tibial postérieur",
       "Long fibulaire",
