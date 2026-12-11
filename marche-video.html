@@ -107,10 +107,14 @@ function draw(){
   const N=EXAM&&NQ()>=999?20:NQ();
   // complète avec d'autres vidéos jusqu'à N questions ; si le jeu choisi ne suffit pas, puise dans toutes les vidéos
   const pool=sh(BANK).concat(sh(ALL.filter(s=>!BANK.includes(s))));
-  const order=EXAM?pool.slice().sort((x,y)=>(BANK.includes(y)-BANK.includes(x))||((x.video===last)-(y.video===last))||((x.questions.length<N)-(y.questions.length<N))):pool;
+  // anti-répétition : les patients vus récemment passent en dernier (mémoire des 12 derniers)
+  let rec=[];try{rec=JSON.parse(localStorage.getItem('mvRecent')||'[]')}catch(_){}
+  const key=s=>s.video+'|'+s.sujet,age=s=>rec.indexOf(key(s))+1;
+  const order=pool.slice().sort((x,y)=>(BANK.includes(y)-BANK.includes(x))||(age(x)-age(y))||(EXAM?((x.video===last)-(y.video===last)):0));
   let left=N;P0=[];
   for(const s of order){if(left<=0)break;if(!EXAM&&N>=999&&!BANK.includes(s))break;const k=Math.min(left,s.questions.length);
     P0.push({s,qs:k===s.questions.length?s.questions:sh(s.questions.map((q,i)=>i)).slice(0,k).sort((x,y)=>x-y).map(i=>s.questions[i])});left-=k}
+  try{const used=P0.map(x=>key(x.s));rec=rec.filter(k=>!used.includes(k)).concat(used).slice(-12);localStorage.setItem('mvRecent',JSON.stringify(rec))}catch(_){}
   if(EXAM){LIM=N*2*60;if(P0[0])try{localStorage.setItem('mvExamLast',P0[0].s.video)}catch(_){}}
   P=P0.map(({s,qs})=>({s,qs:qs.map(q=>({q,o:sh(q.o.map((t,k)=>({t,k})))}))}));
   let n=0;P.forEach(p=>p.qs.forEach(x=>x.n=n++));
