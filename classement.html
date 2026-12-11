@@ -59,7 +59,7 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
       <div>
         <div class="eyebrow">Classement en ligne</div>
         <h1>Les meilleurs scores enregistrés</h1>
-        <p class="lead">Tous les scores sont ramenés sur 20, comme au partiel. Par défaut tu vois le meilleur score de chaque personne dans chaque matière.</p>
+        <p class="lead">Tous les scores sont ramenés sur 10. Par défaut tu vois le meilleur score de chaque personne dans chaque matière.</p>
       </div>
       <div class="actions">
         <button class="btn btn-secondary" type="button" onclick="window.history.length > 1 ? history.back() : window.location.href='index.html'">Retour</button>
@@ -82,7 +82,7 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
           <option value="all">Toutes les tentatives</option>
         </select>
         <select id="sort-filter">
-          <option value="note">Trier par note /20</option>
+          <option value="note">Trier par note /10</option>
           <option value="date">Trier par date</option>
         </select>
         <button class="clear-btn" type="button" onclick="resetFilters()">Réinitialiser</button>
@@ -136,11 +136,11 @@ function escapeHtml(value) {
 }
 
 // Toutes les matières n'envoient pas la même échelle (points bruts /40, note /10...).
-// On ramène tout sur 20 pour pouvoir comparer.
-function noteOn20(item) {
+// On ramène tout sur 10 pour pouvoir comparer.
+function noteOn10(item) {
   const max = Number(item.max) || 0;
   if (max <= 0) return 0;
-  return Math.round((Number(item.score) || 0) / max * 20 * 10) / 10;
+  return Math.round((Number(item.score) || 0) / max * 10 * 10) / 10;
 }
 
 function formatNote(value) {
@@ -200,7 +200,7 @@ function normalizeEntry(item) {
     score: toNumber(raw.score, 0),
     max: toNumber(raw.max, 0),
     pct: toNumber(raw.pct, 0),
-    note: noteOn20({ score: toNumber(raw.score, 0), max: toNumber(raw.max, 0) })
+    note: noteOn10({ score: toNumber(raw.score, 0), max: toNumber(raw.max, 0) })
   };
 }
 
@@ -273,13 +273,13 @@ function summarize(entries) {
     { v: entries.length, l: 'Tentatives' },
     { v: bySubject.size, l: 'Matières' },
     { v: byUser.size, l: 'Personnes' },
-    { v: allBest ? `${formatNote(allBest.note)}/20` : '—', l: 'Meilleure note' }
+    { v: allBest ? `${formatNote(allBest.note)}/10` : '—', l: 'Meilleure note' }
   ].map(item => `<div class="stat"><span>${item.v}</span>${item.l}</div>`).join('');
 
   const subjectCards = Array.from(bySubject.entries()).sort((a, b) => compareSubjects(a[0], b[0])).map(([subject, data]) => {
     const avg = data.count ? Math.round((data.sum / data.count) * 10) / 10 : 0;
-    const best = data.best ? `${formatNote(data.best.note)}/20 (${escapeHtml(data.best.user)})` : '—';
-    return `<div class="mini"><h3>${escapeHtml(subject)}</h3><p>${data.count} tentative(s)<br>Moyenne : ${formatNote(avg)}/20<br>Meilleur : ${best}</p></div>`;
+    const best = data.best ? `${formatNote(data.best.note)}/10 (${escapeHtml(data.best.user)})` : '—';
+    return `<div class="mini"><h3>${escapeHtml(subject)}</h3><p>${data.count} tentative(s)<br>Moyenne : ${formatNote(avg)}/10<br>Meilleur : ${best}</p></div>`;
   }).join('');
   const userCard = byUser.size
     ? `<div class="mini"><h3>Personnes</h3><div class="tag-row">${Array.from(byUser.entries()).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([user, count]) => `<span class="tag">${escapeHtml(user)} • ${count}</span>`).join('')}</div></div>`
@@ -336,7 +336,7 @@ function renderBoard() {
         <div class="name">${escapeHtml(item.user || 'Invité')}</div>
         <div class="meta">${escapeHtml(formatDateLabel(item.date))}</div>
       </div>
-      <div class="score">${formatNote(item.note)}/20<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
+      <div class="score">${formatNote(item.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
     </div>`;
   }).join('');
 }
