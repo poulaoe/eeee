@@ -489,7 +489,7 @@ window.DOULEUR_BANK = [
     ch: "Approche clinique",
     label: "Approche clinique",
     type: "direct",
-    q: "L'interaction opioïde + benzodiazépine expose à :",
+    q: "À quel risque expose l'association d'un opioïde et d'une benzodiazépine ?",
     o: [
       "Insuffisance rénale aiguë",
       "Syndrome sérotoninergique",

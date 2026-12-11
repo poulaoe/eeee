@@ -1657,7 +1657,7 @@ q:"Un patient diabétique depuis 15 ans décrit des brûlures et des fourmilleme
 opts:["Un syndrome de Brown-Séquard par lésion médullaire dorsale", "Un syndrome médullaire antérieur avec préservation des cordons postérieurs", "Un syndrome cérébelleux par lésion de la substance blanche", "Une neuropathie périphérique diabétique avec atteinte proprioceptive et ataxie sensorielle"], a:3,e:"NEUROPATHIE PÉRIPHÉRIQUE DIABÉTIQUE = dysesthésies distales symétriques progressant de façon centripète (gant/chaussette) + ataxie sensorielle (Romberg positif, instable dans le noir) par atteinte proprioceptive. Fibres sensitives longues atteintes en premier (longueur-dépendant). Instabilité nocturne = perte de compensation visuelle."},
 
 {ch:"Ch.9",label:"Troubles Sensoriels & SNP",type:"direct",
-q:"Un patient décrit des douleurs en brûlure spontanée + une douleur intense quand on lui frôle simplement la peau (un drap). Quel type de douleur et quel terme désigne ce dernier signe ?",
+q:"Un patient décrit des douleurs en brûlure spontanées et une douleur intense quand on lui frôle simplement la peau (un drap). Quel type de douleur et quel terme désigne ce dernier signe ?",
 opts:["Douleur projetée avec zone de référence cutanée", "Douleur neuropathique avec allodynie (douleur déclenchée par un stimulus non douloureux)", "Douleur nociceptive avec hyperalgésie mécanique normale", "Douleur psychogène avec amplification sensorielle centrale"], a:1,e:"DOULEUR NEUROPATHIQUE = spontanée + ALLODYNIE (douleur déclenchée par un stimulus normalement non douloureux, comme le frôlement) + hyperalgésie + brûlures. Mécanisme : sensibilisation des voies nociceptives. Résistante aux antalgiques classiques → traitement par antiépileptiques (gabapentine) ou antidépresseurs."},
 
 // CH.12 — SGB appliqué
@@ -1722,7 +1722,7 @@ opts:["AIT dans le territoire carotidien gauche", "Crise d'épilepsie partielle 
 a:0,e:"AIT = déficit neurologique TRANSITOIRE < 24h + imagerie NORMALE. Territoire carotidien gauche car : bras droit (moteur) + aphasie (hémisphère gauche dominant). Urgence : risque élevé d'infarctus dans les 90 jours suivants."},
 
 {ch:"Ch.2",label:"Lésions Cérébrales Acquises",type:"direct",
-q:"M. D., 58 ans, fumeur, fibrillation auriculaire connue. Hémiplégie gauche brutale + déviation du regard vers la droite. Quelle artère est atteinte ?",
+q:"M. D., 58 ans, fumeur, fibrillation auriculaire connue. Il présente brutalement une hémiplégie gauche et une déviation du regard vers la droite. Quelle artère est atteinte ?",
 opts:["Artère cérébrale antérieure droite : hémiplégie crurale", "Artère cérébrale moyenne droite : hémiplégie facio-brachiale", "Artère cérébrale postérieure droite : hémianopsie", "Artère basilaire : tétraplégie et coma"],
 a:1,e:"Artère MOYENNE DROITE : hémiplégie FACIO-BRACHIALE gauche (controlatérale) + déviation du regard VERS LA LÉSION (droite). La FA est une cause de cardio-embolie → anticoagulation en prévention secondaire."},
 
@@ -1747,7 +1747,7 @@ opts:["Spasticité : hypertonie pyramidale vitesse-dépendante", "Hypotonie : r�
 a:0,e:"SPASTICITÉ = VITESSE-DÉPENDANTE : résistance augmente avec la vitesse de mobilisation. Signe de la LAME DE CANIF (cède brusquement). Cause pyramidale (1er MN). À distinguer de la RIGIDITÉ extrapyramidale (constante, indépendante de la vitesse, roue dentée)."},
 
 {ch:"Ch.4",label:"Tonus & Mouvement",type:"direct",
-q:"Un homme de 45 ans présente depuis 6 mois une faiblesse progressive des 4 membres. À l'examen : membre supérieur droit spastique + Babinski + MAIS fasciculations visibles aux mollets + amyotrophie des mains. Quel diagnostic ?",
+q:"Un homme de 45 ans présente depuis 6 mois une faiblesse progressive des 4 membres. À l'examen : le membre supérieur droit est spastique avec un signe de Babinski, mais on voit aussi des fasciculations aux mollets et une amyotrophie des mains. Quel diagnostic ?",
 opts:["SGB : polyneuropathie ascendante avec aréflexie", "SEP : démyélinisation du SNC avec atteinte pyramidale", "Myopathie de Duchenne : atteinte musculaire proximale", "SLA : atteinte du 1er ET 2e motoneurone simultanément"],
 a:3,e:"SLA = SIGNES MIXTES : 1er MN (spasticité, Babinski) + 2e MN (fasciculations, amyotrophie). C'est la combinaison unique qui oriente vers la SLA. Pronostic sombre : évolution vers paralysie respiratoire."},
 
@@ -1767,7 +1767,7 @@ opts:["Appeler le médecin pour prescrire des antihypertenseurs", "Vérifier et 
 a:1,e:"DYSRÉFLEXIE AUTONOME = urgence. Cause probable : GLOBE VÉSICAL (4h en fauteuil sans vider la sonde). 1er geste = supprimer le stimulus déclencheur : vider la vessie EN URGENCE. La TA redescend quasi immédiatement. Mettre aussi le patient en position assise."},
 
 {ch:"Ch.7",label:"Lésion Médullaire",type:"direct",
-q:"Accident de plongeon. Patient examiné : perd tout aux membres supérieurs (force + sensibilité), les membres inférieurs sont presque normaux. La sensibilité péri-anale est conservée. Quel syndrome ?",
+q:"Après un accident de plongeon, le patient a perdu la force et la sensibilité aux membres supérieurs, alors que les membres inférieurs sont presque normaux. La sensibilité péri-anale est conservée. Quel syndrome ?",
 opts:["Syndrome centromédullaire : MS > MI avec préservation sacrée", "Syndrome médullaire complet : perte totale sous la lésion", "Syndrome médullaire antérieur : perte motrice + thermoalgésique", "Brown-Séquard : hémisection avec déficits croisés"],
 a:0,e:"SYNDROME CENTROMÉDULLAIRE = le + fréquent. Hyperextension cervicale → MS >> MI atteints (fibres MS au centre de la moelle). PRÉSERVATION SACRÉE (péri-anal conservé) = lésion INCOMPLÈTE. Bon pronostic de récupération surtout chez le jeune."},
 
