@@ -127,6 +127,27 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <input id="global-timer" type="number" min="1" step="1" value="45" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
       <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
     </div>
+    <div id="grading-box" style="background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
+      <label for="partiel-grading" style="display:block;color:#ccd;margin-bottom:8px;font-size:.84rem">Barème</label>
+      <select id="partiel-grading" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+        <option value="bac" selected>Bac (+0,25 / -0,083)</option>
+        <option value="simple">Simple (+1 / 0, sans points négatifs)</option>
+        <option value="custom">Personnalisé</option>
+      </select>
+      <div id="partiel-custom-box" style="display:none;margin-top:10px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label for="custom-good" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Bonne réponse</label>
+            <input id="custom-good" type="number" step="0.01" value="0.25" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+          </div>
+          <div>
+            <label for="custom-bad" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Mauvaise réponse (enlève)</label>
+            <input id="custom-bad" type="number" step="0.01" value="0.083" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+          </div>
+        </div>
+      </div>
+      <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
+    </div>
     <div class="module-panel active" id="module-sandbox">
       <label for="exam-size">Nombre de QCM</label>
       <select id="exam-size">
@@ -164,31 +185,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
           <input id="partiel-timer" type="number" min="1" step="1" value="45">
         </div>
         <div>
-          <label for="partiel-grading">Barème</label>
-          <select id="partiel-grading">
-            <option value="bac" selected>Bac (+0,25 / -0,083)</option>
-            <option value="simple">Simple (+1 / 0)</option>
-            <option value="custom">Personnalisé</option>
-          </select>
-        </div>
-        <div>
           <label>Minuteur</label>
           <div class="toggle-row">Activé automatiquement</div>
         </div>
       </div>
-      <div id="partiel-custom-box" class="module-panel" style="display:none;margin-top:10px">
-        <div class="module-grid">
-          <div>
-            <label for="custom-good">Bonne réponse</label>
-            <input id="custom-good" type="number" step="0.01" value="0.25">
-          </div>
-          <div>
-            <label for="custom-bad">Mauvaise réponse</label>
-            <input id="custom-bad" type="number" step="0.01" value="0.083">
-          </div>
-        </div>
-      </div>
-      <div class="module-hint">Mode partiel: tirage homogène sur tous les chapitres, différent à chaque essai.</div>
+      <div class="module-hint">Partiel : tirage homogène sur tous les chapitres, différent à chaque essai.</div>
     </div>
     <div class="module-panel" id="module-chapitres">
       <div id="chapter-quick-list"></div>
@@ -637,7 +638,7 @@ function initPartielOptions(){
   const grading=document.getElementById('partiel-grading');
   const customBox=document.getElementById('partiel-custom-box');
   if(!grading || !customBox) return;
-  const refresh=()=>customBox.classList.toggle('active', grading.value === 'custom');
+  const refresh=()=>{ customBox.style.display = grading.value === 'custom' ? 'block' : 'none'; };
   grading.addEventListener('change', refresh);
   refresh();
 }
@@ -857,6 +858,19 @@ function startExam(options){
   timerEnabled=true;
   gradingMode='bac';
   gradingConfig={ good:0.25, bad:0.083, label:'Bac (+0,25 / -0,083)' };
+  { // Barème choisi (tous les modes)
+    const partielGrading=document.getElementById('partiel-grading');
+    const customGood=document.getElementById('custom-good');
+    const customBad=document.getElementById('custom-bad');
+    gradingMode = partielGrading ? partielGrading.value : 'bac';
+    if(gradingMode === 'simple') gradingConfig = { good:1, bad:0, label:'Simple (+1 / 0)' };
+    else if(gradingMode === 'custom'){
+      const num=(el,fb)=>{const v=parseFloat(String(el?el.value:'').replace(',','.'));return Number.isFinite(v)?v:fb;};
+      const good = num(customGood,0.25);
+      const bad = num(customBad,0.083);
+      gradingConfig = { good, bad, label:`Personnalisé (+${good} / -${bad})` };
+    }
+  }
 
   if(activeModule === 'sandbox' || activeModule === 'chapitres'){
     const sizeEl=document.getElementById('exam-size');
@@ -869,21 +883,11 @@ function startExam(options){
     const partielSize=document.getElementById('partiel-size');
     const partielTimer=document.getElementById('partiel-timer');
     const globalTimer=document.getElementById('global-timer');
-    const partielGrading=document.getElementById('partiel-grading');
-    const customGood=document.getElementById('custom-good');
-    const customBad=document.getElementById('custom-bad');
     examSize = partielSize ? parseInt(partielSize.value, 10) : 20;
     if(!Number.isFinite(examSize) || examSize < 1) examSize = 20;
     timerEnabled = true;
     examDurationMinutes = globalTimer ? parseInt(globalTimer.value, 10) : (partielTimer ? parseInt(partielTimer.value, 10) : 45);
     if(!Number.isFinite(examDurationMinutes) || examDurationMinutes < 1) examDurationMinutes = 45;
-    gradingMode = partielGrading ? partielGrading.value : 'bac';
-    if(gradingMode === 'simple') gradingConfig = { good:1, bad:0, label:'Simple (+1 / 0)' };
-    else if(gradingMode === 'custom'){
-      const good = customGood ? parseFloat(customGood.value) : 0.25;
-      const bad = customBad ? parseFloat(customBad.value) : 0.083;
-      gradingConfig = { good, bad, label:`Personnalisé (+${good} / -${bad})` };
-    }
     currentSession = getVariedBalancedDraw(questionBank, examSize, config);
   }
 
