@@ -1987,7 +1987,7 @@ function showResults() {
       const mineHTML = mine
         ? `<div style="background:rgba(46,204,113,.08);border-left:3px solid #2ecc71;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.82rem;color:#dde;line-height:1.5"><b>Ta réponse :</b><br>${escapeHtml(mine).replace(/\n/g, "<br>")}</div>`
         : `<div style="color:#8a8fa8;font-size:.78rem;margin:4px 0">Pas de réponse écrite.</div>`;
-      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div></div>`;
+      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div><div class="qc-self" data-i="${i}" style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:#ccd">Je me note :${[["0", "0"], ["0.25", "¼"], ["0.5", "½"], ["0.75", "¾"], ["1", "Tout bon"]].map(([v, l]) => `<button type="button" data-v="${v}" style="background:#0f3460;border:1px solid #2d2d50;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem">${l}</button>`).join("")}</div></div>`;
     })
     .join("");
   const note10 = finalNoteValue / 2;
@@ -2014,6 +2014,7 @@ function showResults() {
       </div>
     </div>
     ${chRows ? `<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>${chRows}</div>` : ""}
+    ${qcHTML ? `<div class="rmod" id="qc-total" style="border:2px solid #3498db"><div class="rmod-t">🧮 Note du partiel complet</div><div id="qc-total-line" style="font-size:1rem;line-height:1.6"></div><div class="rmod-sub">QCM sur 5 + questions rédigées sur 5. Note chaque question rédigée avec le corrigé (« Je me note »).</div></div>` : ""}
     ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">compare ta réponse au corrigé</span></div>${qcHTML}</div>` : ""}
     <div class="rmod">
       <div class="rmod-t">📋 Correction</div>
@@ -2037,6 +2038,33 @@ function showResults() {
     btns.forEach((b) => (b.onclick = () => apply(b.dataset.f)));
     apply(wrong ? "wrong" : "all");
   })();
+  (function () {
+    const totalEl = resultsEl.querySelector("#qc-total-line");
+    if (!totalEl) return;
+    const n = currentQC.length;
+    const self = new Array(n).fill(null);
+    const qcm5 = note10 / 2;
+    const draw = () => {
+      const graded = self.filter((v) => v !== null).length;
+      const red5 = self.reduce((a, v) => a + (v || 0), 0) / n * 5;
+      const tot = qcm5 + red5;
+      const col = tot >= 5 ? "#2ecc71" : tot >= 4 ? "#f39c12" : "#e74c3c";
+      totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>${red5.toFixed(2).replace(".", ",")}</b> / 5 = <b style="color:${col};font-size:1.2rem">${tot.toFixed(2).replace(".", ",")} / 10</b>` +
+        (graded < n ? `<div style="color:#f39c12;font-size:.8rem">${n - graded} question(s) rédigée(s) pas encore notée(s), comptée(s) 0.</div>` : `<div style="color:#2ecc71;font-size:.8rem">Toutes les questions rédigées sont notées.</div>`);
+    };
+    resultsEl.querySelectorAll(".qc-self").forEach((row) => {
+      const i = +row.dataset.i;
+      row.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          self[i] = parseFloat(b.dataset.v);
+          row.querySelectorAll("button").forEach((x) => { const on = x === b; x.style.background = on ? "#3498db" : "#0f3460"; x.style.fontWeight = on ? "700" : "400"; });
+          draw();
+        };
+      });
+    });
+    draw();
+  })();
+  try { localStorage.removeItem(qcDraftKey()); } catch (e) {}
   resultsEl.style.display = "block";
   window.scrollTo(0, 0);
   // Sauvegarder les erreurs
