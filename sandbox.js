@@ -1656,9 +1656,16 @@ function startExam(options) {
   answers = new Array(currentSession.length).fill(null);
   shuffledOpts = [];
   shuffledCorrects = [];
+  const nbOpts = getNbOptsSetting();
   currentSession.forEach((q) => {
     const correctText = q.opts[q.a];
-    const sh = shuffle(q.opts);
+    let pool = q.opts;
+    if (nbOpts > 0 && q.opts.length > nbOpts && q.type !== "fausse" && q.type !== "vraie") {
+      // Moins de propositions : on garde la bonne + des mauvaises tirées au hasard.
+      const wrongs = shuffle(q.opts.filter((o, k) => k !== q.a)).slice(0, nbOpts - 1);
+      pool = [correctText].concat(wrongs);
+    }
+    const sh = shuffle(pool);
     shuffledOpts.push(sh);
     shuffledCorrects.push(sh.indexOf(correctText));
   });
@@ -1694,6 +1701,10 @@ function isAllOnOnePage() {
   try { return localStorage.getItem("qcm_display_all") === "1"; } catch (e) { return false; }
 }
 
+function getNbOptsSetting() {
+  try { const v = parseInt(localStorage.getItem("qcm_nb_opts") || "0", 10); return v >= 2 ? v : 0; } catch (e) { return 0; }
+}
+
 function ensureDisplayToggle() {
   if (document.getElementById("display-box")) return;
   const anchor = document.getElementById("qc-box") || document.getElementById("grading-box");
@@ -1706,8 +1717,19 @@ function ensureDisplayToggle() {
       <option value="one">Une par une</option>
       <option value="all">Toutes à la suite (comme une copie)</option>
     </select>`;
+  box.innerHTML += `<label for="nb-opts" style="display:block;color:#ccd;margin:10px 0 6px;font-size:.84rem">Propositions par QCM</label>
+    <select id="nb-opts" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+      <option value="0">Toutes, comme au partiel</option>
+      <option value="3">3 propositions</option>
+      <option value="2">2 propositions</option>
+    </select>`;
   anchor.insertAdjacentElement("afterend", box);
-  const sel = box.querySelector("select");
+  const nbSel = box.querySelector("#nb-opts");
+  nbSel.value = String(getNbOptsSetting());
+  nbSel.addEventListener("change", () => {
+    try { localStorage.setItem("qcm_nb_opts", nbSel.value); } catch (e) {}
+  });
+  const sel = box.querySelector("#display-mode");
   sel.value = isAllOnOnePage() ? "all" : "one";
   sel.addEventListener("change", () => {
     try { localStorage.setItem("qcm_display_all", sel.value === "all" ? "1" : "0"); } catch (e) {}
