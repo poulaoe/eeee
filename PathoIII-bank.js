@@ -162,9 +162,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi le muscle cardiaque ne peut-il pas se tétaniser ?",
   "opts": [
    "Sa période réfractaire est longue",
-   "Il n'a pas de canaux sodiques",
-   "Il est innervé uniquement par le vague",
-   "Il ne contient pas de calcium"
+   "Ses cellules n'ont pas de phase de plateau",
+   "Son potentiel de repos est plus négatif que celui du muscle squelettique",
+   "Il est entièrement contrôlé par le système nerveux autonome"
   ],
   "a": 0,
   "e": "Le plateau calcique allonge la période réfractaire."
@@ -400,9 +400,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi la paroi du ventricule gauche est-elle plus épaisse que celle du ventricule droit ?",
   "opts": [
    "Il éjecte dans un circuit à haute pression",
-   "Il reçoit plus de sang que le VD",
-   "Il se contracte plus tôt",
-   "Il n'a pas de valve d'entrée"
+   "Il reçoit un volume de sang plus important que le VD",
+   "Il doit vaincre la résistance pulmonaire, plus élevée",
+   "Il se contracte avant le ventricule droit"
   ],
   "a": 0,
   "e": "Circulation systémique = pression bien plus élevée que la circulation pulmonaire."
@@ -414,12 +414,96 @@ window.PATHOIII_BANK = [
   "q": "Que se passe-t-il pour l'influx électrique au niveau du nœud auriculo-ventriculaire ?",
   "opts": [
    "Est ralenti",
-   "Est accéléré",
-   "Est bloqué normalement une fois sur deux",
-   "Repart vers les oreillettes"
+   "Est accéléré pour synchroniser les ventricules",
+   "Est bloqué une fois sur deux à l'état normal",
+   "Est transmis directement aux fibres de Purkinje"
   ],
   "a": 0,
   "e": "Le retard AV laisse les ventricules se remplir : intervalle PR."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi un infarctus inférieur se complique-t-il souvent d'un bloc auriculo-ventriculaire ?",
+  "opts": [
+   "L'artère du nœud AV naît le plus souvent de la coronaire droite",
+   "Les branches septales de l'IVA irriguent le nœud AV",
+   "La circonflexe irrigue toujours le nœud AV",
+   "Le nœud AV est situé dans la paroi inférieure du VG"
+  ],
+  "a": 0,
+  "e": "Coronaire droite dominante (~85 %) → artère du nœud AV → BAV fréquent dans l'IDM inférieur. Les septales de l'IVA irriguent plutôt His et les branches (blocs de branche dans l'IDM antérieur)."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Le système sympathique accélère la fréquence cardiaque principalement parce qu'il :",
+  "opts": [
+   "Augmente la pente de dépolarisation spontanée (phase 4) des cellules nodales",
+   "Allonge le plateau calcique (phase 2) des myocytes ventriculaires",
+   "Rend le potentiel de repos des cellules nodales plus négatif",
+   "Accélère la repolarisation (phase 3) des myocytes ventriculaires"
+  ],
+  "a": 0,
+  "e": "Automatisme = phase 4 des cellules nodales. Sympathique → pente plus raide → seuil atteint plus vite → FC ↑. Vague = l'inverse."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi l'ischémie touche-t-elle en premier la couche sous-endocardique du VG ?",
+  "opts": [
+   "Elle est écrasée en systole et se trouve au bout du trajet des coronaires",
+   "Les coronaires y circulent en surface et sont les premières touchées par l'athérome",
+   "Elle est perfusée surtout en systole, quand la pression est la plus haute",
+   "Elle consomme moins d'O2 que l'épicarde, donc a moins de réserve"
+  ],
+  "a": 0,
+  "e": "Coronaires en surface (épicarde) puis plongent vers l'endocarde. Sous-endocarde = fin de trajet + comprimé en systole → perfusé seulement en diastole."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Dans les cellules du nœud sinusal, la phase 0 (dépolarisation) est surtout due à :",
+  "opts": [
+   "L'entrée de calcium",
+   "L'entrée rapide de sodium",
+   "La sortie de potassium",
+   "L'entrée de chlore"
+  ],
+  "a": 0,
+  "e": "Piège : dans le myocyte ventriculaire, phase 0 = Na+ (rapide). Dans les cellules NODALES, phase 0 = Ca2+ (lente). D'où l'effet des antagonistes calciques (vérapamil) sur la FC et le nœud AV."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle situation augmente la précharge ?",
+  "opts": [
+   "Le passage de la position debout à allongée",
+   "La manœuvre de Valsalva",
+   "Une PEEP élevée en ventilation",
+   "Une hémorragie importante"
+  ],
+  "a": 0,
+  "e": "Allongé → le sang des jambes revient au cœur → retour veineux ↑ = précharge ↑ (d'où l'orthopnée de l'IC gauche). Valsalva, PEEP élevée (pression thoracique ↑) et hémorragie diminuent le retour veineux."
+ },
+ {
+  "ch": "T10 · Anatomie-physio",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi le VG hypertrophié d'un hypertendu est-il plus exposé à l'ischémie ?",
+  "opts": [
+   "Sa masse augmente la demande en O2 alors que la perfusion n'augmente pas autant",
+   "Ses coronaires se rétrécissent toujours par athérome",
+   "Sa diastole s'allonge et diminue le remplissage coronaire",
+   "Sa fréquence cardiaque baisse et réduit le débit coronaire"
+  ],
+  "a": 0,
+  "e": "HVG = plus de muscle à nourrir + pression intramyocardique ↑ (sous-endocarde écrasé) → déséquilibre apport/besoin même sans sténose."
  },
  {
   "ch": "T11 · ECG et examens",
@@ -512,9 +596,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la durée normale du complexe QRS ?",
   "opts": [
    "Moins de 120 ms",
+   "Moins de 80 ms",
    "Entre 120 et 200 ms",
-   "Plus de 200 ms",
-   "Exactement 160 ms"
+   "Moins de 200 ms"
   ],
   "a": 0,
   "e": "QRS fin < 0,12 s."
@@ -772,6 +856,76 @@ window.PATHOIII_BANK = [
   "e": "Une baisse de PA à l'effort est un signe de gravité."
  },
  {
+  "ch": "T11 · ECG et examens",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Sus-décalage ST en I, aVL, V5, V6 avec sous-décalage en II, III, aVF : quelle artère est la plus probablement occluse ?",
+  "opts": [
+   "La circonflexe",
+   "La coronaire droite",
+   "L'IVA",
+   "Le tronc commun"
+  ],
+  "a": 0,
+  "e": "Le SUS-décalage montre le territoire : I, aVL, V5, V6 = latéral = circonflexe. Le sous-décalage en II, III, aVF = image en MIROIR, pas un infarctus inférieur."
+ },
+ {
+  "ch": "T11 · ECG et examens",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une onde Q de nécrose :",
+  "opts": [
+   "Apparaît quelques heures après le début de l'infarctus et persiste souvent définitivement",
+   "Apparaît dans les premières minutes et disparaît en 24 h",
+   "Se voit seulement dans les infarctus sans sus-décalage ST",
+   "Signe une ischémie réversible sans nécrose"
+  ],
+  "a": 0,
+  "e": "Chronologie STEMI : onde T ample → sus-ST → onde Q (nécrose, heures) qui reste souvent = cicatrice. Elle permet de dater un infarctus ancien."
+ },
+ {
+  "ch": "T11 · ECG et examens",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un sous-décalage ST horizontal qui apparaît à l'effort et disparaît au repos traduit :",
+  "opts": [
+   "Une ischémie sous-endocardique",
+   "Une nécrose transmurale",
+   "Une péricardite",
+   "Un bloc de branche gauche"
+  ],
+  "a": 0,
+  "e": "Épreuve d'effort positive = sous-décalage ST (ischémie sous-endocardique d'effort, angor stable). Sus-décalage = transmural (occlusion)."
+ },
+ {
+  "ch": "T11 · ECG et examens",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une FC à 150/min régulière correspond, sur papier à 25 mm/s, à un espace R-R de :",
+  "opts": [
+   "2 grands carreaux",
+   "3 grands carreaux",
+   "1,5 grand carreau",
+   "4 grands carreaux"
+  ],
+  "a": 0,
+  "e": "FC = 300 / nombre de grands carreaux. 300/2 = 150. (300, 150, 100, 75, 60, 50.)"
+ },
+ {
+  "ch": "T11 · ECG et examens",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel examen choisir pour authentifier une ischémie myocardique chez un patient qui ne peut pas pédaler ?",
+  "opts": [
+   "L'échocardiographie de stress pharmacologique (dobutamine)",
+   "L'épreuve d'effort sur tapis",
+   "Le Holter ECG de 24 h",
+   "La MAPA"
+  ],
+  "a": 0,
+  "e": "Si l'effort est impossible : stress pharmacologique (dobutamine) en écho ou scintigraphie. Holter = rythme, MAPA = PA."
+ },
+ {
   "ch": "T12 · Athérosclérose et FDR",
   "label": "Partiel",
   "type": "direct",
@@ -876,9 +1030,9 @@ window.PATHOIII_BANK = [
   "q": "Où l'athérome se développe-t-il surtout ?",
   "opts": [
    "Aux bifurcations et courbures des artères",
-   "Dans les veines des membres inférieurs",
-   "Dans les capillaires",
-   "Uniquement dans l'aorte abdominale"
+   "Dans les segments rectilignes des grosses artères",
+   "Dans les artérioles terminales",
+   "Dans les veines profondes des membres"
   ],
   "a": 0,
   "e": "Zones de flux turbulent."
@@ -918,9 +1072,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la complication aiguë de la rupture d'une plaque coronaire ?",
   "opts": [
    "Thrombose et syndrome coronarien aigu",
-   "Insuffisance mitrale rhumatismale",
-   "Thrombose veineuse profonde",
-   "Péricardite virale"
+   "Calcification progressive et angor stable",
+   "Spasme coronaire isolé sans thrombus",
+   "Embolie de cholestérol vers les membres inférieurs"
   ],
   "a": 0,
   "e": "Rupture, puis thrombus, puis occlusion."
@@ -932,9 +1086,9 @@ window.PATHOIII_BANK = [
   "q": "Par quel mécanisme principal le tabac favorise-t-il l'athérosclérose ?",
   "opts": [
    "Lésant l'endothélium",
-   "Augmentant le HDL",
-   "Diminuant la coagulation",
-   "Dilatant les coronaires"
+   "Diminuant l'oxydation du LDL",
+   "Abaissant la fréquence cardiaque",
+   "Augmentant la fibrinolyse"
   ],
   "a": 0,
   "e": "Toxicité endothéliale, + pro-thrombotique et vasoconstricteur."
@@ -946,9 +1100,9 @@ window.PATHOIII_BANK = [
   "q": "Par quel mécanisme principal le diabète accélère-t-il l'athérosclérose ?",
   "opts": [
    "Lésant l'endothélium",
-   "Augmentant le HDL",
-   "Abaissant la tension artérielle",
-   "Diminuant le LDL"
+   "Augmentant le HDL protecteur",
+   "Diminuant l'agrégation plaquettaire",
+   "Augmentant la vasodilatation endothéliale"
   ],
   "a": 0,
   "e": "L'hyperglycémie abîme l'endothélium."
@@ -961,8 +1115,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "Arrêt complet du tabac",
    "Réduction à 5 cigarettes par jour",
-   "Passage au tabac à rouler",
-   "Prise d'aspirine seule"
+   "Passage définitif à la cigarette électronique sans sevrage",
+   "Prise d'une statine sans changer le tabac"
   ],
   "a": 0,
   "e": "L'arrêt total réduit fortement le risque de récidive."
@@ -988,12 +1142,82 @@ window.PATHOIII_BANK = [
   "q": "Quelle quantité d'activité physique recommande-t-on en prévention cardiovasculaire ?",
   "opts": [
    "Environ 150 min par semaine d'intensité modérée",
-   "30 min par mois",
-   "Uniquement des efforts maximaux courts",
-   "Aucune activité après 60 ans"
+   "Environ 60 min par semaine d'intensité modérée",
+   "Environ 150 min par semaine d'intensité maximale",
+   "Environ 300 min par semaine en isométrie uniquement"
   ],
   "a": 0,
   "e": "150 min/semaine (ou 75 min intense), réparties sur la semaine."
+ },
+ {
+  "ch": "T12 · Athérosclérose et FDR",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle cellule forme surtout la chape fibreuse qui recouvre le cœur lipidique d'une plaque ?",
+  "opts": [
+   "Les cellules musculaires lisses venues de la média",
+   "Les macrophages chargés de LDL oxydé",
+   "Les plaquettes agrégées",
+   "Les cellules endothéliales"
+  ],
+  "a": 0,
+  "e": "Cellules spumeuses (macrophages) = cœur lipidique. Cellules musculaires lisses migrent de la média vers l'intima et fabriquent le collagène = chape."
+ },
+ {
+  "ch": "T12 · Athérosclérose et FDR",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Parmi ces valeurs, laquelle est considérée comme un facteur protecteur ?",
+  "opts": [
+   "Un HDL-cholestérol ≥ 0,60 g/L",
+   "Un LDL-cholestérol ≥ 1,60 g/L",
+   "Un HDL-cholestérol < 0,40 g/L",
+   "Des triglycérides élevés"
+  ],
+  "a": 0,
+  "e": "HDL élevé (≥ 0,60 g/L) = facteur protecteur (il « retire » un facteur de risque). HDL bas, LDL élevé, TG élevés = risque."
+ },
+ {
+  "ch": "T12 · Athérosclérose et FDR",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est le rôle des monocytes dans la formation de l'athérome ?",
+  "opts": [
+   "Ils entrent dans l'intima et deviennent des macrophages qui captent le LDL oxydé",
+   "Ils forment directement la chape fibreuse",
+   "Ils oxydent le HDL dans le sang",
+   "Ils calcifient la média"
+  ],
+  "a": 0,
+  "e": "Endothélium lésé → LDL entre et s'oxyde → monocytes attirés → macrophages → avalent le LDL oxydé → cellules spumeuses → strie lipidique."
+ },
+ {
+  "ch": "T12 · Athérosclérose et FDR",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un anévrisme de l'aorte abdominale d'origine athéromateuse se situe le plus souvent :",
+  "opts": [
+   "Sous les artères rénales",
+   "Au-dessus du tronc cœliaque",
+   "Au niveau de la crosse aortique",
+   "Sur l'aorte ascendante"
+  ],
+  "a": 0,
+  "e": "AAA = athérome, souvent sous-rénal, asymptomatique jusqu'à la rupture (> 5 cm = risque). Aorte ascendante = plutôt dissection."
+ },
+ {
+  "ch": "T12 · Athérosclérose et FDR",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle est la complication la plus fréquente d'une plaque instable qui se rompt ?",
+  "opts": [
+   "Un thrombus qui obstrue brutalement l'artère",
+   "Une calcification progressive de la plaque",
+   "Une sténose qui progresse lentement sur des années",
+   "Une dilatation anévrismale de la coronaire"
+  ],
+  "a": 0,
+  "e": "Rupture → contact du sang avec le cœur lipidique → thrombus → syndrome coronarien aigu. La sténose lente, c'est la plaque stable (angor d'effort)."
  },
  {
   "ch": "T13 · Cardiopathie ischémique",
@@ -1100,9 +1324,9 @@ window.PATHOIII_BANK = [
   "q": "Chez quel patient l'infarctus peut-il être indolore ?",
   "opts": [
    "Le diabétique",
-   "Le sportif jeune",
-   "Le patient hypertendu bien équilibré",
-   "Le fumeur de moins de 40 ans"
+   "Le patient sous bêtabloquant",
+   "Le patient obèse",
+   "Le patient hypercholestérolémique"
   ],
   "a": 0,
   "e": "Neuropathie diabétique (aussi personne âgée, femme)."
@@ -1114,9 +1338,9 @@ window.PATHOIII_BANK = [
   "q": "Vers où la douleur de l'infarctus irradie-t-elle typiquement ?",
   "opts": [
    "Bras gauche, mâchoire, cou",
-   "Bas du dos et fesses",
-   "Fosse iliaque droite",
-   "Pied et cheville"
+   "Épaule droite et pointe de l'omoplate",
+   "Entre les omoplates, de façon déchirante",
+   "Hémithorax gauche, augmentée à l'inspiration"
   ],
   "a": 0,
   "e": "Douleur constrictive rétrosternale irradiant bras, cou, mâchoire."
@@ -1227,8 +1451,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "Arrêtes l'effort, le mets au repos et alertes l'équipe",
    "Diminues un peu la résistance et continues",
-   "Lui fais faire des étirements",
-   "Lui demandes de respirer plus vite"
+   "Le fais marcher doucement pour récupérer",
+   "Lui fais prendre sa trinitrine et reprends la séance"
   ],
   "a": 0,
   "e": "Arrêt, repos, trinitrine si prescrite, alerte."
@@ -1240,9 +1464,9 @@ window.PATHOIII_BANK = [
   "q": "À quelle intensité fais-tu travailler un patient en réadaptation post-infarctus ?",
   "opts": [
    "Modérée, progressive et surveillée",
-   "Maximale dès la première semaine",
-   "Uniquement isométrique",
-   "Aucune activité pendant 6 mois"
+   "Intense par intervalles dès la première séance",
+   "Uniquement en renforcement isométrique",
+   "Libre, guidée par la seule sensation du patient"
   ],
   "a": 0,
   "e": "Réentraînement progressif avec FC, TA, Borg."
@@ -1254,9 +1478,9 @@ window.PATHOIII_BANK = [
   "q": "Pendant une séance, la pression artérielle de ton patient chute à l'effort et il devient pâle. Que fais-tu ?",
   "opts": [
    "Tu arrêtes l'effort et surveilles",
-   "Tu augmentes l'intensité pour la faire remonter",
-   "Tu fais un Valsalva au patient",
-   "Tu continues, c'est normal à l'effort"
+   "Tu augmentes l'intensité pour faire remonter la PA",
+   "Tu passes en exercices isométriques assis",
+   "Tu continues en surveillant seulement la FC"
   ],
   "a": 0,
   "e": "La PA doit monter à l'effort ; une baisse est un signe d'alerte."
@@ -1276,15 +1500,85 @@ window.PATHOIII_BANK = [
   "e": "Congestion pulmonaire en décubitus."
  },
  {
+  "ch": "T13 · Cardiopathie ischémique",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi l'infarctus du patient diabétique est-il souvent peu douloureux ou atypique ?",
+  "opts": [
+   "La neuropathie diabétique diminue la perception de la douleur",
+   "L'hyperglycémie dilate les coronaires et limite l'ischémie",
+   "L'insuline a un effet antalgique sur le myocarde",
+   "Ses infarctus sont toujours de petite taille"
+  ],
+  "a": 0,
+  "e": "Neuropathie autonome → IDM silencieux ou atypique (épigastre, sueurs, nausées, fatigue). Ne jamais se rassurer parce qu'il n'a pas mal."
+ },
+ {
+  "ch": "T13 · Cardiopathie ischémique",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Angor instable et infarctus sans sus-décalage ST se distinguent par :",
+  "opts": [
+   "La troponine, élevée seulement dans l'infarctus",
+   "Le sus-décalage ST, présent seulement dans l'angor instable",
+   "La douleur, présente seulement dans l'infarctus",
+   "La trinitrine, efficace seulement dans l'infarctus"
+  ],
+  "a": 0,
+  "e": "Même tableau clinique, ECG sans sus-ST. Troponine ↑ = nécrose = NSTEMI. Troponine normale = angor instable."
+ },
+ {
+  "ch": "T13 · Cardiopathie ischémique",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un angor qui survient au repos, la nuit, avec un sus-décalage ST transitoire, évoque surtout :",
+  "opts": [
+   "Un angor de Prinzmetal (spasme coronaire)",
+   "Un angor stable d'effort",
+   "Une péricardite",
+   "Un infarctus constitué"
+  ],
+  "a": 0,
+  "e": "Prinzmetal = spasme : douleur de repos (souvent nuit/petit matin), sus-ST TRANSITOIRE qui disparaît avec la douleur."
+ },
+ {
+  "ch": "T13 · Cardiopathie ischémique",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Lors d'un réentraînement à l'effort après infarctus, quel élément impose d'arrêter l'exercice ?",
+  "opts": [
+   "La PA systolique baisse alors que la charge augmente",
+   "La FC passe de 75 à 112/min en montant la charge",
+   "Le patient cote son effort à 13 sur l'échelle de Borg",
+   "La PA systolique monte de 130 à 165 mmHg"
+  ],
+  "a": 0,
+  "e": "À l'effort la PAS doit monter. PAS qui chute = le cœur ne suit plus → stop. Les autres réponses sont normales."
+ },
+ {
+  "ch": "T13 · Cardiopathie ischémique",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est le principal objectif de la phase II de réadaptation cardiaque ?",
+  "opts": [
+   "Améliorer la capacité d'effort par un réentraînement progressif et surveillé",
+   "Maintenir le patient au lit pour cicatriser la nécrose",
+   "Atteindre la FC maximale théorique dès la 1re semaine",
+   "Remplacer le traitement médicamenteux"
+  ],
+  "a": 0,
+  "e": "Phase I = hospitalisation (mobilisation précoce), phase II = centre/réadaptation (réentraînement surveillé, éducation, FDR), phase III = maintien à vie."
+ },
+ {
   "ch": "T14 · Insuffisance cardiaque",
   "label": "Partiel",
   "type": "direct",
   "q": "Comment définit-on l'insuffisance cardiaque ?",
   "opts": [
    "Un débit insuffisant pour les besoins de l'organisme",
-   "Une fuite de la valve aortique",
-   "Un trouble de la conduction",
-   "Une inflammation du myocarde"
+   "Une FEVG obligatoirement inférieure à 40 %",
+   "Une rétention d'eau d'origine rénale",
+   "Une hypertrophie du ventricule gauche"
   ],
   "a": 0,
   "e": "Le cœur ne pompe plus assez."
@@ -1438,7 +1732,7 @@ window.PATHOIII_BANK = [
    "Évoque une insuffisance cardiaque",
    "Est normal chez le patient âgé",
    "Signe un rétrécissement aortique",
-   "Correspond à la fermeture mitrale"
+   "Traduit une péricardite"
   ],
   "a": 0,
   "e": "B3 = remplissage rapide d'un VG défaillant."
@@ -1478,9 +1772,9 @@ window.PATHOIII_BANK = [
   "q": "Ton patient insuffisant cardiaque a pris 2,5 kg en 3 jours et ses chevilles sont plus gonflées. Que fais-tu ?",
   "opts": [
    "Renonces à l'effort prévu et préviens le médecin",
-   "Fais la séance à intensité maximale",
-   "Proposes un drainage et continues",
-   "Conseilles de boire davantage"
+   "Fais la séance prévue en surveillant la SpO2",
+   "Proposes un drainage lymphatique et continues",
+   "Remplaces par du renforcement isométrique"
   ],
   "a": 0,
   "e": "Signe de décompensation par rétention d'eau."
@@ -1494,7 +1788,7 @@ window.PATHOIII_BANK = [
    "Diurétique de l'anse, dérivés nitrés, O2",
    "Bêtabloquant à forte dose",
    "Remplissage vasculaire rapide",
-   "Kinésithérapie d'effort"
+   "Digoxine seule"
   ],
   "a": 0,
   "e": "Furosémide, nitrés, O2 ± VNI, ± dobutamine si choc."
@@ -1506,12 +1800,96 @@ window.PATHOIII_BANK = [
   "q": "Quelle place a l'exercice chez l'insuffisant cardiaque stable ?",
   "opts": [
    "Recommandé, progressif et surveillé",
-   "Contre-indiqué à vie",
+   "Contre-indiqué en dehors de la marche",
    "Autorisé uniquement en isométrie",
    "Réservé à la classe NYHA IV"
   ],
   "a": 0,
   "e": "Le réentraînement améliore la capacité d'effort et la qualité de vie."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "La cause la plus fréquente d'insuffisance cardiaque droite est :",
+  "opts": [
+   "L'insuffisance cardiaque gauche",
+   "La BPCO (cœur pulmonaire chronique)",
+   "L'embolie pulmonaire",
+   "Le rétrécissement tricuspide"
+  ],
+  "a": 0,
+  "e": "Piège : 1re cause d'IC droite = IC gauche (poumons congestionnés → HTAP → le VD lâche). BPCO et EP existent mais sont moins fréquentes."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "L'insuffisance cardiaque à fraction d'éjection préservée correspond à :",
+  "opts": [
+   "Un VG qui se remplit mal, avec une FEVG ≥ 50 %",
+   "Un VG dilaté qui se contracte mal, avec une FEVG < 40 %",
+   "Une insuffisance cardiaque droite isolée",
+   "Une FEVG normale chez un patient sans symptôme"
+  ],
+  "a": 0,
+  "e": "FE préservée = problème de REMPLISSAGE (VG rigide, HTA, âge). FE réduite (< 40 %) = problème de CONTRACTION."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un BNP très élevé chez un patient dyspnéique oriente vers :",
+  "opts": [
+   "Une insuffisance cardiaque",
+   "Une nécrose myocardique",
+   "Une embolie pulmonaire certaine",
+   "Une pneumonie bactérienne"
+  ],
+  "a": 0,
+  "e": "BNP/NT-proBNP = libéré quand les ventricules sont étirés → IC. Troponine = nécrose. D-dimères = maladie thrombo-embolique."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Chez l'insuffisant cardiaque, pourquoi l'orthopnée apparaît-elle en position allongée ?",
+  "opts": [
+   "Le retour veineux augmente et surcharge la circulation pulmonaire",
+   "La postcharge baisse et le débit chute",
+   "Le diaphragme est paralysé en décubitus",
+   "La FC baisse fortement la nuit"
+  ],
+  "a": 0,
+  "e": "Allongé → retour veineux ↑ → le VG défaillant ne suit pas → pression ↑ dans les poumons → dyspnée. Assis = soulagé."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient insuffisant cardiaque prend 2 kg en 3 jours sans changer d'alimentation. Cela évoque surtout :",
+  "opts": [
+   "Une rétention hydrosodée, début de décompensation",
+   "Une prise de masse musculaire liée à la réadaptation",
+   "Un effet normal des diurétiques",
+   "Une déshydratation"
+  ],
+  "a": 0,
+  "e": "Poids quotidien = meilleur signe précoce de décompensation. +2 kg en 2-3 jours → prévenir le médecin, pas de séance intense."
+ },
+ {
+  "ch": "T14 · Insuffisance cardiaque",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Dans l'insuffisance cardiaque gauche, les crépitants aux bases traduisent :",
+  "opts": [
+   "Un œdème alvéolaire par hausse de la pression capillaire pulmonaire",
+   "Une infection bronchique associée",
+   "Un épanchement péricardique",
+   "Une bronchoconstriction réflexe"
+  ],
+  "a": 0,
+  "e": "VG défaillant → pression ↑ dans OG → veines et capillaires pulmonaires → le liquide passe dans les alvéoles = crépitants (OAP si massif)."
  },
  {
   "ch": "T15 · Valvulopathies",
@@ -1646,9 +2024,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le risque de l'exercice chez un patient atteint de rétrécissement aortique serré ?",
   "opts": [
    "Risque de syncope et de mort subite à l'effort intense",
-   "Effort intense recommandé pour muscler le cœur",
-   "Aucune précaution particulière",
-   "Risque uniquement au repos"
+   "Risque de rupture de valve à l'effort",
+   "Risque de poussée hypertensive uniquement",
+   "Risque d'embolie pulmonaire"
   ],
   "a": 0,
   "e": "Effort modéré seulement, surveillé."
@@ -1731,8 +2109,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "Antibiotique pour les angines à streptocoque",
    "Anticoagulant après chaque angine",
-   "Vaccin antigrippal annuel",
-   "Bêtabloquant au long cours"
+   "Vaccination contre le streptocoque A",
+   "Aspirine au long cours"
   ],
   "a": 0,
   "e": "Traiter l'angine prévient le RAA."
@@ -1758,9 +2136,9 @@ window.PATHOIII_BANK = [
   "q": "Quel traitement un patient porteur d'une valve mécanique prend-il à vie ?",
   "opts": [
    "Un anticoagulant AVK surveillé par l'INR",
-   "Un antiagrégant seul",
-   "Un diurétique",
-   "Aucun traitement"
+   "Un antiagrégant seul (aspirine)",
+   "Un anticoagulant oral direct (apixaban)",
+   "Un anticoagulant pendant 3 mois seulement"
   ],
   "a": 0,
   "e": "Risque de thrombose de prothèse."
@@ -1788,7 +2166,7 @@ window.PATHOIII_BANK = [
    "Éviter les manœuvres traumatisantes et surveiller les hématomes",
    "Masser fort pour prévenir les thromboses",
    "Arrêter l'AVK la veille des séances",
-   "Aucune précaution"
+   "Contre-indiquer toute mobilisation active"
   ],
   "a": 0,
   "e": "Risque hémorragique."
@@ -1834,6 +2212,104 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Valve rétrécie ou qui fuit, puis turbulences."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle valvulopathie donne un souffle diastolique au foyer aortique et une PA différentielle élargie ?",
+  "opts": [
+   "L'insuffisance aortique",
+   "Le rétrécissement aortique",
+   "L'insuffisance mitrale",
+   "Le rétrécissement mitral"
+  ],
+  "a": 0,
+  "e": "IA : le sang reflue dans le VG en diastole → PAD basse → PA différentielle large, pouls bondissant. RA = systolique, PA pincée."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle est la séquelle valvulaire la plus typique du rhumatisme articulaire aigu ?",
+  "opts": [
+   "Le rétrécissement mitral",
+   "Le rétrécissement aortique calcifié",
+   "Le prolapsus de la valve mitrale",
+   "La bicuspidie aortique"
+  ],
+  "a": 0,
+  "e": "Strepto A → RAA → surtout MITRALE (RM typique). RA calcifié = sujet âgé, bicuspidie = congénitale, prolapsus = dégénératif."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi préfère-t-on une bioprothèse à une valve mécanique chez le sujet âgé ?",
+  "opts": [
+   "Elle évite un anticoagulant à vie, et sa durée de vie limitée suffit à cet âge",
+   "Elle dure plus longtemps qu'une valve mécanique",
+   "Elle demande des AVK à vie, mieux surveillés chez le sujet âgé",
+   "Elle ne se dégrade jamais"
+  ],
+  "a": 0,
+  "e": "Mécanique = durable mais AVK à vie (saignement). Bio = pas d'AVK à vie mais s'use (~10-15 ans). Âgé → bio, jeune → mécanique."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi le rétrécissement mitral peut-il donner un œdème pulmonaire ?",
+  "opts": [
+   "La pression monte dans l'oreillette gauche puis dans les veines pulmonaires",
+   "Le VG se dilate et ne se contracte plus",
+   "Le sang reflue de l'aorte vers le VG",
+   "Le VD éjecte moins de sang dans les poumons"
+  ],
+  "a": 0,
+  "e": "RM = obstacle OG → VG. Le sang s'accumule en amont : OG dilatée (→ FA) puis poumons (dyspnée, OAP). Le VG, lui, est protégé."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Dans l'insuffisance mitrale, le souffle est :",
+  "opts": [
+   "Systolique, à la pointe, irradiant vers l'aisselle",
+   "Diastolique, à la pointe, avec claquement d'ouverture",
+   "Systolique, au foyer aortique, irradiant aux carotides",
+   "Continu, sous la clavicule gauche"
+  ],
+  "a": 0,
+  "e": "IM = fuite VG → OG pendant la SYSTOLE → souffle systolique apexien vers l'aisselle. RA = systolique aortique vers carotides. RM = roulement diastolique."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient porteur d'une valve mécanique ne peut pas prendre d'anticoagulant oral direct (apixaban, rivaroxaban). Il prend :",
+  "opts": [
+   "Un AVK surveillé par l'INR",
+   "De l'aspirine seule",
+   "Un ACOD à demi-dose",
+   "Rien après 3 mois"
+  ],
+  "a": 0,
+  "e": "Valve mécanique = AVK à vie (Sintrom/warfarine), INR. Les ACOD sont contre-indiqués sur valve mécanique."
+ },
+ {
+  "ch": "T15 · Valvulopathies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Le claquement d'ouverture à l'auscultation est typique :",
+  "opts": [
+   "Du rétrécissement mitral",
+   "De l'insuffisance aortique",
+   "Du rétrécissement aortique",
+   "De l'insuffisance mitrale"
+  ],
+  "a": 0,
+  "e": "RM : la mitrale épaissie s'ouvre brusquement en début de diastole = claquement d'ouverture, suivi du roulement diastolique."
  },
  {
   "ch": "T16 · Arythmies",
@@ -1940,9 +2416,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la conduite à tenir devant une fibrillation ventriculaire ?",
   "opts": [
    "Arrêt cardiaque à traiter par RCP et défibrillation",
-   "Arythmie bénigne surveillée",
-   "Indication à un bêtabloquant seul",
-   "Rythme sinusal irrégulier"
+   "Cardioversion programmée après anticoagulation",
+   "Bêtabloquant IV puis surveillance",
+   "Manœuvres vagales puis pacemaker"
   ],
   "a": 0,
   "e": "Aucun débit : arrêt cardiaque."
@@ -1969,11 +2445,67 @@ window.PATHOIII_BANK = [
   "opts": [
    "Pas d'électrothérapie près du boîtier",
    "Travail en isométrie prioritaire",
-   "Mobilisation ample du bras du boîtier dès le 1er jour",
-   "Aucune précaution"
+   "Mobilisation ample du bras du côté du boîtier dès J1",
+   "Contre-indication à toute activité physique"
   ],
   "a": 0,
   "e": "Interférences électriques ; prudence avec le bras homolatéral au début."
+ },
+ {
+  "ch": "T16 · Arythmies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un rythme régulier à 45/min, à QRS fins, sans onde P visible, vient le plus probablement :",
+  "opts": [
+   "Du nœud AV (rythme jonctionnel)",
+   "Des fibres de Purkinje (rythme idioventriculaire)",
+   "Du nœud sinusal (bradycardie sinusale)",
+   "Des oreillettes (fibrillation auriculaire lente)"
+  ],
+  "a": 0,
+  "e": "Pas de P + QRS FINS + 40-60/min = jonction AV. Purkinje = 20-40/min, QRS LARGES. Sinusal = P présentes. FA = IRRÉGULIER."
+ },
+ {
+  "ch": "T16 · Arythmies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi la fibrillation auriculaire expose-t-elle à l'AVC ?",
+  "opts": [
+   "Les oreillettes ne se contractent plus et le sang stagne dans l'auricule gauche",
+   "La FC trop rapide fait monter la PA et rompt une artère cérébrale",
+   "Les QRS larges abîment l'endothélium carotidien",
+   "Le nœud AV libère des caillots"
+  ],
+  "a": 0,
+  "e": "FA = plus de systole auriculaire → stase dans l'auricule gauche → thrombus → embole → AVC ischémique. D'où l'anticoagulation."
+ },
+ {
+  "ch": "T16 · Arythmies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une extrasystole ventriculaire se reconnaît à :",
+  "opts": [
+   "Un QRS large prématuré, sans onde P avant, suivi d'une pause",
+   "Un QRS fin prématuré précédé d'une onde P différente",
+   "Un PR qui s'allonge progressivement",
+   "Une onde P non suivie de QRS"
+  ],
+  "a": 0,
+  "e": "ESV = QRS LARGE (naît dans le ventricule), pas de P, pause compensatoire. ESA = P prématurée + QRS fin."
+ },
+ {
+  "ch": "T16 · Arythmies",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel trouble de conduction peut apparaître dans un infarctus antérieur étendu par atteinte des branches septales de l'IVA ?",
+  "opts": [
+   "Un bloc de branche",
+   "Une bradycardie sinusale isolée",
+   "Un flutter auriculaire",
+   "Un syndrome de Wolff-Parkinson-White"
+  ],
+  "a": 0,
+  "e": "Les septales de l'IVA irriguent His et les branches → bloc de branche (souvent grave dans l'IDM antérieur). IDM inférieur → plutôt BAV nodal."
  },
  {
   "ch": "T17 · Autres patho CV",
@@ -2010,9 +2542,9 @@ window.PATHOIII_BANK = [
   "q": "Parmi ces situations, laquelle est un exemple d'hypercoagulabilité ?",
   "opts": [
    "Cancer évolutif",
-   "Marche quotidienne",
-   "Hydratation correcte",
-   "Bas de contention"
+   "Varices des membres inférieurs",
+   "Immobilisation plâtrée",
+   "Cathéter veineux central"
   ],
   "a": 0,
   "e": "Cancer, grossesse, œstrogènes, thrombophilie."
@@ -2040,7 +2572,7 @@ window.PATHOIII_BANK = [
    "Embolie pulmonaire",
    "Péricardite",
    "Crise d'angoisse",
-   "Pneumonie"
+   "Infarctus inférieur"
   ],
   "a": 0,
   "e": "Urgence vitale."
@@ -2066,8 +2598,8 @@ window.PATHOIII_BANK = [
   "q": "Au-delà de quel diamètre un anévrisme de l'aorte abdominale a-t-il un risque élevé de rupture ?",
   "opts": [
    "5 cm",
-   "2 cm",
    "3 cm",
+   "7 cm",
    "10 cm"
   ],
   "a": 0,
@@ -2080,9 +2612,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la prise en charge d'une dissection de l'aorte ascendante ?",
   "opts": [
    "Urgence chirurgicale",
-   "Traitement par repos simple",
-   "Indication à une kiné d'effort",
-   "Pathologie bénigne"
+   "Urgence médicale sans chirurgie",
+   "Surveillance échographique annuelle",
+   "Endoprothèse programmée à distance"
   ],
   "a": 0,
   "e": "Type A = chirurgie urgente."
@@ -2095,8 +2627,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "Non cyanogène avec hyperdébit pulmonaire",
    "Cyanogène dès la naissance",
-   "Sans conséquence sur les poumons",
-   "Toujours mortelle"
+   "Cyanogène avec hypodébit pulmonaire",
+   "Non cyanogène avec hypodébit pulmonaire"
   ],
   "a": 0,
   "e": "CIV, CIA, canal artériel."
@@ -2178,12 +2710,110 @@ window.PATHOIII_BANK = [
   "q": "Quelle conduite adoptes-tu chez un sportif qui a eu une myocardite récente ?",
   "opts": [
    "Arrêt du sport le temps de la guérison et bilan",
-   "Reprise immédiate en compétition",
-   "Entraînement intensif pour récupérer",
-   "Aucune restriction"
+   "Reprise progressive dès la fin de la fièvre",
+   "Reprise immédiate à 50 % d'intensité",
+   "Entraînement en endurance uniquement"
   ],
   "a": 0,
   "e": "Risque d'arythmie et de mort subite."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un sus-décalage ST concave, diffus à presque toutes les dérivations et sans image en miroir, évoque surtout :",
+  "opts": [
+   "Une péricardite aiguë",
+   "Un infarctus antérieur étendu",
+   "Une embolie pulmonaire",
+   "Une dissection aortique"
+  ],
+  "a": 0,
+  "e": "Péricardite = sus-ST DIFFUS CONCAVE SANS MIROIR (sauf aVR, V1) + douleur positionnelle + frottement. IDM = territoire + miroir."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel signe à l'auscultation est typique de la péricardite ?",
+  "opts": [
+   "Un frottement péricardique",
+   "Un souffle continu",
+   "Un claquement d'ouverture",
+   "Un galop B3"
+  ],
+  "a": 0,
+  "e": "Péricardite : frottement + douleur soulagée penché en avant + sus-ST diffus (2 critères sur 3). Souffle continu = canal artériel ; galop B3 = IC."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Lequel de ces tableaux évoque le plus une thrombose veineuse profonde ?",
+  "opts": [
+   "Mollet unilatéral douloureux, plus gros, chaud, perte du ballottement",
+   "Œdème des deux chevilles, prenant le godet, plus marqué le soir",
+   "Varices des deux jambes avec lourdeurs en fin de journée",
+   "Crampes nocturnes des deux mollets qui cèdent à l'étirement"
+  ],
+  "a": 0,
+  "e": "TVP = UNILATÉRALE. Bilatéral et vespéral = insuffisance veineuse ou IC droite. En phase aiguë : pas de massage, pas de mobilisation."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel élément de la triade de Virchow est le facteur principal de TVP chez un patient alité après une chirurgie orthopédique ?",
+  "opts": [
+   "La stase veineuse (perte de la pompe du mollet)",
+   "L'hypercoagulabilité liée aux œstrogènes",
+   "La lésion endothéliale due à un cathéter",
+   "L'hypertension artérielle post-opératoire"
+  ],
+  "a": 0,
+  "e": "Virchow = stase + hypercoagulabilité + lésion endothéliale. Alité = STASE. L'HTA n'en fait pas partie."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une dissection de l'aorte DESCENDANTE non compliquée relève en général :",
+  "opts": [
+   "D'une urgence médicale (contrôle de la PA et de la FC)",
+   "D'une chirurgie en urgence absolue",
+   "D'une simple surveillance annuelle",
+   "D'une thrombolyse"
+  ],
+  "a": 0,
+  "e": "Ascendante (type A) = urgence CHIRURGICALE. Descendante (type B) non compliquée = urgence MÉDICALE (baisser PA/FC). Jamais de thrombolyse."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Dans un shunt gauche-droite ancien (CIV large), le syndrome d'Eisenmenger correspond à :",
+  "opts": [
+   "Une inversion du shunt (droite-gauche) par HTAP, avec cyanose",
+   "Une fermeture spontanée de la CIV",
+   "Une insuffisance aortique associée",
+   "Une disparition de l'hyperdébit sans conséquence"
+  ],
+  "a": 0,
+  "e": "Shunt G→D → hyperdébit pulmonaire → HTAP → pression droite > gauche → le shunt s'inverse → cyanose = Eisenmenger."
+ },
+ {
+  "ch": "T17 · Autres patho CV",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une claudication intermittente du mollet à la marche, cédant à l'arrêt, évoque :",
+  "opts": [
+   "Une artériopathie oblitérante des membres inférieurs",
+   "Une thrombose veineuse profonde",
+   "Une insuffisance veineuse superficielle",
+   "Une ischémie aiguë par embolie"
+  ],
+  "a": 0,
+  "e": "AOMI = athérome des artères des jambes : douleur à l'effort, cède au repos (comme l'angor). Ischémie AIGUË = douleur brutale, pâleur, froideur, pas de pouls."
  },
  {
   "ch": "T18 · Pharmacologie",
@@ -2234,9 +2864,9 @@ window.PATHOIII_BANK = [
   "q": "Quels sont les effets des bêtabloquants ?",
   "opts": [
    "Baisse de la FC, de la contractilité et de la PA",
-   "Hausse de la FC et de la contractilité",
-   "Hausse de la PA et vasoconstriction",
-   "Aucun effet sur la FC"
+   "Baisse de la FC, hausse de la contractilité",
+   "Hausse de la FC, baisse de la PA",
+   "Vasodilatation avec tachycardie réflexe"
   ],
   "a": 0,
   "e": "Freinage du système sympathique."
@@ -2375,11 +3005,109 @@ window.PATHOIII_BANK = [
   "opts": [
    "La manœuvre de Valsalva et l'isométrie intense",
    "La marche progressive",
-   "La respiration ample",
-   "Les exercices dynamiques modérés"
+   "Les exercices en endurance modérée",
+   "Le renforcement dynamique à faible charge"
   ],
   "a": 0,
   "e": "Hausse brutale de la PA et de la postcharge."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel médicament est inotrope positif ET chronotrope négatif ?",
+  "opts": [
+   "La digoxine",
+   "La dobutamine",
+   "Le bisoprolol",
+   "L'adrénaline"
+  ],
+  "a": 0,
+  "e": "Digoxine = contractilité ↑ + FC ↓. Dobutamine, adrénaline = inotropes ET chronotropes POSITIFS. Bêtabloquant = les deux NÉGATIFS."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est l'effet indésirable typique des IECA ?",
+  "opts": [
+   "La toux sèche",
+   "La bradycardie",
+   "Les œdèmes des chevilles",
+   "L'hypokaliémie"
+  ],
+  "a": 0,
+  "e": "IECA → toux sèche (bradykinine) → on passe à un ARA II. Œdèmes des chevilles = antagonistes calciques (amlodipine). Bradycardie = bêtabloquants."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel trouble ionique surveiller sous spironolactone ?",
+  "opts": [
+   "L'hyperkaliémie",
+   "L'hypokaliémie",
+   "L'hypercalcémie",
+   "L'hypernatrémie"
+  ],
+  "a": 0,
+  "e": "Spironolactone = diurétique épargneur de potassium (anti-aldostérone) → K+ ↑. Furosémide et thiazidiques → K+ ↓."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Signes évocateurs d'une intoxication à la digoxine :",
+  "opts": [
+   "Nausées, troubles de la vision des couleurs, bradycardie",
+   "Toux sèche, angio-œdème",
+   "Œdèmes des chevilles, flush",
+   "Hypertension, tachycardie, sueurs"
+  ],
+  "a": 0,
+  "e": "Digoxine : marge étroite. Intoxication = digestif (nausées), vision jaune/verte, bradycardie, troubles du rythme. Favorisée par l'hypokaliémie."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi la FC maximale théorique (220 − âge) n'est-elle pas utilisable sous bêtabloquant ?",
+  "opts": [
+   "Le bêtabloquant freine la FC, qui monte peu à l'effort",
+   "Le bêtabloquant accélère la FC au repos",
+   "Le bêtabloquant fausse la PA mais pas la FC",
+   "Le bêtabloquant n'agit que la nuit"
+  ],
+  "a": 0,
+  "e": "Sous BB, la FC est « bridée » → on dose l'effort avec le Borg, le seuil ventilatoire ou la FC d'un test d'effort fait SOUS traitement."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est le mécanisme d'action des dérivés nitrés (trinitrine) ?",
+  "opts": [
+   "Vasodilatation surtout veineuse qui baisse la précharge",
+   "Augmentation de la contractilité",
+   "Blocage des récepteurs β1",
+   "Inhibition de l'agrégation plaquettaire"
+  ],
+  "a": 0,
+  "e": "Trinitrine = veinodilatateur → précharge ↓ → besoin en O2 ↓ (+ dilatation coronaire). Risque : hypotension, céphalées."
+ },
+ {
+  "ch": "T18 · Pharmacologie",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle classe de médicaments est utilisée pour le contrôle de la fréquence dans une FA rapide ?",
+  "opts": [
+   "Les bêtabloquants",
+   "Les dérivés nitrés",
+   "Les IECA",
+   "Les statines"
+  ],
+  "a": 0,
+  "e": "FA rapide → ralentir le nœud AV : bêtabloquants, inhibiteurs calciques bradycardisants, digoxine. + anticoagulant."
  },
  {
   "ch": "T19 · RCP",
@@ -2445,8 +3173,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "Arrêt cardiaque, on débute la RCP",
    "Respiration normale, position latérale de sécurité",
-   "Crise d'épilepsie, on attend",
-   "Malaise vagal, on surélève les jambes"
+   "Crise convulsive, on protège et on attend",
+   "Obstruction des voies aériennes, claques dans le dos"
   ],
   "a": 0,
   "e": "Les gasps ne sont pas une respiration normale."
@@ -2472,9 +3200,9 @@ window.PATHOIII_BANK = [
   "q": "Que fais-tu juste après un choc délivré par le DEA ?",
   "opts": [
    "Reprise immédiate des compressions",
-   "Recherche du pouls pendant 30 s",
-   "Deux insufflations puis attente",
-   "Arrêt de la réanimation"
+   "Recherche du pouls pendant 10 s",
+   "Deux insufflations puis nouvelle analyse",
+   "Position latérale de sécurité et surveillance"
   ],
   "a": 0,
   "e": "2 min de RCP avant la nouvelle analyse."
@@ -2486,9 +3214,9 @@ window.PATHOIII_BANK = [
   "q": "Le DEA annonce « choc non indiqué ». Que fais-tu ?",
   "opts": [
    "Reprise immédiate de la RCP",
-   "Arrêt de la réanimation",
+   "Arrêt de la RCP car le cœur est reparti",
    "Position latérale de sécurité",
-   "Attente des secours sans rien faire"
+   "Nouvelle analyse immédiate sans compressions"
   ],
   "a": 0,
   "e": "Rythme non choquable : RCP."
@@ -2500,9 +3228,9 @@ window.PATHOIII_BANK = [
   "q": "Le DEA arrive pendant la RCP. Que fais-tu ?",
   "opts": [
    "On l'allume et on suit ses instructions en limitant les pauses",
-   "On arrête la RCP pour lire la notice",
-   "On attend la fin du cycle de 5 minutes",
-   "On le pose seulement si le patient respire"
+   "On termine 5 cycles de RCP avant de le poser",
+   "On le pose seulement si le patient respire",
+   "On arrête la RCP pour lire la notice"
   ],
   "a": 0,
   "e": "Pauses courtes."
@@ -2528,9 +3256,9 @@ window.PATHOIII_BANK = [
   "q": "Que fais-tu devant un adulte conscient avec une obstruction sévère des voies aériennes ?",
   "opts": [
    "5 claques dans le dos puis 5 compressions abdominales",
-   "Allonger et faire boire",
-   "Insufflations immédiates",
-   "Attendre qu'il tousse seul"
+   "Allonger et faire des insufflations",
+   "Fouiller la bouche à l'aveugle",
+   "Compressions thoraciques d'emblée"
   ],
   "a": 0,
   "e": "Alterner jusqu'à désobstruction ou perte de conscience."
@@ -2576,6 +3304,62 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "La qualité baisse avec la fatigue."
+ },
+ {
+  "ch": "T19 · RCP",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel rythme donne une activité électrique organisée à l'ECG mais aucun pouls ?",
+  "opts": [
+   "L'activité électrique sans pouls (AESP)",
+   "La fibrillation ventriculaire",
+   "L'asystolie",
+   "La tachycardie ventriculaire avec pouls"
+  ],
+  "a": 0,
+  "e": "AESP = ECG organisé mais pas de débit → non choquable : RCP + chercher la cause. FV = anarchique (choquable). Asystolie = plat."
+ },
+ {
+  "ch": "T19 · RCP",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Juste après un choc délivré par le DEA, que fait-on ?",
+  "opts": [
+   "On reprend les compressions immédiatement pendant 2 min sans chercher le pouls",
+   "On vérifie le pouls carotidien pendant 10 s avant de reprendre",
+   "On fait 2 insufflations puis on attend la nouvelle analyse",
+   "On met le patient en PLS"
+  ],
+  "a": 0,
+  "e": "Après le choc : compressions TOUT DE SUITE 2 min, puis le DEA réanalyse. Chaque pause fait perdre de la survie."
+ },
+ {
+  "ch": "T19 · RCP",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle est la principale conséquence d'une hyperventilation pendant la RCP ?",
+  "opts": [
+   "La pression thoracique augmente et diminue le retour veineux",
+   "L'oxygénation cérébrale s'améliore nettement",
+   "Le cœur redémarre plus vite",
+   "Le risque d'inhalation disparaît"
+  ],
+  "a": 0,
+  "e": "Trop d'insufflations → pression intrathoracique ↑ → retour veineux ↓ → débit des compressions ↓ (+ distension gastrique). C'est une erreur fréquente."
+ },
+ {
+  "ch": "T19 · RCP",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi doit-on laisser le thorax revenir complètement entre deux compressions ?",
+  "opts": [
+   "Pour permettre le remplissage du cœur (retour veineux)",
+   "Pour éviter les fractures de côtes",
+   "Pour laisser le patient respirer seul",
+   "Pour que le DEA analyse le rythme"
+  ],
+  "a": 0,
+  "e": "La réexpansion complète crée une dépression qui permet au sang de revenir dans le cœur. Sans elle, la compression suivante éjecte moins."
  },
  {
   "ch": "T20 · Ventilation et O2",
@@ -2640,9 +3424,9 @@ window.PATHOIII_BANK = [
   "q": "Que se passe-t-il en ventilation en volume contrôlé ?",
   "opts": [
    "Le volume est fixé, la pression varie",
-   "La pression est fixée, le volume varie",
    "Le patient choisit seul son volume",
-   "Rien n'est réglé"
+   "Le volume et la pression sont fixés",
+   "La pression est fixée, le volume varie"
   ],
   "a": 0,
   "e": "Inverse en pression contrôlée."
@@ -2730,6 +3514,76 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Oxygénation."
+ },
+ {
+  "ch": "T20 · Ventilation et O2",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "En VNI, pour faire baisser une PaCO2 trop élevée, quel réglage modifie-t-on en priorité ?",
+  "opts": [
+   "L'IPAP (pression de soutien) pour augmenter le volume courant",
+   "L'EPAP seule, sans toucher à l'IPAP",
+   "La FiO2, pour corriger l'acidose",
+   "La fréquence de sécurité, qu'on baisse"
+  ],
+  "a": 0,
+  "e": "CO2 = VT × FR. VT ↑ si pression de soutien (IPAP − EPAP) ↑. Monter l'EPAP seule RÉDUIT l'aide. FiO2/PEEP = oxygénation."
+ },
+ {
+  "ch": "T20 · Ventilation et O2",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est l'effet hémodynamique d'une PEEP élevée ?",
+  "opts": [
+   "Elle diminue le retour veineux et peut faire baisser la PA",
+   "Elle augmente le retour veineux et la précharge",
+   "Elle augmente la contractilité du VG",
+   "Elle n'a aucun effet circulatoire"
+  ],
+  "a": 0,
+  "e": "PEEP ↑ → pression intrathoracique ↑ → retour veineux ↓ → débit et PA ↓ (surtout si hypovolémie). Mais elle aide en OAP (↓ précharge, alvéoles ouvertes)."
+ },
+ {
+  "ch": "T20 · Ventilation et O2",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Pourquoi éviter de viser une SpO2 à 100 % chez un BPCO hypercapnique ?",
+  "opts": [
+   "Trop d'O2 peut aggraver l'hypercapnie",
+   "L'O2 provoque une bradycardie",
+   "L'O2 abîme immédiatement les alvéoles",
+   "L'O2 fait baisser le pH vers l'alcalose"
+  ],
+  "a": 0,
+  "e": "Chez le BPCO hypercapnique, l'O2 en excès aggrave l'hypercapnie (effet Haldane, perte de la vasoconstriction hypoxique). Cible 88-92 %."
+ },
+ {
+  "ch": "T20 · Ventilation et O2",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "En ventilation en pression contrôlée, si la compliance pulmonaire baisse :",
+  "opts": [
+   "Le volume courant délivré diminue",
+   "Le volume courant reste identique et la pression monte",
+   "La FiO2 augmente automatiquement",
+   "La PEEP baisse"
+  ],
+  "a": 0,
+  "e": "Pression contrôlée = pression fixée, volume variable : poumon plus raide → moins de volume. En volume contrôlé, c'est l'inverse : la pression monte."
+ },
+ {
+  "ch": "T20 · Ventilation et O2",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Dans quelle situation la VNI est-elle contre-indiquée ?",
+  "opts": [
+   "Patient inconscient qui ne protège pas ses voies aériennes",
+   "Exacerbation de BPCO avec pH 7,30",
+   "OAP cardiogénique",
+   "Hypercapnie modérée chez un patient coopérant"
+  ],
+  "a": 0,
+  "e": "VNI = patient conscient, coopérant, voies aériennes protégées. Contre-indications : coma, vomissements, arrêt cardiaque, pneumothorax non drainé."
  }
 ];
 
@@ -3257,5 +4111,15 @@ window.QCPATHOIII_BANK = [
   "ch": "T11 · ECG et examens",
   "q": "À l'ECG, le QRS est positif en DI et négatif en aVF. Que peux-tu dire de l'axe du cœur ?",
   "r": "Axe dévié à gauche."
+ },
+ {
+  "kind": "grande",
+  "q": "M. D., 62 ans, fumeur (35 PA), diabétique de type 2, hypertendu, LDL élevé. Douleur rétrosternale constrictive depuis 40 min, irradiant à la mâchoire, avec sueurs, pas soulagée par la trinitrine. ECG : sus-décalage ST de V1 à V4.  a) Territoire touché et artère en cause :  b) Diagnostic. Donne 2 critères qui le différencient d'un angor stable, et le marqueur biologique de confirmation :  c) Décris les étapes de formation de la plaque d'athérome jusqu'à cette complication :  d) Ses facteurs de risque modifiables et 2 mesures de prévention secondaire :  e) En réadaptation, il est sous bêtabloquant : comment doses-tu l'effort ? Donne 3 critères d'arrêt :",
+  "r": "a) Antérieur (+ septum) = IVA. b) Infarctus (STEMI) : douleur > 20 min, au repos, résistante à la trinitrine (angor stable : effort, cède au repos/trinitrine en < 10 min). Confirmation : troponine. c) Lésion/dysfonction endothéliale → LDL entre dans l'intima et s'oxyde → monocytes → macrophages → cellules spumeuses → strie lipidique → CML de la média migrent, collagène → plaque fibro-lipidique (chape) → chape fine = instable → rupture → thrombus → occlusion. d) Tabac, HTA, diabète, LDL (+ sédentarité, surpoids). Prévention secondaire : arrêt tabac, réadaptation/activité physique, contrôle PA-glycémie-LDL (statine), antiagrégant. e) FC freinée par le BB → échelle de Borg (12-14) / seuil ventilatoire / test d'effort, pas 220 − âge. Arrêt : douleur thoracique, chute de PAS à l'effort, dyspnée/malaise, arythmie, sus/sous-décalage ST, signes de bas débit (pâleur, sueurs)."
+ },
+ {
+  "kind": "grande",
+  "q": "Mme L., 68 ans, angine mal soignée dans l'enfance, valve mécanique mitrale posée il y a 10 ans. Elle est essoufflée à la toilette, a des œdèmes des chevilles, les jugulaires turgescentes et un foie douloureux. ECG : FA.  a) IC droite, gauche ou globale ? Justifie avec les signes. Quelle est la 1re cause d'IC droite ?  b) Quelle maladie de l'enfance explique sa valvulopathie ? Quelle valve est la plus touchée et quel souffle (temps, foyer) donne le rétrécissement de cette valve ?  c) Valve mécanique : traitement à vie, examen de surveillance et précautions pour le kiné :  d) Classe NYHA de sa dyspnée ? Donne un signe de décompensation à surveiller chaque jour :  e) Elle fait un OAP et passe sous VNI : rôle de l'EPAP, et quel paramètre augmentes-tu si la PaCO2 monte ?",
+  "r": "a) Signes droits (jugulaires, hépatomégalie douloureuse, œdèmes MI) sur une atteinte gauche (mitrale) = IC globale ; 1re cause d'IC droite = IC gauche. b) RAA (strepto A → cardite) → mitrale. RM : roulement diastolique à l'apex (+ claquement d'ouverture) ; FA par dilatation de l'OG. c) AVK à vie (Sintrom/warfarine), surveillance INR. Kiné : risque hémorragique/hématomes, pas de manœuvres traumatiques, vérifier INR, signaler saignement. d) NYHA III (gêne aux petits efforts) ; prise de poids > 2 kg en 2-3 jours (+ dyspnée/orthopnée qui augmente, œdèmes). e) EPAP (≈ PEEP) : garde les alvéoles ouvertes, ↑ CRF, ↓ hypoxémie et repousse l'œdème alvéolaire ; PaCO2 ↑ → augmenter l'IPAP/pression de soutien (VT) ou la FR."
  }
 ];
