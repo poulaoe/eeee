@@ -2022,8 +2022,10 @@ function showResults() {
     return `<div class="chrow"><div class="chname">${escapeHtml(k)}</div><div class="chbar"><div style="width:${p}%;background:${col}"></div></div><div class="chval">${c.ok}/${tot}${c.ko ? ` · <span style="color:#ff7b6b">${c.ko}✗</span>` : ""}</div></div>`;
   }).join("");
   resultsEl.innerHTML = `
+    ${qcHTML ? `<div class="rmod" id="qc-total" style="border:2px solid #3498db"><div class="rmod-t">🧮 Note du partiel complet</div><div id="qc-total-line" style="font-size:1rem;line-height:1.6"></div><div class="rmod-sub">QCM sur 5 + questions rédigées sur 5. Note chaque question rédigée avec le corrigé (« Je me note »).</div></div>` : ""}
     <div class="rmods">
       <div class="rmod rmod-note">
+        ${qcHTML ? `<div class="rmod-t">🎯 QCM seuls</div>` : ""}
         <div class="ring" style="--p:${Math.max(0, Math.min(100, note10 * 10))};--c:${noteCol}"><div class="ringin"><b style="color:${noteCol}">${note10.toFixed(1).replace(".", ",")}</b><small>/10</small></div></div>
         <div class="rmod-sub">${emoji} ${pct}% de bonnes réponses</div>
       </div>
@@ -2037,7 +2039,6 @@ function showResults() {
       </div>
     </div>
     ${chRows ? `<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>${chRows}</div>` : ""}
-    ${qcHTML ? `<div class="rmod" id="qc-total" style="border:2px solid #3498db"><div class="rmod-t">🧮 Note du partiel complet</div><div id="qc-total-line" style="font-size:1rem;line-height:1.6"></div><div class="rmod-sub">QCM sur 5 + questions rédigées sur 5. Note chaque question rédigée avec le corrigé (« Je me note »).</div></div>` : ""}
     ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">compare ta réponse au corrigé</span></div>${qcHTML}</div>` : ""}
     <div class="rmod">
       <div class="rmod-t">📋 Correction</div>
