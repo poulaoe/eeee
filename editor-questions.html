@@ -505,6 +505,21 @@ async function tryAutoLoadBankFromReportContext() {
     }
   }
 
+  // Question pas retrouvée (modifiée depuis le signalement) : on revient sur la banque de la matière,
+  // filtrée sur le chapitre, au lieu de rester sur la dernière banque essayée.
+  if (fromSubject.length) {
+    try {
+      const res = await fetch(fromSubject[0], { cache: 'no-store' });
+      if (res.ok) {
+        loadBankFromText(await res.text(), fromSubject[0]);
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = '';
+        renderList();
+        toast('Question modifiée depuis le signalement : elle est peut-être déjà corrigée. Banque ' + REPORT_CONTEXT.subject + ' chargée sur le chapitre.');
+        return;
+      }
+    } catch (_) {}
+  }
   if (loadedAny) {
     toast('Banque chargee, mais question non identifiee exactement.');
   }
