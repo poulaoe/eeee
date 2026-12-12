@@ -170,8 +170,19 @@
     lastResultSignature = signature;
     lastResultAt = now;
 
+    rememberMine(payload);
+    return sendResult(payload).then(function (res) {
+      if (!res.ok) queuePending(payload);
+      return res;
+    });
+  }
+
+  // Envoi d'un résultat. keepalive : l'envoi continue même si on quitte la page.
+  function sendResult(payload) {
+    var cfg = getConfig();
     return request("/rest/v1/" + encodeURIComponent(cfg.table), {
       method: "POST",
+      keepalive: true,
       headers: {
         "Content-Type": "application/json",
         Prefer: "return=minimal",
@@ -186,6 +197,59 @@
       })
       .catch(function () {
         return { ok: false, reason: "network-error" };
+      });
+  }
+
+  // Résultats pas encore envoyés (réseau coupé, page fermée...) : renvoyés au prochain chargement.
+  var PENDING_KEY = "qcm_pending_results_v1";
+  var MINE_KEY = "qcm_my_results_v1";
+  function readList(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function writeList(key, list) {
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (e) {}
+  }
+  function queuePending(payload) {
+    var list = readList(PENDING_KEY);
+    var sig = leaderboardSignature(payload);
+    if (list.some(function (x) { return leaderboardSignature(x.p) === sig; })) return;
+    list.push({ p: payload, tries: 0 });
+    writeList(PENDING_KEY, list.slice(-50));
+  }
+  // Historique de cet appareil : affiché dans le classement même si l'envoi a échoué.
+  function rememberMine(payload) {
+    var list = readList(MINE_KEY);
+    list.unshift(payload);
+    writeList(MINE_KEY, list.slice(0, 300));
+  }
+  function getMyResults() {
+    return readList(MINE_KEY);
+  }
+  var flushing = false;
+  function flushPending() {
+    if (flushing || !hasRemote()) return Promise.resolve();
+    var list = readList(PENDING_KEY);
+    if (!list.length) return Promise.resolve();
+    flushing = true;
+    var left = [];
+    return list
+      .reduce(function (chain, item) {
+        return chain.then(function () {
+          return sendResult(item.p).then(function (res) {
+            if (!res.ok && (item.tries || 0) < 10) left.push({ p: item.p, tries: (item.tries || 0) + 1 });
+          });
+        });
+      }, Promise.resolve())
+      .then(function () {
+        writeList(PENDING_KEY, left);
+        flushing = false;
       });
   }
 
@@ -354,10 +418,16 @@
     isConfigured: hasRemote,
     pushResult: pushResult,
     fetchResults: fetchResults,
+    flushPending: flushPending,
+    getMyResults: getMyResults,
+    pendingCount: function () { return readList(PENDING_KEY).length; },
     normalizeEntry: normalizeEntry,
     pushFeedback: pushFeedback,
     fetchFeedback: fetchFeedback,
     pushChatMessage: pushChatMessage,
     fetchChatMessages: fetchChatMessages,
   };
+
+  setTimeout(function () { flushPending(); }, 1500);
+  try { window.addEventListener("online", function () { flushPending(); }); } catch (e) {}
 })();

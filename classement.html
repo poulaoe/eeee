@@ -110,7 +110,7 @@ select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px
 </div>
 
 <script src="remote-config.js"></script>
-<script src="remote-sync.js"></script>
+<script src="remote-sync.js?v=2"></script>
 <script>
 let cachedEntries = [];
 let remoteStatus = 'idle';
@@ -326,6 +326,7 @@ function renderBoard() {
   let filtered = entries.filter(item => (subjectFilter === 'all' || (item.subject || 'Inconnu') === subjectFilter) && (userFilter === 'all' || (item.user || 'Invité') === userFilter));
   if (whoFilter === 'accounts') filtered = filtered.filter(item => !isGuest(item.user));
   if (whoFilter === 'guests') filtered = filtered.filter(item => isGuest(item.user));
+  const beforeBest = filtered.length;
   if (modeFilter === 'best') {
     // entries est déjà trié par note : la première tentative vue est la meilleure
     const seen = new Set();
@@ -352,7 +353,8 @@ function renderBoard() {
     return;
   }
 
-  list.innerHTML = filtered.slice(0, 50).map((item, index) => {
+  const shown = filtered.slice(0, showLimit);
+  list.innerHTML = shown.map((item, index) => {
     return `<div class="entry">
       <div class="rank">${index + 1}</div>
       <div>
@@ -362,17 +364,25 @@ function renderBoard() {
       </div>
       <div class="score">${formatNote(item.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
     </div>`;
-  }).join('');
+  }).join('') +
+  (filtered.length > shown.length ? `<button class="btn btn-primary" type="button" style="width:100%;margin-top:10px" onclick="showLimit+=50;renderBoard()">Voir plus (${filtered.length - shown.length} de plus)</button>` : '') +
+  (modeFilter === 'best' && beforeBest > filtered.length ? `<div class="empty" style="margin-top:10px">Ici tu vois seulement le meilleur score de chaque personne par matière. ${beforeBest - filtered.length} autre(s) tentative(s) cachée(s). <button class="clear-btn" type="button" onclick="document.getElementById('mode-filter').value='all';showLimit=50;renderBoard()">Tout voir</button></div>` : '');
 }
 
+let showLimit = 50;
 async function refreshBoard() {
   const status = document.getElementById('refresh-status');
   if (status) {
     status.textContent = 'Rafraîchissement en cours...';
     status.className = 'status loading';
   }
+  if (window.QCM_REMOTE && typeof window.QCM_REMOTE.flushPending === 'function') {
+    try { await window.QCM_REMOTE.flushPending(); } catch (e) {}
+  }
   const remoteEntries = await loadRemoteLeaderboard();
-  cachedEntries = dedupeEntries(remoteEntries);
+  const mine = (window.QCM_REMOTE && typeof window.QCM_REMOTE.getMyResults === 'function') ? window.QCM_REMOTE.getMyResults() : [];
+  cachedEntries = dedupeEntries(remoteEntries.concat(mine));
+  showLimit = 50;
   renderBoard();
   if (status) {
     const count = cachedEntries.length;
@@ -381,7 +391,8 @@ async function refreshBoard() {
       : remoteStatus === 'unavailable'
         ? 'Classement en ligne indisponible sur cet appareil.'
         : 'Impossible de joindre le classement en ligne.';
-    status.textContent = message;
+    const pend = (window.QCM_REMOTE && window.QCM_REMOTE.pendingCount) ? window.QCM_REMOTE.pendingCount() : 0;
+    status.textContent = message + (pend ? ` ${pend} résultat(s) de cet appareil pas encore envoyé(s) : ils s'affichent quand même ici et seront renvoyés automatiquement.` : '');
     status.className = `status ${remoteStatus === 'ready' ? '' : remoteStatus === 'unavailable' ? '' : 'error'}`.trim();
   }
 }
@@ -395,11 +406,11 @@ function resetFilters() {
   renderBoard();
 }
 
-document.getElementById('subject-filter').addEventListener('change', renderBoard);
-document.getElementById('user-filter').addEventListener('change', renderBoard);
-document.getElementById('sort-filter').addEventListener('change', renderBoard);
-document.getElementById('mode-filter').addEventListener('change', renderBoard);
-document.getElementById('who-filter').addEventListener('change', renderBoard);
+document.getElementById('subject-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
+document.getElementById('user-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
+document.getElementById('sort-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
+document.getElementById('mode-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
+document.getElementById('who-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
 refreshBoard();
 </script>
 </body>
