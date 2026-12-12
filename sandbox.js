@@ -1719,7 +1719,8 @@ function ensureDisplayToggle() {
     </select>`;
   box.innerHTML += `<label for="nb-opts" style="display:block;color:#ccd;margin:10px 0 6px;font-size:.84rem">Propositions par QCM</label>
     <select id="nb-opts" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
-      <option value="0">Toutes, comme au partiel</option>
+      <option value="0">Toutes</option>
+      <option value="4">4 propositions (comme au partiel)</option>
       <option value="3">3 propositions</option>
       <option value="2">2 propositions</option>
     </select>`;
