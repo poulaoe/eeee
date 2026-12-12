@@ -5,6 +5,7 @@ let QC_BANK = [];
 
 let currentSession = [];
 let currentQC = [];
+let qcAnswers = [];
 let answers = [];
 let shuffledOpts = [];
 let shuffledCorrects = [];
@@ -1650,6 +1651,7 @@ function startExam(options) {
     setMessageZone("");
   }
   currentQC = drawWrittenQuestions();
+  qcAnswers = currentQC.map(() => "");
 
   answers = new Array(currentSession.length).fill(null);
   shuffledOpts = [];
@@ -1759,7 +1761,67 @@ function buildUI() {
     document.getElementById("questions-zone").appendChild(card);
   });
   document.getElementById("submit-zone").style.display = "block";
+  renderQcExam();
   updateProgress();
+}
+
+// Questions rédigées : on y répond PENDANT l'examen (sauvegarde auto), le corrigé s'affiche à la fin.
+function qcDraftKey() {
+  return "qcm_qc_draft::" + (window.SUBJECT_NAME || SUBJECT_NAME || "");
+}
+function saveQcDraft() {
+  try {
+    localStorage.setItem(qcDraftKey(), JSON.stringify({ qs: currentQC.map((x) => (x && x.q) || ""), a: qcAnswers }));
+  } catch (e) {}
+}
+function renderQcExam() {
+  const old = document.getElementById("qc-exam");
+  if (old) old.remove();
+  const oldPill = document.getElementById("pill-qc");
+  if (oldPill) oldPill.remove();
+  if (!Array.isArray(currentQC) || !currentQC.length) return;
+  if (!Array.isArray(qcAnswers) || qcAnswers.length !== currentQC.length) qcAnswers = currentQC.map(() => "");
+  try {
+    const d = JSON.parse(localStorage.getItem(qcDraftKey()) || "null");
+    if (d && Array.isArray(d.qs) && d.qs.join("|") === currentQC.map((x) => (x && x.q) || "").join("|")) {
+      qcAnswers = currentQC.map((_, i) => qcAnswers[i] || d.a[i] || "");
+    }
+  } catch (e) {}
+  const box = document.createElement("div");
+  box.id = "qc-exam";
+  box.style.cssText = "margin:18px 0;padding:14px;border:1px solid #2d2d50;border-radius:12px;background:rgba(15,52,96,.35)";
+  box.innerHTML =
+    '<div style="font-weight:700;font-size:1rem;margin-bottom:4px">📝 Questions rédigées</div>' +
+    '<div style="color:#aab;font-size:.8rem;margin-bottom:10px">Réponds ici pendant l\'examen (sauvegarde automatique). Le corrigé s\'affiche après « Terminer l\'examen ».</div>' +
+    currentQC.map((qc, i) => {
+      const item = qc || {};
+      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
+      const q = escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>");
+      return `<div style="margin:12px 0"><div style="font-weight:600;font-size:.9rem;color:#dde;line-height:1.45;margin-bottom:6px">${tag}Q${i + 1}. ${q}</div><textarea class="qc-ans" data-i="${i}" rows="5" placeholder="Ta réponse…" style="width:100%;box-sizing:border-box;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;font-family:inherit;font-size:.88rem;line-height:1.45;resize:vertical"></textarea></div>`;
+    }).join("") +
+    '<div id="qc-saved" style="color:#8fb3a8;font-size:.75rem"></div>';
+  const zone = document.getElementById("submit-zone");
+  zone.parentNode.insertBefore(box, zone);
+  box.querySelectorAll(".qc-ans").forEach((t) => {
+    const i = +t.dataset.i;
+    t.value = qcAnswers[i] || "";
+    t.addEventListener("input", () => {
+      qcAnswers[i] = t.value;
+      saveQcDraft();
+      const s = document.getElementById("qc-saved");
+      if (s) s.textContent = "✔ sauvegardé";
+    });
+  });
+  const pills = document.getElementById("nav-pills");
+  if (pills) {
+    const p = document.createElement("button");
+    p.className = "pill";
+    p.id = "pill-qc";
+    p.title = "Questions rédigées";
+    p.textContent = "✍️";
+    p.onclick = () => box.scrollIntoView({ behavior: "smooth", block: "start" });
+    pills.appendChild(p);
+  }
 }
 
 function selectOpt(qi, oi) {
@@ -1921,7 +1983,11 @@ function showResults() {
     .map((qc, i) => {
       const item = qc || {};
       const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
-      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div><button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div></div>`;
+      const mine = String((qcAnswers && qcAnswers[i]) || "").trim();
+      const mineHTML = mine
+        ? `<div style="background:rgba(46,204,113,.08);border-left:3px solid #2ecc71;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.82rem;color:#dde;line-height:1.5"><b>Ta réponse :</b><br>${escapeHtml(mine).replace(/\n/g, "<br>")}</div>`
+        : `<div style="color:#8a8fa8;font-size:.78rem;margin:4px 0">Pas de réponse écrite.</div>`;
+      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div></div>`;
     })
     .join("");
   const note10 = finalNoteValue / 2;
@@ -1948,7 +2014,7 @@ function showResults() {
       </div>
     </div>
     ${chRows ? `<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>${chRows}</div>` : ""}
-    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">rédige d'abord, puis dévoile</span></div>${qcHTML}</div>` : ""}
+    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">compare ta réponse au corrigé</span></div>${qcHTML}</div>` : ""}
     <div class="rmod">
       <div class="rmod-t">📋 Correction</div>
       <div class="cfilt">
