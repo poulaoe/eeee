@@ -441,10 +441,10 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Le système sympathique accélère la fréquence cardiaque principalement parce qu'il :",
   "opts": [
-   "Augmente la pente de dépolarisation spontanée (phase 4) des cellules nodales",
-   "Allonge le plateau calcique (phase 2) des myocytes ventriculaires",
+   "Augmente la pente de dépolarisation spontanée des cellules nodales en phase 4",
+   "Allonge le plateau calcique des myocytes ventriculaires en phase 2",
    "Rend le potentiel de repos des cellules nodales plus négatif",
-   "Accélère la repolarisation (phase 3) des myocytes ventriculaires"
+   "Accélère la repolarisation des myocytes ventriculaires en phase 3"
   ],
   "a": 0,
   "e": "Automatisme = phase 4 des cellules nodales. Sympathique → pente plus raide → seuil atteint plus vite → FC ↑. Vague = l'inverse."
@@ -917,7 +917,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Quel examen choisir pour authentifier une ischémie myocardique chez un patient qui ne peut pas pédaler ?",
   "opts": [
-   "L'échocardiographie de stress pharmacologique (dobutamine)",
+   "L'échocardiographie de stress sous dobutamine",
    "L'épreuve d'effort sur tapis",
    "Le Holter ECG de 24 h",
    "La MAPA"
@@ -1533,7 +1533,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Un angor qui survient au repos, la nuit, avec un sus-décalage ST transitoire, évoque surtout :",
   "opts": [
-   "Un angor de Prinzmetal (spasme coronaire)",
+   "Un angor de Prinzmetal",
    "Un angor stable d'effort",
    "Une péricardite",
    "Un infarctus constitué"
@@ -1814,7 +1814,7 @@ window.PATHOIII_BANK = [
   "q": "La cause la plus fréquente d'insuffisance cardiaque droite est :",
   "opts": [
    "L'insuffisance cardiaque gauche",
-   "La BPCO (cœur pulmonaire chronique)",
+   "La BPCO",
    "L'embolie pulmonaire",
    "Le rétrécissement tricuspide"
   ],
@@ -2136,8 +2136,8 @@ window.PATHOIII_BANK = [
   "q": "Quel traitement un patient porteur d'une valve mécanique prend-il à vie ?",
   "opts": [
    "Un anticoagulant AVK surveillé par l'INR",
-   "Un antiagrégant seul (aspirine)",
-   "Un anticoagulant oral direct (apixaban)",
+   "De l'aspirine seule",
+   "Un anticoagulant oral direct comme l'apixaban",
    "Un anticoagulant pendant 3 mois seulement"
   ],
   "a": 0,
@@ -2457,10 +2457,10 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Un rythme régulier à 45/min, à QRS fins, sans onde P visible, vient le plus probablement :",
   "opts": [
-   "Du nœud AV (rythme jonctionnel)",
-   "Des fibres de Purkinje (rythme idioventriculaire)",
-   "Du nœud sinusal (bradycardie sinusale)",
-   "Des oreillettes (fibrillation auriculaire lente)"
+   "Du nœud auriculo-ventriculaire",
+   "Des fibres de Purkinje",
+   "Du nœud sinusal",
+   "D'une fibrillation auriculaire lente"
   ],
   "a": 0,
   "e": "Pas de P + QRS FINS + 40-60/min = jonction AV. Purkinje = 20-40/min, QRS LARGES. Sinusal = P présentes. FA = IRRÉGULIER."
@@ -2765,7 +2765,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Quel élément de la triade de Virchow est le facteur principal de TVP chez un patient alité après une chirurgie orthopédique ?",
   "opts": [
-   "La stase veineuse (perte de la pompe du mollet)",
+   "La stase veineuse",
    "L'hypercoagulabilité liée aux œstrogènes",
    "La lésion endothéliale due à un cathéter",
    "L'hypertension artérielle post-opératoire"
@@ -2779,7 +2779,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Une dissection de l'aorte DESCENDANTE non compliquée relève en général :",
   "opts": [
-   "D'une urgence médicale (contrôle de la PA et de la FC)",
+   "D'une urgence médicale",
    "D'une chirurgie en urgence absolue",
    "D'une simple surveillance annuelle",
    "D'une thrombolyse"
@@ -2793,7 +2793,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Dans un shunt gauche-droite ancien (CIV large), le syndrome d'Eisenmenger correspond à :",
   "opts": [
-   "Une inversion du shunt (droite-gauche) par HTAP, avec cyanose",
+   "Une inversion du shunt en droite-gauche par HTAP, avec cyanose",
    "Une fermeture spontanée de la CIV",
    "Une insuffisance aortique associée",
    "Une disparition de l'hyperdébit sans conséquence"
@@ -3309,15 +3309,15 @@ window.PATHOIII_BANK = [
   "ch": "T19 · RCP",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel rythme donne une activité électrique organisée à l'ECG mais aucun pouls ?",
+  "q": "Quel arrêt cardiaque montre des complexes organisés à l'ECG alors que le pouls est absent ?",
   "opts": [
-   "L'activité électrique sans pouls (AESP)",
-   "La fibrillation ventriculaire",
-   "L'asystolie",
-   "La tachycardie ventriculaire avec pouls"
+   "Une AESP",
+   "Une fibrillation ventriculaire",
+   "Une asystolie",
+   "Une tachycardie ventriculaire"
   ],
   "a": 0,
-  "e": "AESP = ECG organisé mais pas de débit → non choquable : RCP + chercher la cause. FV = anarchique (choquable). Asystolie = plat."
+  "e": "AESP = activité électrique sans pouls : ECG organisé mais pas de débit → non choquable : RCP + chercher la cause. FV = anarchique (choquable). Asystolie = plat. TV sans pouls = QRS larges rapides (choquable)."
  },
  {
   "ch": "T19 · RCP",
@@ -3353,7 +3353,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "Pourquoi doit-on laisser le thorax revenir complètement entre deux compressions ?",
   "opts": [
-   "Pour permettre le remplissage du cœur (retour veineux)",
+   "Pour permettre le remplissage du cœur",
    "Pour éviter les fractures de côtes",
    "Pour laisser le patient respirer seul",
    "Pour que le DEA analyse le rythme"
@@ -3521,7 +3521,7 @@ window.PATHOIII_BANK = [
   "type": "direct",
   "q": "En VNI, pour faire baisser une PaCO2 trop élevée, quel réglage modifie-t-on en priorité ?",
   "opts": [
-   "L'IPAP (pression de soutien) pour augmenter le volume courant",
+   "L'IPAP, pour augmenter le volume courant",
    "L'EPAP seule, sans toucher à l'IPAP",
    "La FiO2, pour corriger l'acidose",
    "La fréquence de sécurité, qu'on baisse"

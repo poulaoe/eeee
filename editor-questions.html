@@ -156,6 +156,7 @@ let EDIT_HISTORY = [];
 
 const SUBJECT_BANK_FILES = {
   pathologie: ['Patho-bank.js', 'Patho2-bank.js'],
+  pathoiii: ['PathoIII-bank.js'],
   douleur: ['douleur-bank.js'],
   anatomie: ['anat-bank.js'],
   biomecanique: ['Biomec-bank.js'],
@@ -171,6 +172,7 @@ const SUBJECT_BANK_FILES = {
 
 const ALL_BANK_FILES = [
   'Patho-bank.js',
+  'PathoIII-bank.js',
   'douleur-bank.js',
   'anat-bank.js',
   'Biomec-bank.js',
@@ -254,6 +256,7 @@ function inferSourceFileFromVarName() {
   if (key === 'VALOI_BANK') return 'ValoI-Bank.js';
   if (key === 'VALOII_BANK') return 'ValoII-Bank.js';
   if (key === 'PATHO_BANK') return 'Patho-bank.js';
+  if (key === 'PATHOIII_BANK') return 'PathoIII-bank.js';
   return 'banque_MODIFIEE.js';
 }
 
@@ -333,6 +336,7 @@ function normalizeSubjectKey(v) {
     .replace(/[îï]/g, 'i')
     .replace(/[ô]/g, 'o')
     .replace(/[^a-z0-9]+/g, '');
+  if (s === 'pathoiii' || s === 'patho3' || s === 'pathologieiii') return 'pathoiii';
   if (s === 'patho' || s === 'pathologie' || s === 'patho1' || s === 'patho2') return 'pathologie';
   if (s === 'douleur') return 'douleur';
   if (s === 'anat' || s === 'anatomie') return 'anatomie';
@@ -347,7 +351,8 @@ function normalizeSubjectKey(v) {
 
 function getReportContextFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  const question = String(params.get('question') || '').trim();
+  // Un signalement envoie « énoncé | Réponse du site : … | Ma réponse : … » : on ne garde que l'énoncé.
+  const question = String(params.get('question') || '').split(/\s*\|\s*(?:R[ée]ponse du site|Ma r[ée]ponse)\s*:/i)[0].trim();
   const subject = String(params.get('subject') || '').trim();
   const chapter = String(params.get('chapter') || '').trim();
   const sig = String(params.get('sig') || '').trim();
