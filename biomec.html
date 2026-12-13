@@ -83,6 +83,21 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
 .chapter-chip:hover{border-color:#e74c3c;color:#fff}
 </style>
 <link rel="stylesheet" href="theme.css">
+<style>
+.bio-choice{margin:0 0 18px;text-align:left}
+.bio-choice-t{font-weight:800;color:#cfe3ff;margin:0 0 8px;text-align:center}
+.bio-ch{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-radius:14px;padding:14px 14px;margin:0 0 10px;border:2px solid transparent}
+.bio-vid{background:linear-gradient(135deg,#1f6fb2,#3498db);border-color:#7fc4ff;box-shadow:0 4px 18px rgba(52,152,219,.45)}
+.bio-qcm{background:#16213e;border-color:#2d2d50}
+.bio-ico{font-size:2rem;flex:0 0 auto}
+.bio-txt{flex:1;display:flex;flex-direction:column;gap:3px}
+.bio-txt b{font-size:1.15rem}
+.bio-txt small{font-size:.85rem;opacity:.9;font-weight:500}
+.bio-go{flex:0 0 auto;background:#fff;color:#1f6fb2;font-weight:800;border-radius:999px;padding:8px 14px;font-size:.95rem}
+.bio-qcm .bio-go{background:#2d2d50;color:#cfe3ff}
+.bio-ch:hover{filter:brightness(1.08)}
+@media(max-width:520px){.bio-ch{flex-wrap:wrap}.bio-go{width:100%;text-align:center}}
+</style>
 </head>
 <body>
 <div id="home">
@@ -94,7 +109,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
     <div style="font-size:2.5rem;margin-bottom:8px">📋</div>
     <h2 id="home-title">Bac à sable Biomec</h2>
     <p id="home-desc">Banque Biomécanique au même format que Pathologie et Douleur, avec tirage équilibré par chapitre.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
-    <a href="marche-video.html" style="display:block;text-decoration:none;margin:0 0 16px;padding:18px 16px;border-radius:14px;background:linear-gradient(135deg,#2980b9,#3498db);color:#fff;font-weight:800;font-size:1.2rem;box-shadow:0 4px 18px rgba(52,152,219,.45);border:2px solid #7fc4ff">🎥 MARCHE PATHO EN VIDÉO<span style="display:block;font-size:.85rem;font-weight:600;opacity:.9;margin-top:4px">34 vidéos de vrais patients · 317 questions · mode examen 20 QCU / 40 min</span></a>
+    <div class="bio-choice">
+      <div class="bio-choice-t">Que veux-tu faire ?</div>
+      <a href="marche-video.html" class="bio-ch bio-vid"><span class="bio-ico">🎥</span><span class="bio-txt"><b>Marche patho en vidéo</b><small>Tu regardes un vrai patient marcher et tu réponds aux QCU, comme à l'examen.</small></span><span class="bio-go">Ouvrir ▶</span></a>
+      <a href="#bio-qcm" class="bio-ch bio-qcm" onclick="document.querySelector('.module-tabs').scrollIntoView({behavior:'smooth'});return false"><span class="bio-ico">📝</span><span class="bio-txt"><b>QCM Biomec sans vidéo</b><small>Banque de questions écrites : règle ci-dessous puis lance.</small></span><span class="bio-go">Ci-dessous ▼</span></a>
+    </div>
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">Bac à sable</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel</button>
