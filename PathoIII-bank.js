@@ -3584,6 +3584,459 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "VNI = patient conscient, coopérant, voies aériennes protégées. Contre-indications : coma, vomissements, arrêt cardiaque, pneumothorax non drainé."
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Ce tracé DII est enregistré chez un patient au repos. Quel est le rythme ?",
+  "opts": [
+   "Rythme sinusal à 75 /min",
+   "Rythme sinusal à 150 /min",
+   "Rythme jonctionnel à 75 /min",
+   "Rythme sinusal à 50 /min"
+  ],
+  "a": 0,
+  "e": "Une onde P avant chaque QRS fin = sinusal. 4 grands carreaux entre deux R : 300 / 4 = 75 /min.",
+  "ecg": {
+   "r": "sinus",
+   "hr": 75
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient fébrile a ce tracé DII. Quel est le rythme ?",
+  "opts": [
+   "Tachycardie sinusale",
+   "Tachycardie ventriculaire",
+   "Tachycardie jonctionnelle",
+   "Bradycardie sinusale"
+  ],
+  "a": 0,
+  "e": "Onde P avant chaque QRS fin, environ 2,4 grands carreaux entre deux R : 300 / 2,4 ≈ 125 /min > 100 = tachycardie sinusale.",
+  "ecg": {
+   "r": "sinus",
+   "hr": 125
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient sous bêtabloquant a ce tracé DII. Quel est le rythme ?",
+  "opts": [
+   "Bradycardie sinusale",
+   "Bradycardie jonctionnelle",
+   "Bloc AV du 3e degré",
+   "Tachycardie sinusale"
+  ],
+  "a": 0,
+  "e": "Onde P avant chaque QRS, PR constant, environ 6,7 grands carreaux entre deux R : ≈ 45 /min < 60 = bradycardie sinusale.",
+  "ecg": {
+   "r": "sinus",
+   "hr": 45
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est le rythme sur ce tracé DII ?",
+  "opts": [
+   "Rythme jonctionnel",
+   "Bradycardie sinusale",
+   "Rythme idioventriculaire",
+   "Fibrillation auriculaire lente"
+  ],
+  "a": 0,
+  "e": "Pas d'onde P, QRS fins, réguliers, ≈ 45 /min = échappement jonctionnel (40-60). Idioventriculaire = QRS larges à 20-40. FA = irrégulier.",
+  "ecg": {
+   "r": "jonc",
+   "hr": 45
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient de 75 ans se plaint de palpitations. Que montre ce tracé DII ?",
+  "opts": [
+   "Fibrillation auriculaire",
+   "Flutter auriculaire",
+   "Fibrillation ventriculaire",
+   "Tachycardie sinusale"
+  ],
+  "a": 0,
+  "e": "Pas d'onde P, ligne de base qui tremble, R-R irréguliers, QRS fins = FA.",
+  "ecg": {
+   "r": "fa",
+   "hr": 115,
+   "seed": 3
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quelle complication faut-il surtout prévenir chez un patient qui a ce tracé DII ?",
+  "opts": [
+   "AVC embolique",
+   "AVC hémorragique",
+   "Bloc AV complet",
+   "Embolie pulmonaire"
+  ],
+  "a": 0,
+  "e": "FA : les oreillettes ne se contractent plus, le sang stagne dans l'auricule gauche, caillot puis AVC embolique : anticoagulation.",
+  "ecg": {
+   "r": "fa",
+   "hr": 100,
+   "seed": 11
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Flutter auriculaire 2:1",
+   "Flutter auriculaire 4:1",
+   "Fibrillation auriculaire",
+   "Tachycardie sinusale"
+  ],
+  "a": 0,
+  "e": "Ondes en dents de scie régulières à 300 /min, un QRS pour 2 ondes F : 150 /min = flutter 2:1.",
+  "ecg": {
+   "r": "flutter"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Flutter auriculaire 4:1",
+   "Flutter auriculaire 2:1",
+   "Fibrillation auriculaire",
+   "Bloc AV 2e degré Mobitz II"
+  ],
+  "a": 0,
+  "e": "Dents de scie à 300 /min, un QRS toutes les 4 ondes F : 75 /min = flutter 4:1.",
+  "ecg": {
+   "r": "flutter",
+   "cond": 4
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Bloc AV du 1er degré",
+   "Bloc AV 2e degré Mobitz I",
+   "Bloc AV 2e degré Mobitz II",
+   "Rythme sinusal normal"
+  ],
+  "a": 0,
+  "e": "Chaque P est suivie d'un QRS mais le PR est long et fixe (> 200 ms, plus d'un grand carreau) = BAV 1.",
+  "ecg": {
+   "r": "bav1"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Bloc AV 2e degré Mobitz I",
+   "Bloc AV 2e degré Mobitz II",
+   "Bloc AV du 1er degré",
+   "Bloc AV du 3e degré"
+  ],
+  "a": 0,
+  "e": "Le PR s'allonge à chaque battement jusqu'à une onde P bloquée, puis ça recommence = Mobitz I (Wenckebach).",
+  "ecg": {
+   "r": "mob1"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Bloc AV 2e degré Mobitz II",
+   "Bloc AV 2e degré Mobitz I",
+   "Bloc AV du 1er degré",
+   "Bloc AV du 3e degré"
+  ],
+  "a": 0,
+  "e": "PR constant, puis une onde P brusquement non suivie de QRS = Mobitz II (plus grave, risque de BAV complet).",
+  "ecg": {
+   "r": "mob2"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient de 80 ans fait des malaises. Que montre ce tracé DII ?",
+  "opts": [
+   "Bloc AV du 3e degré",
+   "Bloc AV 2e degré Mobitz II",
+   "Bloc AV 2e degré Mobitz I",
+   "Bradycardie sinusale"
+  ],
+  "a": 0,
+  "e": "Ondes P régulières sans aucun lien avec les QRS, QRS larges et lents ≈ 35 /min (échappement ventriculaire) = BAV complet.",
+  "ecg": {
+   "r": "bav3"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel traitement ce trouble du rythme nécessite-t-il chez un patient symptomatique ?",
+  "opts": [
+   "Un pacemaker",
+   "Un défibrillateur",
+   "Un bêtabloquant",
+   "Une cardioversion"
+  ],
+  "a": 0,
+  "e": "BAV du 3e degré symptomatique = stimulation cardiaque (pacemaker). Bêtabloquant contre-indiqué : il ralentirait encore.",
+  "ecg": {
+   "r": "bav3"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Que montre ce tracé DII ?",
+  "opts": [
+   "Extrasystole ventriculaire",
+   "Extrasystole auriculaire",
+   "Extrasystole jonctionnelle",
+   "Bloc AV 2e degré Mobitz II"
+  ],
+  "a": 0,
+  "e": "Un QRS large, prématuré, sans onde P avant, T inversée, suivi d'une pause compensatrice = ESV.",
+  "ecg": {
+   "r": "esv"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient post-infarctus est pâle mais a encore un pouls. Que montre ce tracé DII ?",
+  "opts": [
+   "Tachycardie ventriculaire",
+   "Fibrillation ventriculaire",
+   "Tachycardie sinusale",
+   "Flutter auriculaire"
+  ],
+  "a": 0,
+  "e": "QRS larges, réguliers et rapides (≈ 180 /min), sans onde P = TV. Sans pouls, elle se traite comme une FV.",
+  "ecg": {
+   "r": "tv"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Ton patient s'effondre en séance. Voici le tracé du DEA. Que fais-tu ?",
+  "opts": [
+   "RCP et choc dès que le DEA l'indique",
+   "RCP sans choc car le rythme n'est pas choquable",
+   "PLS et surveillance du pouls",
+   "Choc puis recherche du pouls pendant 10 s"
+  ],
+  "a": 0,
+  "e": "Tracé anarchique sans QRS = FV, rythme choquable : RCP, choc dès que le DEA le demande, puis reprise immédiate des compressions.",
+  "ecg": {
+   "r": "fv",
+   "seed": 5
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel est ce rythme ?",
+  "opts": [
+   "Fibrillation ventriculaire",
+   "Fibrillation auriculaire",
+   "Tachycardie ventriculaire",
+   "Asystolie"
+  ],
+  "a": 0,
+  "e": "Ondulations anarchiques sans QRS identifiable, d'amplitude variable = FV (arrêt cardiaque).",
+  "ecg": {
+   "r": "fv",
+   "seed": 9
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Le DEA affiche ce tracé chez une victime sans pouls. Que fais-tu ?",
+  "opts": [
+   "RCP continue, pas de choc",
+   "Choc immédiat puis RCP",
+   "RCP et choc à la prochaine analyse",
+   "Arrêt de la RCP"
+  ],
+  "a": 0,
+  "e": "Ligne plate = asystolie, non choquable : on continue la RCP et on suit le DEA.",
+  "ecg": {
+   "r": "asys"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un homme de 60 ans a une douleur thoracique depuis 40 min. Sur son ECG, quel territoire et quelle artère sont en cause ?",
+  "opts": [
+   "Inférieur, coronaire droite",
+   "Latéral, circonflexe",
+   "Antérieur, IVA",
+   "Postérieur, coronaire droite"
+  ],
+  "a": 0,
+  "e": "Sus-décalage ST en DII, DIII, aVF (miroir en DI, aVL) = inférieur, coronaire droite.",
+  "ecg": {
+   "l12": "inferieur"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Une femme de 55 ans a une douleur thoracique avec sueurs. Sur son ECG, quel territoire et quelle artère sont en cause ?",
+  "opts": [
+   "Antéro-septal, IVA",
+   "Antéro-septal, coronaire droite",
+   "Latéral, circonflexe",
+   "Inférieur, IVA"
+  ],
+  "a": 0,
+  "e": "Sus-décalage ST de V1 à V4 = antéro-septal, IVA.",
+  "ecg": {
+   "l12": "anterieur"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un homme de 68 ans a une douleur thoracique depuis 1 h. Sur son ECG, quel territoire et quelle artère sont en cause ?",
+  "opts": [
+   "Latéral, circonflexe",
+   "Latéral, coronaire droite",
+   "Antérieur, IVA",
+   "Inférieur, circonflexe"
+  ],
+  "a": 0,
+  "e": "Sus-décalage ST en DI, aVL, V5, V6 (miroir en DII, DIII, aVF) = latéral, circonflexe.",
+  "ecg": {
+   "l12": "lateral"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Sur cet ECG, que représente le sous-décalage du ST en DI et aVL ?",
+  "opts": [
+   "Une image en miroir",
+   "Une ischémie sous-endocardique isolée",
+   "Une péricardite associée",
+   "Un bloc de branche gauche"
+  ],
+  "a": 0,
+  "e": "Le sus-décalage inférieur (DII, DIII, aVF) se voit inversé dans les dérivations opposées (DI, aVL) = miroir, il confirme l'infarctus.",
+  "ecg": {
+   "l12": "inferieur"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient de 25 ans a une douleur thoracique depuis 2 jours. Quel diagnostic cet ECG évoque-t-il ?",
+  "opts": [
+   "Une péricardite aiguë",
+   "Un infarctus inférieur",
+   "Un infarctus antérieur étendu",
+   "Un infarctus latéral"
+  ],
+  "a": 0,
+  "e": "Sus-décalage ST concave dans presque toutes les dérivations, sans miroir, sous-décalage du PR, aVR inversé = péricardite.",
+  "ecg": {
+   "l12": "pericardite"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Quel diagnostic cet ECG doit-il faire évoquer ?",
+  "opts": [
+   "Un infarctus postérieur",
+   "Un infarctus antérieur",
+   "Une ischémie antérieure isolée",
+   "Une péricardite"
+  ],
+  "a": 0,
+  "e": "Sous-décalage ST de V1 à V3 avec grandes ondes R = image en miroir d'un infarctus postérieur.",
+  "ecg": {
+   "l12": "posterieur"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient diabétique a une douleur de repos depuis 30 min et une troponine élevée. Quel est le diagnostic avec cet ECG ?",
+  "opts": [
+   "Infarctus sans sus-décalage ST",
+   "Infarctus avec sus-décalage ST",
+   "Angor instable",
+   "Angor stable"
+  ],
+  "a": 0,
+  "e": "Sous-décalage ST latéral sans sus-décalage + troponine élevée = NSTEMI. Troponine normale = angor instable.",
+  "ecg": {
+   "l12": "nstemi"
+  }
+ },
+ {
+  "ch": "ECG · Cas pratiques",
+  "label": "Partiel",
+  "type": "direct",
+  "q": "Un patient a une douleur thoracique reproduite à la palpation. Que montre son ECG ?",
+  "opts": [
+   "Un ECG normal",
+   "Un sus-décalage ST inférieur",
+   "Un sous-décalage ST latéral",
+   "Un sus-décalage ST antérieur"
+  ],
+  "a": 0,
+  "e": "Rythme sinusal, ST isoélectrique partout = ECG normal, compatible avec une douleur pariétale.",
+  "ecg": {
+   "l12": "normal"
+  }
  }
 ];
 window.QCPATHOIII_BANK = [
@@ -4216,5 +4669,59 @@ window.QCPATHOIII_BANK = [
   "th": "sca",
   "q": "Mme A., 71 ans, diabétique depuis 20 ans, se sent fatiguée et un peu essoufflée depuis ce matin, sans vraie douleur. ECG : sous-décalage ST en V4-V6. Troponine élevée.  a) Quel est le diagnostic ? Qu'est-ce qui le différencie d'un angor instable ?  b) Pourquoi la douleur est-elle absente ou atypique chez elle ?  c) Que veut dire un sous-décalage, par rapport à un sus-décalage ?  d) Quelles sont les grandes lignes du traitement en phase aiguë ?",
   "r": "a) Infarctus sans sus-décalage ST (NSTEMI). Angor instable : même douleur et même ECG possibles mais troponine normale ; NSTEMI = troponine élevée (nécrose). b) Neuropathie diabétique → la douleur est moins bien perçue → infarctus silencieux ou atypique (fatigue, dyspnée). c) Sous-décalage = ischémie sous-endocardique (non transmurale). Sus-décalage = lésion transmurale, artère souvent occluse (STEMI, urgence de reperfusion). d) Hospitalisation en urgence, antiagrégants plaquettaires et anticoagulant, coronarographie avec revascularisation (stent) selon le risque, puis prévention secondaire et réadaptation."
+ },
+ {
+  "kind": "courte",
+  "ecg": {
+   "r": "fa",
+   "hr": 110,
+   "seed": 21
+  },
+  "q": "Analyse ce tracé DII : régularité, ondes P, largeur des QRS. Quel est ton diagnostic, quel est le risque principal et quel traitement le prévient ?",
+  "r": "Rythme irrégulier, pas d'onde P (ligne de base qui tremble), QRS fins ≈ 110 /min = fibrillation auriculaire. Risque principal = AVC embolique (stase dans l'auricule gauche). Prévention = anticoagulant (AVK surveillé par l'INR ou ACOD) + contrôle de la fréquence (bêtabloquant)."
+ },
+ {
+  "kind": "courte",
+  "ecg": {
+   "r": "bav3"
+  },
+  "q": "Analyse ce tracé DII : lien entre ondes P et QRS, fréquence et largeur des QRS. Quel est ton diagnostic et quel est le traitement ?",
+  "r": "Ondes P régulières sans aucun lien avec les QRS ; QRS larges et lents ≈ 35 /min (échappement ventriculaire) = BAV du 3e degré (complet). Traitement = pacemaker. En kiné : pas d'effort, alerter."
+ },
+ {
+  "kind": "courte",
+  "ecg": {
+   "r": "mob1"
+  },
+  "q": "Analyse ce tracé DII en regardant l'intervalle PR à chaque battement. Quel est ton diagnostic et en quoi est-il différent d'un Mobitz II ?",
+  "r": "Le PR s'allonge à chaque battement jusqu'à une onde P non suivie de QRS, puis le cycle recommence = BAV 2e degré Mobitz I (Wenckebach). Mobitz II : PR constant puis P bloquée brutalement, plus grave (risque de BAV complet, pacemaker)."
+ },
+ {
+  "kind": "grande",
+  "th": "ecg-sca",
+  "ecg": {
+   "l12": "inferieur"
+  },
+  "q": "M. R., 62 ans, fumeur, a une douleur rétrosternale constrictive depuis 45 minutes avec des sueurs. Voici son ECG.  a) Décris les anomalies du segment ST et dans quelles dérivations.  b) Quel territoire et quelle artère sont en cause ? Que représentent les anomalies en DI et aVL ?  c) Quel trouble de conduction peut compliquer ce territoire et pourquoi ?",
+  "r": "a) Sus-décalage ST en DII, DIII, aVF ; sous-décalage ST en DI et aVL. b) Inférieur, coronaire droite ; DI et aVL = image en miroir → STEMI, appel 112, reperfusion urgente. c) Un bloc AV, car l'artère du nœud AV naît le plus souvent de la coronaire droite."
+ },
+ {
+  "kind": "grande",
+  "th": "ecg-acr",
+  "ecg": {
+   "r": "fv",
+   "seed": 13
+  },
+  "q": "En séance de réadaptation, Mme L., 70 ans, s'effondre. Elle ne répond pas et fait des gasps. Le DEA affiche ce tracé.  a) Quel est ce rythme et est-il choquable ?  b) Décris ta conduite dans l'ordre jusqu'à l'arrivée des secours.  c) Que fais-tu juste après le choc et pourquoi ne cherches-tu pas le pouls ?",
+  "r": "a) Fibrillation ventriculaire, rythme choquable. b) Pas de réponse + gasps = arrêt cardiaque → appel 112 et DEA, RCP 30:2 (100-120 /min, 5-6 cm, relâchement complet), pose des électrodes, choc dès que le DEA l'indique en s'écartant. c) Reprise immédiate des compressions pendant 2 min : chercher le pouls fait perdre du temps de perfusion, le DEA réanalyse toutes les 2 min."
+ },
+ {
+  "kind": "grande",
+  "th": "ecg-sca2",
+  "ecg": {
+   "l12": "anterieur"
+  },
+  "q": "Mme D., 57 ans, diabétique, a une gêne thoracique et une dyspnée depuis 1 heure. Voici son ECG.  a) Décris les anomalies et donne le territoire et l'artère en cause.  b) Pourquoi la douleur peut-elle être peu marquée chez elle ?  c) Quel marqueur biologique confirme la nécrose et quelle est l'urgence thérapeutique ?",
+  "r": "a) Sus-décalage ST de V1 à V4 (léger miroir inférieur) = antéro-septal, IVA. b) Diabète = neuropathie qui diminue la perception de la douleur → infarctus atypique ou silencieux. c) Troponine ; urgence = reperfusion rapide de l'artère (angioplastie / stent), appel 112."
  }
 ];
