@@ -1795,7 +1795,7 @@ function buildUI() {
     card.id = "qcard-" + i;
     card.innerHTML = `
       ${q.type === "fausse" || q.type === "vraie" ? `<div class="qtag ${tc}">${tt}</div>` : ""}
-      <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>
+      <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>${q.ecg && window.ecgSVG ? window.ecgSVG(q.ecg) : ""}
       <div class="opts" id="opts-${i}">
         ${shuffledOpts[i].map((o, oi) => `<button class="opt" id="opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join("")}
       </div>
@@ -1844,7 +1844,7 @@ function renderQcExam() {
       const item = qc || {};
       const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
       const q = escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>");
-      return `<div style="margin:12px 0"><div style="font-weight:600;font-size:.9rem;color:#dde;line-height:1.45;margin-bottom:6px">${tag}Q${i + 1}. ${q}</div><textarea class="qc-ans" data-i="${i}" rows="5" placeholder="Ta réponse…" style="width:100%;box-sizing:border-box;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;font-family:inherit;font-size:.88rem;line-height:1.45;resize:vertical"></textarea></div>`;
+      return `<div style="margin:12px 0"><div style="font-weight:600;font-size:.9rem;color:#dde;line-height:1.45;margin-bottom:6px">${tag}Q${i + 1}. ${q}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}<textarea class="qc-ans" data-i="${i}" rows="5" placeholder="Ta réponse…" style="width:100%;box-sizing:border-box;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;font-family:inherit;font-size:.88rem;line-height:1.45;resize:vertical"></textarea></div>`;
     }).join("") +
     '<div id="qc-saved" style="color:#8fb3a8;font-size:.75rem"></div>';
   const zone = document.getElementById("submit-zone");
@@ -1976,7 +1976,7 @@ function showResults() {
       if (ua === null || ua === undefined) c.sk++; else if (ua === ca) c.ok++; else c.ko++; }
     corrHTML += `<div class="corr-item ${cls || "good"}" data-kind="${cls || "good"}">
         <div class="ch-badge">${escapeHtml(item.ch || "Chapitre")}</div>
-        <div class="corr-q">${escapeHtml(item.q || "Question")}</div>
+        <div class="corr-q">${escapeHtml(item.q || "Question")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}
         <div class="corr-ans">Ta réponse : <span class="${ua === ca ? "corr-ok" : "corr-ko"}">${escapeHtml(ut)}</span></div>
         <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
         <div class="corr-expl">💡 ${escapeHtml(item.e || "Explication indisponible")}</div>
@@ -2034,7 +2034,7 @@ function showResults() {
       const mineHTML = mine
         ? `<div style="background:rgba(46,204,113,.08);border-left:3px solid #2ecc71;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.82rem;color:#dde;line-height:1.5"><b>Ta réponse :</b><br>${escapeHtml(mine).replace(/\n/g, "<br>")}</div>`
         : `<div style="color:#8a8fa8;font-size:.78rem;margin:4px 0">Pas de réponse écrite.</div>`;
-      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div><div class="qc-self" data-i="${i}" style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:#ccd">Je me note :${[["0", "0"], ["0.25", "¼"], ["0.5", "½"], ["0.75", "¾"], ["1", "Tout bon"]].map(([v, l]) => `<button type="button" data-v="${v}" style="background:#0f3460;border:1px solid #2d2d50;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem">${l}</button>`).join("")}</div></div>`;
+      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div><div class="qc-self" data-i="${i}" style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:#ccd">Je me note :${[["0", "0"], ["0.25", "¼"], ["0.5", "½"], ["0.75", "¾"], ["1", "Tout bon"]].map(([v, l]) => `<button type="button" data-v="${v}" style="background:#0f3460;border:1px solid #2d2d50;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem">${l}</button>`).join("")}</div></div>`;
     })
     .join("");
   const note10 = finalNoteValue / 2;
