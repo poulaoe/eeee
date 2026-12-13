@@ -36,9 +36,9 @@ window.PATHOIII_BANK = [
   "q": "Quel territoire l'artère interventriculaire antérieure vascularise-t-elle principalement ?",
   "opts": [
    "La paroi antérieure du VG et le septum",
-   "La paroi inférieure du VG",
-   "La paroi latérale du VG",
-   "Le ventricule droit et le nœud sinusal"
+   "La paroi inférieure du VG et le septum",
+   "La paroi antérieure du VD et le septum",
+   "La paroi latérale du VG et le septum"
   ],
   "a": 0,
   "e": "IVA = territoire antérieur et septal."
@@ -50,9 +50,9 @@ window.PATHOIII_BANK = [
   "q": "Quel territoire l'artère circonflexe vascularise-t-elle principalement ?",
   "opts": [
    "La paroi latérale du VG",
-   "Le septum interventriculaire",
-   "La paroi antérieure du VG",
-   "La paroi libre du VD"
+   "La paroi latérale du VD",
+   "La paroi inférieure du VG",
+   "La paroi antérieure du VG"
   ],
   "a": 0,
   "e": "Circonflexe = territoire latéral (DI, aVL, V5, V6)."
@@ -64,9 +64,9 @@ window.PATHOIII_BANK = [
   "q": "Où le nœud sinusal est-il situé ?",
   "opts": [
    "Dans la paroi de l'oreillette droite",
-   "Dans le septum interventriculaire",
    "Dans la paroi de l'oreillette gauche",
-   "À la pointe du ventricule gauche"
+   "Dans la paroi du ventricule droit",
+   "Dans le septum interventriculaire"
   ],
   "a": 0,
   "e": "Nœud sinusal = oreillette droite, près de l'abouchement de la veine cave supérieure."
@@ -162,9 +162,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi le muscle cardiaque ne peut-il pas se tétaniser ?",
   "opts": [
    "Sa période réfractaire est longue",
-   "Ses cellules n'ont pas de phase de plateau",
-   "Son potentiel de repos est plus négatif que celui du muscle squelettique",
-   "Il est entièrement contrôlé par le système nerveux autonome"
+   "Sa période réfractaire est courte",
+   "Sa période réfractaire est absente",
+   "Sa phase de dépolarisation est longue"
   ],
   "a": 0,
   "e": "Le plateau calcique allonge la période réfractaire."
@@ -190,9 +190,9 @@ window.PATHOIII_BANK = [
   "q": "Chez un patient sous diurétique de l'anse, quelle étape électrique une hypokaliémie perturbe-t-elle surtout ?",
   "opts": [
    "La repolarisation",
-   "La dépolarisation auriculaire",
-   "La conduction dans le nœud AV",
-   "Le remplissage coronaire"
+   "La dépolarisation",
+   "La conduction auriculaire",
+   "La contraction"
   ],
   "a": 0,
   "e": "Le K+ intervient dans la phase 3 : anomalies de l'onde T, ondes U."
@@ -206,7 +206,7 @@ window.PATHOIII_BANK = [
    "Pendant la diastole",
    "Pendant la systole",
    "Pendant la contraction isovolumétrique",
-   "De façon identique pendant tout le cycle"
+   "Pendant l'éjection systolique"
   ],
   "a": 0,
   "e": "En systole le myocarde contracté écrase les coronaires."
@@ -219,8 +219,8 @@ window.PATHOIII_BANK = [
   "opts": [
    "La diastole raccourcit",
    "La systole raccourcit",
-   "La précharge augmente",
-   "Le retour veineux diminue"
+   "La diastole s'allonge",
+   "La systole s'allonge"
   ],
   "a": 0,
   "e": "Diastole plus courte = moins de perfusion coronaire alors que les besoins augmentent."
@@ -246,9 +246,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi un ventricule gauche hypertrophié est-il plus exposé à l'ischémie ?",
   "opts": [
    "Sa demande en O2 est plus élevée",
-   "Ses coronaires sont plus larges",
-   "Sa diastole est plus longue",
-   "Sa fréquence cardiaque baisse"
+   "Sa demande en O2 est plus faible",
+   "Son apport en O2 est plus élevé",
+   "Sa réserve en O2 est plus élevée"
   ],
   "a": 0,
   "e": "Plus de masse musculaire = plus de besoin, perfusion sous-endocardique plus difficile."
@@ -260,9 +260,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi correspond la précharge ?",
   "opts": [
    "Au volume en fin de diastole",
-   "À la pression artérielle aortique",
-   "À la force de contraction",
-   "À la fréquence cardiaque"
+   "Au volume en fin de systole",
+   "À la pression en fin de systole",
+   "Au volume éjecté en systole"
   ],
   "a": 0,
   "e": "Précharge = remplissage, déterminé par le retour veineux."
@@ -274,9 +274,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi correspond la postcharge du ventricule gauche ?",
   "opts": [
    "À la résistance contre laquelle il éjecte",
-   "Au volume en fin de diastole",
-   "Au retour veineux",
-   "À la pression dans l'oreillette gauche"
+   "À la résistance contre laquelle il se remplit",
+   "Au volume qu'il éjecte",
+   "À la résistance contre laquelle l'OG éjecte"
   ],
   "a": 0,
   "e": "Postcharge ≈ pression artérielle / résistances."
@@ -288,9 +288,9 @@ window.PATHOIII_BANK = [
   "q": "Comment calcule-t-on le débit cardiaque ?",
   "opts": [
    "FC × volume d'éjection systolique",
-   "FC × pression artérielle",
-   "Volume télédiastolique × FEVG",
-   "Pression artérielle / FC"
+   "FC × volume télédiastolique",
+   "FC × volume télésystolique",
+   "FR × volume d'éjection systolique"
   ],
   "a": 0,
   "e": "Q = FC × VES."
@@ -302,9 +302,9 @@ window.PATHOIII_BANK = [
   "q": "Sur quel paramètre la pompe musculaire du mollet agit-elle surtout ?",
   "opts": [
    "Le retour veineux",
+   "Le retour artériel",
    "La postcharge",
-   "La contractilité",
-   "La conduction AV"
+   "La fréquence cardiaque"
   ],
   "a": 0,
   "e": "Elle chasse le sang veineux vers le cœur : précharge."
@@ -316,9 +316,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi correspond le mécanisme de « vis a fronte » du retour veineux ?",
   "opts": [
    "À l'aspiration thoracique à l'inspiration",
-   "À la contraction du mollet",
-   "Aux valvules veineuses",
-   "À la pression résiduelle capillaire"
+   "À l'aspiration thoracique à l'expiration",
+   "À la compression thoracique à l'inspiration",
+   "À la pression abdominale à l'expiration"
   ],
   "a": 0,
   "e": "Vis a fronte = aspiration (respiration, cœur). Vis a tergo = poussée par l'arrière."
@@ -400,9 +400,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi la paroi du ventricule gauche est-elle plus épaisse que celle du ventricule droit ?",
   "opts": [
    "Il éjecte dans un circuit à haute pression",
-   "Il reçoit un volume de sang plus important que le VD",
-   "Il doit vaincre la résistance pulmonaire, plus élevée",
-   "Il se contracte avant le ventricule droit"
+   "Il éjecte dans un circuit à basse pression",
+   "Il se remplit dans un circuit à haute pression",
+   "Il éjecte dans un circuit à haut volume"
   ],
   "a": 0,
   "e": "Circulation systémique = pression bien plus élevée que la circulation pulmonaire."
@@ -414,9 +414,9 @@ window.PATHOIII_BANK = [
   "q": "Que se passe-t-il pour l'influx électrique au niveau du nœud auriculo-ventriculaire ?",
   "opts": [
    "Est ralenti",
-   "Est accéléré pour synchroniser les ventricules",
-   "Est bloqué une fois sur deux à l'état normal",
-   "Est transmis directement aux fibres de Purkinje"
+   "Est accéléré",
+   "Est bloqué",
+   "Est inversé"
   ],
   "a": 0,
   "e": "Le retard AV laisse les ventricules se remplir : intervalle PR."
@@ -428,9 +428,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi un infarctus inférieur se complique-t-il souvent d'un bloc auriculo-ventriculaire ?",
   "opts": [
    "L'artère du nœud AV naît le plus souvent de la coronaire droite",
-   "Les branches septales de l'IVA irriguent le nœud AV",
-   "La circonflexe irrigue toujours le nœud AV",
-   "Le nœud AV est situé dans la paroi inférieure du VG"
+   "L'artère du nœud AV naît le plus souvent de la circonflexe",
+   "L'artère du nœud AV naît le plus souvent de l'IVA",
+   "L'artère du nœud AV naît le plus souvent du tronc commun"
   ],
   "a": 0,
   "e": "Coronaire droite dominante (~85 %) → artère du nœud AV → BAV fréquent dans l'IDM inférieur. Les septales de l'IVA irriguent plutôt His et les branches (blocs de branche dans l'IDM antérieur)."
@@ -484,9 +484,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle situation augmente la précharge ?",
   "opts": [
    "Le passage de la position debout à allongée",
-   "La manœuvre de Valsalva",
-   "Une PEEP élevée en ventilation",
-   "Une hémorragie importante"
+   "Le passage de la position allongée à debout",
+   "Le passage de la position assise à debout",
+   "Le passage de la position allongée à assise"
   ],
   "a": 0,
   "e": "Allongé → le sang des jambes revient au cœur → retour veineux ↑ = précharge ↑ (d'où l'orthopnée de l'IC gauche). Valsalva, PEEP élevée (pression thoracique ↑) et hémorragie diminuent le retour veineux."
@@ -750,9 +750,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est l'indication principale d'un Holter ECG de 24 heures ?",
   "opts": [
    "Palpitations ou malaises intermittents",
-   "Mesure de la fraction d'éjection",
-   "Recherche d'une sténose coronaire",
-   "Surveillance de la tension artérielle"
+   "Douleurs ou dyspnées d'effort",
+   "Œdèmes ou dyspnées intermittents",
+   "Hypertension ou malaises intermittents"
   ],
   "a": 0,
   "e": "Il enregistre le rythme pour relier un symptôme à une arythmie."
@@ -764,9 +764,9 @@ window.PATHOIII_BANK = [
   "q": "Un patient fait des syncopes tous les 2 à 3 mois et son Holter est normal. Quel examen est le plus adapté ?",
   "opts": [
    "Moniteur implantable de longue durée",
-   "Échocardiographie de stress",
-   "MAPA",
-   "Scintigraphie myocardique"
+   "Moniteur externe de courte durée",
+   "Holter tensionnel de longue durée",
+   "Moniteur implantable de 24 heures"
   ],
   "a": 0,
   "e": "Le Holter implantable (type REVEAL) enregistre pendant plusieurs mois."
@@ -778,9 +778,9 @@ window.PATHOIII_BANK = [
   "q": "Que mesure la MAPA sur 24 heures ?",
   "opts": [
    "La pression artérielle",
-   "Le rythme cardiaque",
-   "La saturation en O2",
-   "Le débit cardiaque"
+   "La pression veineuse",
+   "La fréquence cardiaque",
+   "La pression pulmonaire"
   ],
   "a": 0,
   "e": "MAPA = mesure ambulatoire de la pression artérielle."
@@ -806,9 +806,9 @@ window.PATHOIII_BANK = [
   "q": "Que permet surtout l'ergométrie avec analyse des gaz expirés ?",
   "opts": [
    "De distinguer une limitation cardiaque d'une limitation respiratoire",
-   "De distinguer une ischémie d'une nécrose du myocarde",
-   "De mesurer la pression dans l'artère pulmonaire à l'effort",
-   "De localiser l'artère coronaire responsable de l'angor"
+   "De distinguer une ischémie cardiaque d'une nécrose cardiaque",
+   "De distinguer une limitation valvulaire d'une limitation rythmique",
+   "De localiser une limitation cardiaque sur une coronaire"
   ],
   "a": 0,
   "e": "On mesure VO2, seuils ventilatoires, réserve cardiaque et ventilatoire."
@@ -820,9 +820,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi sert la scintigraphie myocardique ?",
   "opts": [
    "Distinguer un myocarde perfusé, ischémique ou nécrosé",
-   "Mesurer la fraction d'éjection et la taille des cavités",
-   "Enregistrer les troubles du rythme pendant l'effort",
-   "Visualiser directement les sténoses des artères coronaires"
+   "Distinguer un myocarde hypertrophié, dilaté ou nécrosé",
+   "Distinguer une valve sténosée, fuyante ou normale",
+   "Distinguer un rythme sinusal, auriculaire ou ventriculaire"
   ],
   "a": 0,
   "e": "Imagerie de la perfusion du muscle cardiaque."
@@ -848,9 +848,9 @@ window.PATHOIII_BANK = [
   "q": "Parmi ces éléments, lequel est un critère d'arrêt d'une épreuve d'effort ?",
   "opts": [
    "Chute de la pression artérielle à l'effort",
-   "Fréquence cardiaque qui monte progressivement",
-   "Légère sudation",
-   "Pression artérielle systolique à 160 mmHg"
+   "Hausse modérée de la pression artérielle à l'effort",
+   "Hausse progressive de la fréquence cardiaque à l'effort",
+   "Chute de la fréquence cardiaque à la récupération"
   ],
   "a": 0,
   "e": "Une baisse de PA à l'effort est un signe de gravité."
@@ -890,9 +890,9 @@ window.PATHOIII_BANK = [
   "q": "Un sous-décalage ST horizontal qui apparaît à l'effort et disparaît au repos traduit :",
   "opts": [
    "Une ischémie sous-endocardique",
-   "Une nécrose transmurale",
-   "Une péricardite",
-   "Un bloc de branche gauche"
+   "Une ischémie sous-épicardique",
+   "Une nécrose sous-endocardique",
+   "Une lésion sous-épicardique"
   ],
   "a": 0,
   "e": "Épreuve d'effort positive = sous-décalage ST (ischémie sous-endocardique d'effort, angor stable). Sus-décalage = transmural (occlusion)."
@@ -918,9 +918,9 @@ window.PATHOIII_BANK = [
   "q": "Quel examen choisir pour authentifier une ischémie myocardique chez un patient qui ne peut pas pédaler ?",
   "opts": [
    "L'échocardiographie de stress sous dobutamine",
-   "L'épreuve d'effort sur tapis",
-   "Le Holter ECG de 24 h",
-   "La MAPA"
+   "L'échocardiographie de stress sur tapis roulant",
+   "L'échocardiographie transthoracique de repos",
+   "L'épreuve d'effort sur cyclo-ergomètre"
   ],
   "a": 0,
   "e": "Si l'effort est impossible : stress pharmacologique (dobutamine) en écho ou scintigraphie. Holter = rythme, MAPA = PA."
@@ -960,9 +960,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la première étape de l'athérosclérose ?",
   "opts": [
    "Dysfonction de l'endothélium",
-   "Rupture de la plaque",
-   "Formation de la chape fibreuse",
-   "Calcification de la média"
+   "Dysfonction de la média",
+   "Calcification de l'endothélium",
+   "Dysfonction de l'adventice"
   ],
   "a": 0,
   "e": "Lésion endothéliale, puis entrée et oxydation des LDL."
@@ -988,9 +988,9 @@ window.PATHOIII_BANK = [
   "q": "Que sont les cellules spumeuses ?",
   "opts": [
    "Des macrophages chargés de LDL oxydés",
-   "Des plaquettes activées",
-   "Des cellules musculaires lisses nécrosées",
-   "Des globules rouges piégés"
+   "Des macrophages chargés de HDL oxydés",
+   "Des plaquettes chargées de LDL oxydés",
+   "Des lymphocytes chargés de LDL oxydés"
   ],
   "a": 0,
   "e": "Macrophages qui ont phagocyté du LDL oxydé."
@@ -1016,9 +1016,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle du HDL-cholestérol ?",
   "opts": [
    "Ramener le cholestérol vers le foie",
-   "Transporter le cholestérol vers les artères",
-   "Former les cellules spumeuses",
-   "Activer les plaquettes"
+   "Amener le cholestérol du foie vers les artères",
+   "Ramener le cholestérol vers l'intestin",
+   "Stocker le cholestérol dans l'intima"
   ],
   "a": 0,
   "e": "HDL = protecteur."
@@ -1030,9 +1030,9 @@ window.PATHOIII_BANK = [
   "q": "Où l'athérome se développe-t-il surtout ?",
   "opts": [
    "Aux bifurcations et courbures des artères",
-   "Dans les segments rectilignes des grosses artères",
-   "Dans les artérioles terminales",
-   "Dans les veines profondes des membres"
+   "Aux bifurcations et courbures des veines",
+   "Dans les segments droits des artères",
+   "Aux bifurcations des artérioles terminales"
   ],
   "a": 0,
   "e": "Zones de flux turbulent."
@@ -1044,9 +1044,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle plaque d'athérome est la plus à risque de rupture ?",
   "opts": [
    "Gros cœur lipidique et chape fibreuse fine",
-   "Petit cœur lipidique et chape épaisse",
-   "Plaque très calcifiée et stable",
-   "Plaque sans lipides"
+   "Petit cœur lipidique et chape fibreuse fine",
+   "Gros cœur lipidique et chape fibreuse épaisse",
+   "Petit cœur lipidique et chape fibreuse épaisse"
   ],
   "a": 0,
   "e": "Plaque instable, puis rupture, puis thrombose."
@@ -1058,9 +1058,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est l'expression clinique typique d'une plaque à chape épaisse et petit cœur lipidique ?",
   "opts": [
    "Angor d'effort stable",
-   "Infarctus brutal",
-   "Mort subite inaugurale",
-   "Embolie pulmonaire"
+   "Angor de repos instable",
+   "Angor d'effort instable",
+   "Angor de repos spastique"
   ],
   "a": 0,
   "e": "Plaque stable = sténose progressive."
@@ -1072,9 +1072,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la complication aiguë de la rupture d'une plaque coronaire ?",
   "opts": [
    "Thrombose et syndrome coronarien aigu",
-   "Calcification progressive et angor stable",
-   "Spasme coronaire isolé sans thrombus",
-   "Embolie de cholestérol vers les membres inférieurs"
+   "Calcification et syndrome coronarien chronique",
+   "Thrombose et angor stable d'effort",
+   "Embolie et syndrome coronarien chronique"
   ],
   "a": 0,
   "e": "Rupture, puis thrombus, puis occlusion."
@@ -1086,9 +1086,9 @@ window.PATHOIII_BANK = [
   "q": "Par quel mécanisme principal le tabac favorise-t-il l'athérosclérose ?",
   "opts": [
    "Lésant l'endothélium",
-   "Diminuant l'oxydation du LDL",
-   "Abaissant la fréquence cardiaque",
-   "Augmentant la fibrinolyse"
+   "Protégeant l'endothélium",
+   "Lésant l'adventice",
+   "Diminuant le LDL"
   ],
   "a": 0,
   "e": "Toxicité endothéliale, + pro-thrombotique et vasoconstricteur."
@@ -1100,9 +1100,9 @@ window.PATHOIII_BANK = [
   "q": "Par quel mécanisme principal le diabète accélère-t-il l'athérosclérose ?",
   "opts": [
    "Lésant l'endothélium",
-   "Augmentant le HDL protecteur",
-   "Diminuant l'agrégation plaquettaire",
-   "Augmentant la vasodilatation endothéliale"
+   "Augmentant le HDL",
+   "Lésant l'adventice",
+   "Protégeant l'endothélium"
   ],
   "a": 0,
   "e": "L'hyperglycémie abîme l'endothélium."
@@ -1114,9 +1114,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la mesure de prévention la plus efficace chez un patient coronarien fumeur ?",
   "opts": [
    "Arrêt complet du tabac",
-   "Réduction à 5 cigarettes par jour",
-   "Passage définitif à la cigarette électronique sans sevrage",
-   "Prise d'une statine sans changer le tabac"
+   "Arrêt partiel du tabac",
+   "Réduction progressive du tabac",
+   "Arrêt du tabac le week-end"
   ],
   "a": 0,
   "e": "L'arrêt total réduit fortement le risque de récidive."
@@ -1156,9 +1156,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle cellule forme surtout la chape fibreuse qui recouvre le cœur lipidique d'une plaque ?",
   "opts": [
    "Les cellules musculaires lisses venues de la média",
-   "Les macrophages chargés de LDL oxydé",
-   "Les plaquettes agrégées",
-   "Les cellules endothéliales"
+   "Les cellules musculaires lisses venues de l'adventice",
+   "Les macrophages venus de la média",
+   "Les cellules endothéliales venues de l'intima"
   ],
   "a": 0,
   "e": "Cellules spumeuses (macrophages) = cœur lipidique. Cellules musculaires lisses migrent de la média vers l'intima et fabriquent le collagène = chape."
@@ -1170,9 +1170,9 @@ window.PATHOIII_BANK = [
   "q": "Parmi ces valeurs, laquelle est considérée comme un facteur protecteur ?",
   "opts": [
    "Un HDL-cholestérol ≥ 0,60 g/L",
-   "Un LDL-cholestérol ≥ 1,60 g/L",
    "Un HDL-cholestérol < 0,40 g/L",
-   "Des triglycérides élevés"
+   "Un LDL-cholestérol ≥ 1,60 g/L",
+   "Des triglycérides ≥ 1,50 g/L"
   ],
   "a": 0,
   "e": "HDL élevé (≥ 0,60 g/L) = facteur protecteur (il « retire » un facteur de risque). HDL bas, LDL élevé, TG élevés = risque."
@@ -1198,9 +1198,9 @@ window.PATHOIII_BANK = [
   "q": "Un anévrisme de l'aorte abdominale d'origine athéromateuse se situe le plus souvent :",
   "opts": [
    "Sous les artères rénales",
-   "Au-dessus du tronc cœliaque",
-   "Au niveau de la crosse aortique",
-   "Sur l'aorte ascendante"
+   "Au-dessus des artères rénales",
+   "Sous les artères iliaques",
+   "Au-dessus du tronc cœliaque"
   ],
   "a": 0,
   "e": "AAA = athérome, souvent sous-rénal, asymptomatique jusqu'à la rupture (> 5 cm = risque). Aorte ascendante = plutôt dissection."
@@ -1212,9 +1212,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la complication la plus fréquente d'une plaque instable qui se rompt ?",
   "opts": [
    "Un thrombus qui obstrue brutalement l'artère",
-   "Une calcification progressive de la plaque",
-   "Une sténose qui progresse lentement sur des années",
-   "Une dilatation anévrismale de la coronaire"
+   "Un thrombus qui obstrue lentement l'artère",
+   "Un spasme qui obstrue brutalement l'artère",
+   "Un anévrisme qui dilate brutalement l'artère"
   ],
   "a": 0,
   "e": "Rupture → contact du sang avec le cœur lipidique → thrombus → syndrome coronarien aigu. La sténose lente, c'est la plaque stable (angor d'effort)."
@@ -1226,9 +1226,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi correspond la cardiopathie ischémique ?",
   "opts": [
    "Un déséquilibre entre apport et besoin en O2 du myocarde",
-   "Une inflammation du péricarde",
-   "Une fuite d'une valve cardiaque",
-   "Un trouble de la conduction AV"
+   "Un déséquilibre entre apport et besoin en O2 du péricarde",
+   "Un déséquilibre entre apport et besoin en CO2 du myocarde",
+   "Un déséquilibre entre apport et besoin en O2 des valves"
   ],
   "a": 0,
   "e": "Ischémie = apport insuffisant par rapport au besoin."
@@ -1240,9 +1240,9 @@ window.PATHOIII_BANK = [
   "q": "Quel élément distingue l'infarctus de l'angor stable ?",
   "opts": [
    "Douleur prolongée qui ne cède ni au repos ni à la trinitrine",
-   "Douleur rétrosternale constrictive irradiant au bras gauche",
-   "Douleur déclenchée par l'effort qui cède en quelques minutes",
-   "Douleur thoracique accompagnée d'un essoufflement à l'effort"
+   "Douleur brève qui cède au repos et à la trinitrine",
+   "Douleur prolongée qui cède au repos et à la trinitrine",
+   "Douleur prolongée qui ne cède qu'à la trinitrine"
   ],
   "a": 0,
   "e": "L'angor stable cède au repos ou à la trinitrine en quelques minutes."
@@ -1296,9 +1296,9 @@ window.PATHOIII_BANK = [
   "q": "Quel signe ECG traduit une occlusion coronaire complète et aiguë ?",
   "opts": [
    "Sus-décalage du segment ST",
-   "Allongement du PR",
-   "Onde P bifide",
-   "QRS fins et irréguliers"
+   "Sous-décalage du segment ST",
+   "Sus-décalage du segment PR",
+   "Allongement du segment ST"
   ],
   "a": 0,
   "e": "STEMI = sus-décalage ST dans un territoire."
@@ -1310,9 +1310,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le traitement prioritaire d'un infarctus avec sus-décalage ST ?",
   "opts": [
    "Reperfusion rapide de l'artère",
-   "Repos au lit sans traitement",
-   "Diurétique de l'anse",
-   "Kinésithérapie précoce à l'effort"
+   "Reperfusion différée de l'artère",
+   "Vasodilatation rapide de l'artère",
+   "Reperfusion rapide de la veine"
   ],
   "a": 0,
   "e": "Angioplastie (ou thrombolyse) le plus tôt possible."
@@ -1352,9 +1352,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle situation justifie l'appel immédiat du 112 ?",
   "opts": [
    "Douleur thoracique de plus de 20 min avec sueurs",
-   "Douleur thoracique de quelques secondes reproduite à la palpation",
-   "Palpitations brèves sans malaise qui cèdent spontanément",
-   "Œdèmes des chevilles apparus le soir après une longue journée"
+   "Douleur thoracique de quelques secondes sans sueurs",
+   "Douleur thoracique reproduite à la palpation sans sueurs",
+   "Douleur thoracique de 2 min à l'effort qui cède au repos"
   ],
   "a": 0,
   "e": "Suspicion de syndrome coronarien aigu."
@@ -1436,9 +1436,9 @@ window.PATHOIII_BANK = [
   "q": "Quelles palpitations doivent t'alerter ?",
   "opts": [
    "Associées à une douleur thoracique ou une présyncope",
-   "Brèves après un café",
-   "Ressenties en position allongée le soir",
-   "Isolées et sans autre symptôme"
+   "Associées à un café ou une cigarette",
+   "Associées à un stress ou une émotion",
+   "Isolées, sans douleur thoracique ni présyncope"
   ],
   "a": 0,
   "e": "Les signes associés font la gravité."
@@ -1464,9 +1464,9 @@ window.PATHOIII_BANK = [
   "q": "À quelle intensité fais-tu travailler un patient en réadaptation post-infarctus ?",
   "opts": [
    "Modérée, progressive et surveillée",
-   "Intense par intervalles dès la première séance",
-   "Uniquement en renforcement isométrique",
-   "Libre, guidée par la seule sensation du patient"
+   "Intense, progressive et surveillée",
+   "Modérée, constante et non surveillée",
+   "Maximale, d'emblée et surveillée"
   ],
   "a": 0,
   "e": "Réentraînement progressif avec FC, TA, Borg."
@@ -1478,9 +1478,9 @@ window.PATHOIII_BANK = [
   "q": "Pendant une séance, la pression artérielle de ton patient chute à l'effort et il devient pâle. Que fais-tu ?",
   "opts": [
    "Tu arrêtes l'effort et surveilles",
-   "Tu augmentes l'intensité pour faire remonter la PA",
-   "Tu passes en exercices isométriques assis",
-   "Tu continues en surveillant seulement la FC"
+   "Tu augmentes l'effort et surveilles",
+   "Tu diminues l'effort et continues",
+   "Tu maintiens l'effort et surveilles"
   ],
   "a": 0,
   "e": "La PA doit monter à l'effort ; une baisse est un signe d'alerte."
@@ -1492,9 +1492,9 @@ window.PATHOIII_BANK = [
   "q": "Que traduit une dyspnée paroxystique nocturne qui oblige le patient à s'asseoir ?",
   "opts": [
    "Signe d'insuffisance cardiaque gauche",
+   "Signe d'insuffisance cardiaque droite",
    "Signe d'insuffisance veineuse",
-   "Signe d'embolie artérielle",
-   "Signe normal chez la personne âgée"
+   "Signe d'embolie artérielle"
   ],
   "a": 0,
   "e": "Congestion pulmonaire en décubitus."
@@ -1506,9 +1506,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi l'infarctus du patient diabétique est-il souvent peu douloureux ou atypique ?",
   "opts": [
    "La neuropathie diabétique diminue la perception de la douleur",
-   "L'hyperglycémie dilate les coronaires et limite l'ischémie",
-   "L'insuline a un effet antalgique sur le myocarde",
-   "Ses infarctus sont toujours de petite taille"
+   "La néphropathie diabétique diminue la perception de la douleur",
+   "La neuropathie diabétique augmente la perception de la douleur",
+   "L'hyperglycémie diabétique diminue la perception de l'ischémie"
   ],
   "a": 0,
   "e": "Neuropathie autonome → IDM silencieux ou atypique (épigastre, sueurs, nausées, fatigue). Ne jamais se rassurer parce qu'il n'a pas mal."
@@ -1562,9 +1562,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le principal objectif de la phase II de réadaptation cardiaque ?",
   "opts": [
    "Améliorer la capacité d'effort par un réentraînement progressif et surveillé",
-   "Maintenir un repos strict au lit le temps que la nécrose cicatrise",
-   "Atteindre la FC maximale théorique dès la première semaine de séances",
-   "Remplacer progressivement le traitement médicamenteux par l'exercice"
+   "Améliorer la capacité d'effort par un réentraînement intense et non surveillé",
+   "Maintenir la capacité d'effort par un repos progressif et surveillé",
+   "Améliorer la force maximale par un renforcement isométrique et surveillé"
   ],
   "a": 0,
   "e": "Phase I = hospitalisation (mobilisation précoce), phase II = centre/réadaptation (réentraînement surveillé, éducation, FDR), phase III = maintien à vie."
@@ -1576,9 +1576,9 @@ window.PATHOIII_BANK = [
   "q": "Comment définit-on l'insuffisance cardiaque ?",
   "opts": [
    "Un débit insuffisant pour les besoins de l'organisme",
-   "Une FEVG obligatoirement inférieure à 40 %",
-   "Une rétention d'eau d'origine rénale",
-   "Une hypertrophie du ventricule gauche"
+   "Un débit excessif pour les besoins de l'organisme",
+   "Une pression insuffisante pour les besoins du cœur",
+   "Un débit insuffisant pour les besoins du cœur seul"
   ],
   "a": 0,
   "e": "Le cœur ne pompe plus assez."
@@ -1632,9 +1632,9 @@ window.PATHOIII_BANK = [
   "q": "Dans l'insuffisance cardiaque droite, vers où le sang reflue-t-il ?",
   "opts": [
    "Le réseau veineux systémique",
-   "Les poumons",
-   "Les artères coronaires",
-   "L'aorte"
+   "Le réseau veineux pulmonaire",
+   "Le réseau artériel systémique",
+   "Le réseau artériel pulmonaire"
   ],
   "a": 0,
   "e": "Foie, jambes, jugulaires."
@@ -1646,9 +1646,9 @@ window.PATHOIII_BANK = [
   "q": "Quels signes évoquent une insuffisance cardiaque gauche ?",
   "opts": [
    "Orthopnée et crépitants aux bases",
-   "Hépatomégalie et œdèmes des membres inférieurs",
-   "Turgescence jugulaire et reflux hépato-jugulaire",
-   "Ascite et prise de poids"
+   "Orthopnée et œdèmes des membres inférieurs",
+   "Hépatomégalie et crépitants aux bases",
+   "Turgescence jugulaire et reflux hépato-jugulaire"
   ],
   "a": 0,
   "e": "Signes pulmonaires."
@@ -1660,9 +1660,9 @@ window.PATHOIII_BANK = [
   "q": "Quels signes évoquent une insuffisance cardiaque droite ?",
   "opts": [
    "Turgescence jugulaire et œdèmes des membres inférieurs",
-   "Orthopnée et crépitants",
-   "Toux nocturne et expectoration mousseuse",
-   "Dyspnée paroxystique nocturne"
+   "Turgescence jugulaire et crépitants aux bases",
+   "Orthopnée et œdèmes des membres inférieurs",
+   "Orthopnée et crépitants aux bases"
   ],
   "a": 0,
   "e": "Signes de congestion veineuse systémique."
@@ -1688,9 +1688,9 @@ window.PATHOIII_BANK = [
   "q": "Qu'est-ce que l'orthopnée ?",
   "opts": [
    "Une dyspnée en décubitus soulagée en position assise",
-   "Une dyspnée à l'effort uniquement",
-   "Une respiration rapide pendant le sommeil",
-   "Une toux productive matinale"
+   "Une dyspnée en position assise soulagée en décubitus",
+   "Une dyspnée à l'effort soulagée en position assise",
+   "Une dyspnée en décubitus aggravée en position assise"
   ],
   "a": 0,
   "e": "Le patient dort avec plusieurs oreillers."
@@ -1744,9 +1744,9 @@ window.PATHOIII_BANK = [
   "q": "Comment se définit la classe III de la NYHA ?",
   "opts": [
    "Dyspnée pour des efforts minimes de la vie quotidienne",
-   "Dyspnée au repos",
-   "Aucune limitation à l'effort",
-   "Dyspnée pour des efforts importants seulement"
+   "Dyspnée pour des efforts importants de la vie quotidienne",
+   "Dyspnée au repos et pour des efforts minimes",
+   "Dyspnée pour des efforts habituels de la vie quotidienne"
   ],
   "a": 0,
   "e": "I aucune gêne, II efforts habituels, III petits efforts, IV repos."
@@ -1758,9 +1758,9 @@ window.PATHOIII_BANK = [
   "q": "Comment se définit la classe II de la NYHA ?",
   "opts": [
    "Dyspnée lors des efforts habituels",
+   "Dyspnée lors des efforts minimes",
    "Dyspnée au repos",
-   "Dyspnée pour le moindre effort",
-   "Aucune dyspnée"
+   "Dyspnée lors des efforts intenses seulement"
   ],
   "a": 0,
   "e": "Gêne légère à l'effort habituel (escaliers, marche rapide)."
@@ -1800,9 +1800,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle place a l'exercice chez l'insuffisant cardiaque stable ?",
   "opts": [
    "Recommandé, progressif et surveillé",
-   "Contre-indiqué en dehors de la marche",
-   "Autorisé uniquement en isométrie",
-   "Réservé à la classe NYHA IV"
+   "Déconseillé, sauf la marche surveillée",
+   "Recommandé, intense et non surveillé",
+   "Toléré, en isométrie seulement"
   ],
   "a": 0,
   "e": "Le réentraînement améliore la capacité d'effort et la qualité de vie."
@@ -1870,9 +1870,9 @@ window.PATHOIII_BANK = [
   "q": "Un patient insuffisant cardiaque prend 2 kg en 3 jours sans changer d'alimentation. Cela évoque surtout :",
   "opts": [
    "Une rétention hydrosodée, début de décompensation",
-   "Une prise de masse musculaire liée à la réadaptation",
-   "Un effet normal des diurétiques",
-   "Une déshydratation"
+   "Une déshydratation, début de décompensation",
+   "Une rétention hydrosodée, signe d'amélioration",
+   "Une prise musculaire, signe d'amélioration"
   ],
   "a": 0,
   "e": "Poids quotidien = meilleur signe précoce de décompensation. +2 kg en 2-3 jours → prévenir le médecin, pas de séance intense."
@@ -1982,9 +1982,9 @@ window.PATHOIII_BANK = [
   "q": "Dans l'insuffisance mitrale, que fait le sang pendant la systole ?",
   "opts": [
    "Reflue du VG vers l'OG",
-   "Reflue de l'aorte vers le VG",
-   "Passe de l'OD vers l'OG",
-   "Reste bloqué dans l'OG"
+   "Reflue de l'OG vers le VG",
+   "Reflue du VD vers l'OD",
+   "Reflue de l'aorte vers le VG"
   ],
   "a": 0,
   "e": "Valve qui fuit."
@@ -1996,9 +1996,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la triade clinique du rétrécissement aortique serré ?",
   "opts": [
    "Angor, syncope d'effort, dyspnée",
-   "Fièvre, arthrite, chorée",
-   "Orthopnée, toux, hémoptysie",
-   "Douleur, pâleur, absence de pouls"
+   "Angor, syncope de repos, fièvre",
+   "Angor, palpitations, hémoptysie",
+   "Douleur, syncope d'effort, œdèmes"
   ],
   "a": 0,
   "e": "Signes d'effort du RA serré."
@@ -2024,9 +2024,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le risque de l'exercice chez un patient atteint de rétrécissement aortique serré ?",
   "opts": [
    "Risque de syncope et de mort subite à l'effort intense",
-   "Risque de rupture de valve à l'effort",
-   "Risque de poussée hypertensive uniquement",
-   "Risque d'embolie pulmonaire"
+   "Risque de syncope et de mort subite au repos",
+   "Risque de rupture et de mort subite à l'effort intense",
+   "Risque d'embolie et de mort subite à l'effort intense"
   ],
   "a": 0,
   "e": "Effort modéré seulement, surveillé."
@@ -2038,9 +2038,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi le rhumatisme articulaire aigu fait-il suite ?",
   "opts": [
    "Une angine à streptocoque A non traitée",
-   "Une infection à staphylocoque cutanée",
-   "Une pneumonie virale",
-   "Une endocardite"
+   "Une angine à streptocoque B non traitée",
+   "Une angine à staphylocoque non traitée",
+   "Une angine virale non traitée"
   ],
   "a": 0,
   "e": "Réaction immunitaire croisée contre le cœur."
@@ -2052,9 +2052,9 @@ window.PATHOIII_BANK = [
   "q": "Quel délai sépare l'angine des manifestations du rhumatisme articulaire aigu ?",
   "opts": [
    "2 à 4 semaines",
-   "24 à 48 h",
-   "6 mois",
-   "Plusieurs années"
+   "2 à 4 jours",
+   "2 à 4 mois",
+   "2 à 4 heures"
   ],
   "a": 0,
   "e": "Délai de la réaction immunitaire."
@@ -2080,9 +2080,9 @@ window.PATHOIII_BANK = [
   "q": "Quelles sont les manifestations du rhumatisme articulaire aigu ?",
   "opts": [
    "Cardite, arthrite, chorée, nodules sous-cutanés",
-   "Angor, syncope, dyspnée",
-   "Fièvre isolée sans autre signe",
-   "Œdèmes, ascite, hépatomégalie"
+   "Cardite, arthrose, chorée, nodules sous-cutanés",
+   "Cardite, arthrite, angor, nodules sous-cutanés",
+   "Cardite, arthrite, chorée, œdèmes des chevilles"
   ],
   "a": 0,
   "e": "Critères de Jones."
@@ -2108,9 +2108,9 @@ window.PATHOIII_BANK = [
   "q": "Comment prévient-on le rhumatisme articulaire aigu ?",
   "opts": [
    "Antibiotique pour les angines à streptocoque",
-   "Anticoagulant après chaque angine",
-   "Vaccination contre le streptocoque A",
-   "Aspirine au long cours"
+   "Anticoagulant pour les angines à streptocoque",
+   "Antibiotique pour les angines virales",
+   "Anti-inflammatoire pour les angines à streptocoque"
   ],
   "a": 0,
   "e": "Traiter l'angine prévient le RAA."
@@ -2136,9 +2136,9 @@ window.PATHOIII_BANK = [
   "q": "Quel traitement un patient porteur d'une valve mécanique prend-il à vie ?",
   "opts": [
    "Un anticoagulant AVK surveillé par l'INR",
-   "De l'aspirine seule",
-   "Un anticoagulant oral direct comme l'apixaban",
-   "Un anticoagulant pendant 3 mois seulement"
+   "Un anticoagulant AVK surveillé par la troponine",
+   "Un anticoagulant oral direct surveillé par l'INR",
+   "Un antiagrégant surveillé par l'INR"
   ],
   "a": 0,
   "e": "Risque de thrombose de prothèse."
@@ -2164,9 +2164,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle précaution prends-tu en kiné chez un patient sous AVK après une valve mécanique ?",
   "opts": [
    "Éviter les manœuvres traumatisantes et surveiller les hématomes",
-   "Éviter l'exercice actif et privilégier les massages appuyés",
-   "Arrêter les mobilisations si l'INR est dans la cible thérapeutique",
-   "Contre-indiquer toute mobilisation active pendant le traitement"
+   "Privilégier les manœuvres appuyées et surveiller les hématomes",
+   "Éviter les manœuvres traumatisantes et surveiller la glycémie",
+   "Éviter l'exercice actif et surveiller les hématomes"
   ],
   "a": 0,
   "e": "Risque hémorragique."
@@ -2192,9 +2192,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi correspond le TAVI ?",
   "opts": [
    "Une valve aortique implantée par cathéter",
-   "Un pacemaker sans sonde",
-   "Un pontage coronaire",
-   "Une plastie mitrale chirurgicale"
+   "Une valve mitrale implantée par cathéter",
+   "Une valve aortique implantée par sternotomie",
+   "Un stent coronaire implanté par cathéter"
   ],
   "a": 0,
   "e": "Alternative à la chirurgie chez le sujet âgé à risque."
@@ -2206,9 +2206,9 @@ window.PATHOIII_BANK = [
   "q": "Qu'est-ce qui produit un souffle cardiaque ?",
   "opts": [
    "Un flux sanguin turbulent",
-   "Une contraction trop lente",
-   "Une conduction AV ralentie",
-   "Une baisse de la précharge"
+   "Un flux sanguin laminaire",
+   "Un flux sanguin ralenti",
+   "Un flux sanguin pulsatile"
   ],
   "a": 0,
   "e": "Valve rétrécie ou qui fuit, puis turbulences."
@@ -2290,9 +2290,9 @@ window.PATHOIII_BANK = [
   "q": "Un patient porteur d'une valve mécanique ne peut pas prendre d'anticoagulant oral direct (apixaban, rivaroxaban). Il prend :",
   "opts": [
    "Un AVK surveillé par l'INR",
-   "De l'aspirine seule",
-   "Un ACOD à demi-dose",
-   "Rien après 3 mois"
+   "Un AVK surveillé par la kaliémie",
+   "Un antiagrégant surveillé par l'INR",
+   "Un ACOD surveillé par l'INR"
   ],
   "a": 0,
   "e": "Valve mécanique = AVK à vie (Sintrom/warfarine), INR. Les ACOD sont contre-indiqués sur valve mécanique."
@@ -2318,9 +2318,9 @@ window.PATHOIII_BANK = [
   "q": "Comment reconnaît-on une fibrillation auriculaire à l'ECG ?",
   "opts": [
    "Pas d'onde P et rythme irrégulier",
-   "Ondes en dents de scie régulières",
-   "QRS larges et réguliers",
-   "PR allongé fixe"
+   "Pas d'onde P et rythme régulier",
+   "Ondes P normales et rythme irrégulier",
+   "Pas d'onde T et rythme irrégulier"
   ],
   "a": 0,
   "e": "FA = activité auriculaire anarchique."
@@ -2332,9 +2332,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la complication majeure d'une fibrillation auriculaire non anticoagulée ?",
   "opts": [
    "AVC embolique",
-   "Bloc AV complet",
-   "Rétrécissement aortique",
-   "Péricardite"
+   "AVC hémorragique",
+   "Embolie pulmonaire",
+   "Thrombose veineuse profonde"
   ],
   "a": 0,
   "e": "Thrombus dans l'oreillette gauche."
@@ -2346,9 +2346,9 @@ window.PATHOIII_BANK = [
   "q": "Comment reconnaît-on un flutter auriculaire à l'ECG ?",
   "opts": [
    "Ondes en dents de scie",
-   "Absence totale d'activité auriculaire",
-   "QRS larges anarchiques",
-   "Onde T pointue isolée"
+   "Ondes en dôme",
+   "Ondes T en dents de scie",
+   "Ondes Q en dents de scie"
   ],
   "a": 0,
   "e": "Activité auriculaire régulière ~300 /min."
@@ -2360,9 +2360,9 @@ window.PATHOIII_BANK = [
   "q": "L'ECG montre une tachycardie régulière à 150 par minute avec un aspect en dents de scie. Quel est le diagnostic ?",
   "opts": [
    "Flutter auriculaire 2:1",
-   "Fibrillation ventriculaire",
-   "Tachycardie sinusale d'effort",
-   "Bloc AV du 2e degré"
+   "Flutter auriculaire 1:1",
+   "Fibrillation auriculaire 2:1",
+   "Flutter ventriculaire 2:1"
   ],
   "a": 0,
   "e": "Conduction 2:1 d'un flutter à 300."
@@ -2402,9 +2402,9 @@ window.PATHOIII_BANK = [
   "q": "Comment reconnaît-on une tachycardie ventriculaire à l'ECG ?",
   "opts": [
    "QRS larges et rapides",
-   "QRS fins et irréguliers",
-   "Ondes en dents de scie",
-   "PR allongé"
+   "QRS fins et rapides",
+   "QRS larges et lents",
+   "QRS fins et lents"
   ],
   "a": 0,
   "e": "TV = rythme ventriculaire rapide, QRS > 120 ms."
@@ -2416,9 +2416,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la conduite à tenir devant une fibrillation ventriculaire ?",
   "opts": [
    "Arrêt cardiaque à traiter par RCP et défibrillation",
-   "Cardioversion programmée après anticoagulation",
-   "Bêtabloquant IV puis surveillance",
-   "Manœuvres vagales puis pacemaker"
+   "Arrêt cardiaque à traiter par RCP et pacemaker",
+   "Trouble du rythme à traiter par bêtabloquant et défibrillation",
+   "Arrêt cardiaque à traiter par RCP sans défibrillation"
   ],
   "a": 0,
   "e": "Aucun débit : arrêt cardiaque."
@@ -2444,9 +2444,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle précaution prends-tu en kiné chez un patient porteur d'un pacemaker ?",
   "opts": [
    "Pas d'électrothérapie près du boîtier",
-   "Travail en isométrie prioritaire",
-   "Mobilisation ample du bras du côté du boîtier dès J1",
-   "Contre-indication à toute activité physique"
+   "Électrothérapie conseillée près du boîtier",
+   "Pas de marche le premier mois",
+   "Pas d'élévation du bras opposé au boîtier"
   ],
   "a": 0,
   "e": "Interférences électriques ; prudence avec le bras homolatéral au début."
@@ -2514,9 +2514,9 @@ window.PATHOIII_BANK = [
   "q": "Quels sont les trois éléments de la triade de Virchow ?",
   "opts": [
    "Stase veineuse, lésion endothéliale, hypercoagulabilité",
-   "Douleur, pâleur, absence de pouls",
-   "Angor, syncope, dyspnée",
-   "Fièvre, arthrite, chorée"
+   "Stase artérielle, lésion endothéliale, hypercoagulabilité",
+   "Stase veineuse, lésion musculaire, hypercoagulabilité",
+   "Stase veineuse, lésion endothéliale, hypocoagulabilité"
   ],
   "a": 0,
   "e": "Trois facteurs de la thrombose veineuse."
@@ -2556,9 +2556,9 @@ window.PATHOIII_BANK = [
   "q": "Cinq jours après une prothèse de hanche, le mollet de ton patient est rouge, chaud, gonflé et douloureux. Que fais-tu ?",
   "opts": [
    "Ne mobilises pas le membre et préviens le médecin",
-   "Masses le mollet pour drainer",
-   "Fais marcher le patient plus longtemps",
-   "Poses une bande serrée et continues"
+   "Mobilises le membre et préviens le médecin",
+   "Masses le membre et préviens le médecin",
+   "Ne mobilises pas le membre et attends la séance suivante"
   ],
   "a": 0,
   "e": "Suspicion de TVP : écho-doppler."
@@ -2584,9 +2584,9 @@ window.PATHOIII_BANK = [
   "q": "Quels signes retrouve-t-on dans une ischémie artérielle aiguë d'un membre ?",
   "opts": [
    "Douleur, pâleur, froideur, abolition des pouls",
-   "Œdème chaud et rouge du mollet",
-   "Varices et lourdeur des jambes",
-   "Claquement d'ouverture"
+   "Douleur, rougeur, chaleur, abolition des pouls",
+   "Douleur, pâleur, froideur, pouls bondissants",
+   "Œdème, rougeur, froideur, abolition des pouls"
   ],
   "a": 0,
   "e": "Urgence de revascularisation."
@@ -2612,9 +2612,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la prise en charge d'une dissection de l'aorte ascendante ?",
   "opts": [
    "Urgence chirurgicale",
-   "Urgence médicale sans chirurgie",
-   "Surveillance échographique annuelle",
-   "Endoprothèse programmée à distance"
+   "Urgence médicale",
+   "Chirurgie programmée",
+   "Surveillance médicale"
   ],
   "a": 0,
   "e": "Type A = chirurgie urgente."
@@ -2710,9 +2710,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle conduite adoptes-tu chez un sportif qui a eu une myocardite récente ?",
   "opts": [
    "Arrêt du sport le temps de la guérison et bilan",
-   "Reprise progressive dès la fin de la fièvre",
-   "Reprise immédiate à 50 % d'intensité",
-   "Entraînement en endurance uniquement"
+   "Arrêt du sport 1 semaine sans bilan",
+   "Poursuite du sport à intensité réduite et bilan",
+   "Arrêt du sport le temps de la fièvre seulement"
   ],
   "a": 0,
   "e": "Risque d'arythmie et de mort subite."
@@ -2822,9 +2822,9 @@ window.PATHOIII_BANK = [
   "q": "À quelle classe de médicaments appartient le furosémide ?",
   "opts": [
    "Un diurétique de l'anse",
-   "Un bêtabloquant",
-   "Un antagoniste calcique",
-   "Un antiagrégant"
+   "Un diurétique thiazidique",
+   "Un diurétique épargneur de potassium",
+   "Un antagoniste de l'aldostérone"
   ],
   "a": 0,
   "e": "Agit sur l'anse de Henle, diurétique puissant."
@@ -2850,9 +2850,9 @@ window.PATHOIII_BANK = [
   "q": "À quelle classe de médicaments appartient la spironolactone ?",
   "opts": [
    "Un antagoniste de l'aldostérone",
-   "Un diurétique de l'anse",
-   "Un inhibiteur calcique",
-   "Un inotrope positif"
+   "Un agoniste de l'aldostérone",
+   "Un antagoniste de l'angiotensine II",
+   "Un antagoniste du calcium"
   ],
   "a": 0,
   "e": "Diurétique épargneur de potassium."
@@ -2878,9 +2878,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le mode d'action des IECA ?",
   "opts": [
    "Ils bloquent la formation d'angiotensine II",
-   "Ils bloquent les canaux calciques",
-   "Ils augmentent la force de contraction",
-   "Ils inhibent l'agrégation plaquettaire"
+   "Ils bloquent le récepteur de l'angiotensine II",
+   "Ils augmentent la formation d'angiotensine II",
+   "Ils bloquent la formation de rénine"
   ],
   "a": 0,
   "e": "Vasodilatation, baisse de la postcharge."
@@ -2892,9 +2892,9 @@ window.PATHOIII_BANK = [
   "q": "Comment agissent les antagonistes calciques comme l'amlodipine ?",
   "opts": [
    "Relâchent les vaisseaux en bloquant l'entrée de calcium",
-   "Augmentent la contractilité",
-   "Bloquent l'aldostérone",
-   "Inhibent la vitamine K"
+   "Contractent les vaisseaux en bloquant l'entrée de calcium",
+   "Relâchent les vaisseaux en bloquant l'entrée de sodium",
+   "Relâchent les vaisseaux en favorisant l'entrée de calcium"
   ],
   "a": 0,
   "e": "Vasodilatation artérielle."
@@ -2906,8 +2906,8 @@ window.PATHOIII_BANK = [
   "q": "Quel est l'inotrope de choix dans le choc cardiogénique ?",
   "opts": [
    "Dobutamine",
+   "Digoxine",
    "Furosémide",
-   "Amlodipine",
    "Bisoprolol"
   ],
   "a": 0,
@@ -2920,9 +2920,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est l'effet d'un inotrope positif ?",
   "opts": [
    "Augmentation de la force de contraction",
-   "Diminution de la fréquence cardiaque",
-   "Vasodilatation veineuse",
-   "Diminution de la diurèse"
+   "Diminution de la force de contraction",
+   "Augmentation de la fréquence de contraction",
+   "Augmentation de la vitesse de conduction"
   ],
   "a": 0,
   "e": "Inotrope = contractilité."
@@ -2962,9 +2962,9 @@ window.PATHOIII_BANK = [
   "q": "Ton patient sous AVK a un INR à 5. Quel est le risque principal ?",
   "opts": [
    "Risque hémorragique élevé",
-   "Risque de thrombose élevé",
-   "Situation normale",
-   "Risque d'hypokaliémie"
+   "Risque thrombotique élevé",
+   "Risque hémorragique faible",
+   "Risque ischémique élevé"
   ],
   "a": 0,
   "e": "INR trop haut = trop anticoagulé."
@@ -2976,9 +2976,9 @@ window.PATHOIII_BANK = [
   "q": "Chez un patient sous bêtabloquant, qu'utilises-tu pour doser l'effort ?",
   "opts": [
    "L'échelle de Borg et les signes cliniques",
-   "La fréquence cardiaque maximale théorique",
-   "Uniquement la tension artérielle",
-   "La saturation en O2 seule"
+   "L'échelle de Borg et la FC maximale théorique",
+   "La FC maximale théorique et les signes cliniques",
+   "L'échelle EVA et les signes cliniques"
   ],
   "a": 0,
   "e": "La FC est freinée par le traitement."
@@ -2990,9 +2990,9 @@ window.PATHOIII_BANK = [
   "q": "Chez un patient sous diurétique, IECA ou dérivé nitré, quel est le risque principal en séance ?",
   "opts": [
    "Hypotension orthostatique",
-   "Hypertension à l'effort",
-   "Bradycardie extrême",
-   "Hyperglycémie"
+   "Hypertension orthostatique",
+   "Bradycardie orthostatique",
+   "Hypertension d'effort"
   ],
   "a": 0,
   "e": "Lever progressif, surveiller la TA."
@@ -3004,9 +3004,9 @@ window.PATHOIII_BANK = [
   "q": "Que faut-il éviter chez le patient cardiaque ?",
   "opts": [
    "La manœuvre de Valsalva et l'isométrie intense",
-   "La marche progressive",
-   "Les exercices en endurance modérée",
-   "Le renforcement dynamique à faible charge"
+   "La marche et l'isométrie intense",
+   "La manœuvre de Valsalva et l'endurance modérée",
+   "La respiration ample et l'isométrie intense"
   ],
   "a": 0,
   "e": "Hausse brutale de la PA et de la postcharge."
@@ -3032,9 +3032,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est l'effet indésirable typique des IECA ?",
   "opts": [
    "La toux sèche",
-   "La bradycardie",
-   "Les œdèmes des chevilles",
-   "L'hypokaliémie"
+   "La toux grasse",
+   "La bouche sèche",
+   "La peau sèche"
   ],
   "a": 0,
   "e": "IECA → toux sèche (bradykinine) → on passe à un ARA II. Œdèmes des chevilles = antagonistes calciques (amlodipine). Bradycardie = bêtabloquants."
@@ -3074,9 +3074,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi la FC maximale théorique (220 − âge) n'est-elle pas utilisable sous bêtabloquant ?",
   "opts": [
    "Le bêtabloquant freine la FC, qui monte peu à l'effort",
-   "Le bêtabloquant accélère la FC au repos",
-   "Le bêtabloquant fausse la PA mais pas la FC",
-   "Le bêtabloquant n'agit que la nuit"
+   "Le bêtabloquant accélère la FC, qui monte trop à l'effort",
+   "Le bêtabloquant freine la PA, qui monte peu à l'effort",
+   "Le bêtabloquant freine la FC, qui ne monte qu'au repos"
   ],
   "a": 0,
   "e": "Sous BB, la FC est « bridée » → on dose l'effort avec le Borg, le seuil ventilatoire ou la FC d'un test d'effort fait SOUS traitement."
@@ -3088,9 +3088,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le mécanisme d'action des dérivés nitrés (trinitrine) ?",
   "opts": [
    "Vasodilatation surtout veineuse qui baisse la précharge",
-   "Vasodilatation surtout artérielle qui baisse la postcharge",
-   "Vasoconstriction veineuse qui augmente le retour veineux",
-   "Ralentissement de la FC qui baisse la consommation d'O2"
+   "Vasodilatation surtout artérielle qui baisse la précharge",
+   "Vasodilatation surtout veineuse qui baisse la postcharge",
+   "Vasodilatation surtout veineuse qui augmente la précharge"
   ],
   "a": 0,
   "e": "Trinitrine = veinodilatateur → précharge ↓ → besoin en O2 ↓ (+ dilatation coronaire). Risque : hypotension, céphalées."
@@ -3144,9 +3144,9 @@ window.PATHOIII_BANK = [
   "q": "Comment se déroule la RCP quand le patient a une voie aérienne avancée (intubation) ?",
   "opts": [
    "Compressions continues et 1 insufflation toutes les 6 s",
-   "30 compressions puis 2 insufflations",
-   "Insufflations seules",
-   "Arrêt des compressions pendant chaque insufflation"
+   "Compressions continues et 1 insufflation toutes les 2 s",
+   "Compressions continues et 1 insufflation toutes les 15 s",
+   "Compressions alternées et 2 insufflations toutes les 6 s"
   ],
   "a": 0,
   "e": "Pas de pause pour ventiler."
@@ -3200,9 +3200,9 @@ window.PATHOIII_BANK = [
   "q": "Que fais-tu juste après un choc délivré par le DEA ?",
   "opts": [
    "Reprise immédiate des compressions",
-   "Recherche du pouls pendant 10 s",
-   "Deux insufflations puis nouvelle analyse",
-   "Position latérale de sécurité et surveillance"
+   "Reprise différée des compressions",
+   "Reprise immédiate des insufflations",
+   "Recherche immédiate du pouls"
   ],
   "a": 0,
   "e": "2 min de RCP avant la nouvelle analyse."
@@ -3214,9 +3214,9 @@ window.PATHOIII_BANK = [
   "q": "Le DEA annonce « choc non indiqué ». Que fais-tu ?",
   "opts": [
    "Reprise immédiate de la RCP",
-   "Arrêt de la RCP car le cœur est reparti",
-   "Position latérale de sécurité",
-   "Nouvelle analyse immédiate sans compressions"
+   "Arrêt immédiat de la RCP",
+   "Reprise de la RCP après recherche du pouls",
+   "Nouvelle analyse immédiate sans RCP"
   ],
   "a": 0,
   "e": "Rythme non choquable : RCP."
@@ -3242,9 +3242,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la différence entre un DESA et un DEA ?",
   "opts": [
    "Le DESA délivre le choc après appui sur un bouton",
-   "Le DESA ne peut pas analyser le rythme",
-   "Le DEA nécessite un médecin",
-   "Le DESA est réservé aux enfants"
+   "Le DEA délivre le choc après appui sur un bouton",
+   "Le DESA délivre le choc sans appui sur un bouton",
+   "Le DESA délivre le choc sur décision d'un médecin"
   ],
   "a": 0,
   "e": "DEA = automatique, DESA = semi-automatique."
@@ -3298,9 +3298,9 @@ window.PATHOIII_BANK = [
   "q": "À quelle fréquence recommande-t-on de changer de masseur ?",
   "opts": [
    "Toutes les 2 minutes",
-   "Toutes les 10 minutes",
-   "Uniquement à l'arrivée du SAMU",
-   "Après chaque insufflation"
+   "Toutes les 5 minutes",
+   "Toutes les 30 secondes",
+   "Toutes les 10 minutes"
   ],
   "a": 0,
   "e": "La qualité baisse avec la fatigue."
@@ -3340,9 +3340,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est la principale conséquence d'une hyperventilation pendant la RCP ?",
   "opts": [
    "La pression thoracique augmente et diminue le retour veineux",
-   "L'oxygénation cérébrale s'améliore nettement",
-   "Le cœur redémarre plus vite",
-   "Le risque d'inhalation disparaît"
+   "La pression thoracique diminue et augmente le retour veineux",
+   "La pression thoracique augmente et augmente le retour veineux",
+   "La pression abdominale augmente et diminue le débit cérébral"
   ],
   "a": 0,
   "e": "Trop d'insufflations → pression intrathoracique ↑ → retour veineux ↓ → débit des compressions ↓ (+ distension gastrique). C'est une erreur fréquente."
@@ -3354,9 +3354,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi doit-on laisser le thorax revenir complètement entre deux compressions ?",
   "opts": [
    "Pour permettre le remplissage du cœur",
-   "Pour éviter les fractures de côtes",
-   "Pour laisser le patient respirer seul",
-   "Pour que le DEA analyse le rythme"
+   "Pour permettre la vidange du cœur",
+   "Pour permettre le remplissage des poumons",
+   "Pour permettre la contraction du cœur"
   ],
   "a": 0,
   "e": "La réexpansion complète crée une dépression qui permet au sang de revenir dans le cœur. Sans elle, la compression suivante éjecte moins."
@@ -3396,9 +3396,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle de la PEEP ?",
   "opts": [
    "Maintenir les alvéoles ouvertes en fin d'expiration",
-   "Augmenter le volume courant à chaque inspiration",
-   "Augmenter la FiO2 délivrée en fin d'expiration",
-   "Déclencher l'inspiration quand le patient fait un effort"
+   "Maintenir les alvéoles ouvertes en fin d'inspiration",
+   "Fermer les alvéoles en fin d'expiration",
+   "Maintenir les bronches fermées en fin d'expiration"
   ],
   "a": 0,
   "e": "Recrutement alvéolaire."
@@ -3452,9 +3452,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle est l'indication la mieux établie de la VNI ?",
   "opts": [
    "Exacerbation de BPCO avec acidose respiratoire",
-   "Arrêt cardiaque",
-   "Pneumothorax non drainé",
-   "Patient inconscient sans protection des voies aériennes"
+   "Exacerbation de BPCO avec alcalose respiratoire",
+   "Exacerbation d'asthme avec acidose métabolique",
+   "Exacerbation de BPCO sans hypercapnie"
   ],
   "a": 0,
   "e": "Hypercapnie aiguë."
@@ -3550,9 +3550,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi éviter de viser une SpO2 à 100 % chez un BPCO hypercapnique ?",
   "opts": [
    "Trop d'O2 peut aggraver l'hypercapnie",
-   "L'O2 provoque une bradycardie",
-   "L'O2 abîme immédiatement les alvéoles",
-   "L'O2 fait baisser le pH vers l'alcalose"
+   "Trop d'O2 peut aggraver l'hypoxémie",
+   "Trop d'O2 peut provoquer une alcalose",
+   "Trop peu d'O2 peut aggraver l'hypercapnie"
   ],
   "a": 0,
   "e": "Chez le BPCO hypercapnique, l'O2 en excès aggrave l'hypercapnie (effet Haldane, perte de la vasoconstriction hypoxique). Cible 88-92 %."
