@@ -109,7 +109,7 @@ body.setup h1,body.setup .sub{display:none}
 <div style="text-align:center;margin:14px 0"><button id="fin" class="fin">✅ Terminer et corriger</button></div>
 <div id="res"></div>
 </div>
-<script src="Marche-video-bank.js?v=19"></script>
+<script src="Marche-video-bank.js?v=20"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
 <script src="report-btn.js"></script>
@@ -119,6 +119,18 @@ const ALL=window.MARCHE_VIDEO_BANK||[];const PROF=['IV_IsstW-gA','ihz74Zv6D84','
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let P=[],ans={},cur=0,done=false,sec=0,run=false,iv=null,txt='',loaded='',EXAM=false;let LIM=40*60;const NQ=()=>+$('nb').value;
+function units(s){
+  // la question « quel type de cause » suit toujours sa question « quelle altération »
+  const Q=s.questions,used=new Set(),U=[];
+  const m=q=>q.q.match(/[Ee]n observant (?:le |la |les |l')?(.+?) pendant (.+?) dans le plan (\w+)/);
+  Q.forEach((q,i)=>{if(used.has(i)||m(q))return;const u={i,qs:[q],length:1};used.add(i);
+    if(/altération observez-vous dans/.test(q.q))Q.forEach((c,j)=>{const r=m(c);if(!r||used.has(j))return;
+      if(q.q.includes(r[1])&&q.q.includes(r[2])&&q.q.includes('plan '+r[3])&&(/^Sans l'orthèse/.test(q.q)===/^Sans l'orthèse/.test(c.q))){u.qs.push(c);u.length++;used.add(j)}});
+    U.push(u)});
+  Q.forEach((q,i)=>{if(!used.has(i))U.push({i,qs:[q],length:1})});
+  U.forEach(u=>{if(/les altérations de ce patient/.test(u.qs[0].q))u.i=1e6+u.i});
+  return U.sort((a,b)=>a.i-b.i);
+}
 function draw(){
   let last='';try{last=localStorage.getItem('mvExamLast')||''}catch(_){}
   let P0;
@@ -131,7 +143,10 @@ function draw(){
   const order=pool.slice().sort((x,y)=>(BANK.includes(y)-BANK.includes(x))||(age(x)-age(y))||(EXAM?((x.video===last)-(y.video===last)):0));
   let left=N;P0=[];
   for(const s of order){if(left<=0)break;if(!EXAM&&N>=999&&!BANK.includes(s))break;const k=Math.min(left,s.questions.length);
-    P0.push({s,qs:k===s.questions.length?s.questions:sh(s.questions.map((q,i)=>i)).slice(0,k).sort((x,y)=>x-y).map(i=>s.questions[i])});left-=k}
+    const U=units(s);let pick=[],cnt=0;
+    if(k===s.questions.length)pick=U;else{for(const u of sh(U)){if(cnt+u.length<=k){pick.push(u);cnt+=u.length}}pick.sort((a,b)=>a.i-b.i)}
+    const qs=[].concat(...pick.map(u=>u.qs));if(!qs.length)continue;
+    P0.push({s,qs});left-=qs.length}
   try{const used=P0.map(x=>key(x.s));rec=rec.filter(k=>!used.includes(k)).concat(used).slice(-12);localStorage.setItem('mvRecent',JSON.stringify(rec))}catch(_){}
   if(EXAM){LIM=N*2*60;if(P0[0])try{localStorage.setItem('mvExamLast',P0[0].s.video)}catch(_){}}
   const NBO=+$('nbo').value||0;P=P0.map(({s,qs})=>({s,qs:qs.map(q=>{let o=q.o.map((t,k)=>({t,k}));if(NBO>0&&o.length>NBO)o=[o[0]].concat(sh(o.slice(1)).slice(0,NBO-1));return{q,o:sh(o)}})}));
