@@ -330,9 +330,9 @@ window.PATHOIII_BANK = [
   "q": "Que se passe-t-il sur le plan circulatoire lors d'une manœuvre de Valsalva ?",
   "opts": [
    "Le retour veineux diminue puis la pression remonte brutalement",
-   "Le retour veineux augmente durablement",
-   "La fréquence cardiaque reste stable",
-   "La postcharge diminue"
+   "Le retour veineux augmente puis la pression chute brutalement",
+   "La précharge augmente puis la fréquence cardiaque baisse durablement",
+   "La postcharge baisse puis le débit cardiaque remonte brutalement"
   ],
   "a": 0,
   "e": "Augmentation de pression thoracique, puis baisse du retour veineux, puis rebond tensionnel."
@@ -806,9 +806,9 @@ window.PATHOIII_BANK = [
   "q": "Que permet surtout l'ergométrie avec analyse des gaz expirés ?",
   "opts": [
    "De distinguer une limitation cardiaque d'une limitation respiratoire",
-   "De visualiser les coronaires",
-   "De mesurer la FEVG au repos",
-   "De dépister une valvulopathie"
+   "De distinguer une ischémie d'une nécrose du myocarde",
+   "De mesurer la pression dans l'artère pulmonaire à l'effort",
+   "De localiser l'artère coronaire responsable de l'angor"
   ],
   "a": 0,
   "e": "On mesure VO2, seuils ventilatoires, réserve cardiaque et ventilatoire."
@@ -820,9 +820,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi sert la scintigraphie myocardique ?",
   "opts": [
    "Distinguer un myocarde perfusé, ischémique ou nécrosé",
-   "Mesurer l'intervalle PR",
-   "Visualiser les valves",
-   "Enregistrer le rythme sur 24 h"
+   "Mesurer la fraction d'éjection et la taille des cavités",
+   "Enregistrer les troubles du rythme pendant l'effort",
+   "Visualiser directement les sténoses des artères coronaires"
   ],
   "a": 0,
   "e": "Imagerie de la perfusion du muscle cardiaque."
@@ -876,9 +876,9 @@ window.PATHOIII_BANK = [
   "q": "Une onde Q de nécrose :",
   "opts": [
    "Apparaît quelques heures après le début de l'infarctus et persiste souvent définitivement",
-   "Apparaît dans les premières minutes et disparaît en 24 h",
-   "Se voit seulement dans les infarctus sans sus-décalage ST",
-   "Signe une ischémie réversible sans nécrose"
+   "Apparaît dans les premières minutes de l'infarctus et disparaît en quelques jours",
+   "Apparaît quelques jours après l'infarctus et disparaît à la cicatrisation",
+   "Apparaît quelques heures après une ischémie et disparaît après revascularisation"
   ],
   "a": 0,
   "e": "Chronologie STEMI : onde T ample → sus-ST → onde Q (nécrose, heures) qui reste souvent = cicatrice. Elle permet de dater un infarctus ancien."
@@ -1184,9 +1184,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle des monocytes dans la formation de l'athérome ?",
   "opts": [
    "Ils entrent dans l'intima et deviennent des macrophages qui captent le LDL oxydé",
-   "Ils forment directement la chape fibreuse",
-   "Ils oxydent le HDL dans le sang",
-   "Ils calcifient la média"
+   "Ils entrent dans l'intima et deviennent des cellules musculaires lisses qui forment la chape",
+   "Ils restent dans le sang et oxydent le LDL avant son entrée dans l'intima",
+   "Ils migrent dans la média et y déposent du calcium qui rigidifie l'artère"
   ],
   "a": 0,
   "e": "Endothélium lésé → LDL entre et s'oxyde → monocytes attirés → macrophages → avalent le LDL oxydé → cellules spumeuses → strie lipidique."
@@ -1240,9 +1240,9 @@ window.PATHOIII_BANK = [
   "q": "Quel élément distingue l'infarctus de l'angor stable ?",
   "opts": [
    "Douleur prolongée qui ne cède ni au repos ni à la trinitrine",
-   "Douleur déclenchée par l'effort",
-   "Douleur rétrosternale constrictive",
-   "Irradiation possible au bras gauche"
+   "Douleur rétrosternale constrictive irradiant au bras gauche",
+   "Douleur déclenchée par l'effort qui cède en quelques minutes",
+   "Douleur thoracique accompagnée d'un essoufflement à l'effort"
   ],
   "a": 0,
   "e": "L'angor stable cède au repos ou à la trinitrine en quelques minutes."
@@ -1352,9 +1352,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle situation justifie l'appel immédiat du 112 ?",
   "opts": [
    "Douleur thoracique de plus de 20 min avec sueurs",
-   "Palpitations brèves isolées",
-   "Œdèmes des chevilles le soir",
-   "Douleur reproduite à la palpation"
+   "Douleur thoracique de quelques secondes reproduite à la palpation",
+   "Palpitations brèves sans malaise qui cèdent spontanément",
+   "Œdèmes des chevilles apparus le soir après une longue journée"
   ],
   "a": 0,
   "e": "Suspicion de syndrome coronarien aigu."
@@ -1422,9 +1422,9 @@ window.PATHOIII_BANK = [
   "q": "Parmi ces syncopes, laquelle est la plus inquiétante ?",
   "opts": [
    "Brutale, sans prodromes, à l'effort",
-   "Précédée de nausées et de chaleur",
-   "Après un lever brusque chez un patient déshydraté",
-   "Lors d'une prise de sang"
+   "Brutale, après un lever rapide, chez un patient sous diurétique",
+   "Progressive, précédée de nausées, de chaleur et de sueurs",
+   "Brutale, au cours d'une prise de sang, avec bradycardie"
   ],
   "a": 0,
   "e": "Syncope d'effort brutale = cause cardiaque possible."
@@ -1562,9 +1562,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le principal objectif de la phase II de réadaptation cardiaque ?",
   "opts": [
    "Améliorer la capacité d'effort par un réentraînement progressif et surveillé",
-   "Maintenir le patient au lit pour cicatriser la nécrose",
-   "Atteindre la FC maximale théorique dès la 1re semaine",
-   "Remplacer le traitement médicamenteux"
+   "Maintenir un repos strict au lit le temps que la nécrose cicatrise",
+   "Atteindre la FC maximale théorique dès la première semaine de séances",
+   "Remplacer progressivement le traitement médicamenteux par l'exercice"
   ],
   "a": 0,
   "e": "Phase I = hospitalisation (mobilisation précoce), phase II = centre/réadaptation (réentraînement surveillé, éducation, FDR), phase III = maintien à vie."
@@ -1786,9 +1786,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le traitement initial d'un œdème aigu pulmonaire cardiogénique ?",
   "opts": [
    "Diurétique de l'anse, dérivés nitrés, O2",
-   "Bêtabloquant à forte dose",
-   "Remplissage vasculaire rapide",
-   "Digoxine seule"
+   "Bêtabloquant, remplissage vasculaire, O2",
+   "Digoxine, remplissage vasculaire, décubitus strict",
+   "Bêtabloquant, dérivés nitrés, décubitus strict"
   ],
   "a": 0,
   "e": "Furosémide, nitrés, O2 ± VNI, ± dobutamine si choc."
@@ -1856,9 +1856,9 @@ window.PATHOIII_BANK = [
   "q": "Chez l'insuffisant cardiaque, pourquoi l'orthopnée apparaît-elle en position allongée ?",
   "opts": [
    "Le retour veineux augmente et surcharge la circulation pulmonaire",
-   "La postcharge baisse et le débit chute",
-   "Le diaphragme est paralysé en décubitus",
-   "La FC baisse fortement la nuit"
+   "Le retour veineux diminue et le débit cardiaque chute",
+   "La postcharge augmente et surcharge le ventricule droit",
+   "La FC augmente la nuit et raccourcit la diastole"
   ],
   "a": 0,
   "e": "Allongé → retour veineux ↑ → le VG défaillant ne suit pas → pression ↑ dans les poumons → dyspnée. Assis = soulagé."
@@ -1884,9 +1884,9 @@ window.PATHOIII_BANK = [
   "q": "Dans l'insuffisance cardiaque gauche, les crépitants aux bases traduisent :",
   "opts": [
    "Un œdème alvéolaire par hausse de la pression capillaire pulmonaire",
-   "Une infection bronchique associée",
-   "Un épanchement péricardique",
-   "Une bronchoconstriction réflexe"
+   "Une bronchoconstriction réflexe liée à la congestion veineuse",
+   "Un épanchement pleural lié à la hausse de la pression veineuse",
+   "Une infection bronchique favorisée par la stase pulmonaire"
   ],
   "a": 0,
   "e": "VG défaillant → pression ↑ dans OG → veines et capillaires pulmonaires → le liquide passe dans les alvéoles = crépitants (OAP si massif)."
@@ -2164,9 +2164,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle précaution prends-tu en kiné chez un patient sous AVK après une valve mécanique ?",
   "opts": [
    "Éviter les manœuvres traumatisantes et surveiller les hématomes",
-   "Masser fort pour prévenir les thromboses",
-   "Arrêter l'AVK la veille des séances",
-   "Contre-indiquer toute mobilisation active"
+   "Éviter l'exercice actif et privilégier les massages appuyés",
+   "Arrêter les mobilisations si l'INR est dans la cible thérapeutique",
+   "Contre-indiquer toute mobilisation active pendant le traitement"
   ],
   "a": 0,
   "e": "Risque hémorragique."
@@ -2262,9 +2262,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi le rétrécissement mitral peut-il donner un œdème pulmonaire ?",
   "opts": [
    "La pression monte dans l'oreillette gauche puis dans les veines pulmonaires",
-   "Le VG se dilate et ne se contracte plus",
-   "Le sang reflue de l'aorte vers le VG",
-   "Le VD éjecte moins de sang dans les poumons"
+   "La pression monte dans le ventricule gauche puis dans l'aorte",
+   "La pression baisse dans l'oreillette gauche et le VD se dilate",
+   "Le sang reflue du ventricule gauche vers l'oreillette gauche"
   ],
   "a": 0,
   "e": "RM = obstacle OG → VG. Le sang s'accumule en amont : OG dilatée (→ FA) puis poumons (dyspnée, OAP). Le VG, lui, est protégé."
@@ -2486,9 +2486,9 @@ window.PATHOIII_BANK = [
   "q": "Une extrasystole ventriculaire se reconnaît à :",
   "opts": [
    "Un QRS large prématuré, sans onde P avant, suivi d'une pause",
-   "Un QRS fin prématuré précédé d'une onde P différente",
-   "Un PR qui s'allonge progressivement",
-   "Une onde P non suivie de QRS"
+   "Un QRS fin prématuré, précédé d'une onde P différente, sans pause",
+   "Un QRS large qui arrive en retard, après une onde P normale",
+   "Un QRS fin prématuré, sans onde P avant, suivi d'une pause"
   ],
   "a": 0,
   "e": "ESV = QRS LARGE (naît dans le ventricule), pas de P, pause compensatoire. ESA = P prématurée + QRS fin."
@@ -3060,8 +3060,8 @@ window.PATHOIII_BANK = [
   "q": "Signes évocateurs d'une intoxication à la digoxine :",
   "opts": [
    "Nausées, troubles de la vision des couleurs, bradycardie",
-   "Toux sèche, angio-œdème",
-   "Œdèmes des chevilles, flush",
+   "Toux sèche, angio-œdème, hypotension",
+   "Œdèmes des chevilles, flush, céphalées",
    "Hypertension, tachycardie, sueurs"
   ],
   "a": 0,
@@ -3088,9 +3088,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le mécanisme d'action des dérivés nitrés (trinitrine) ?",
   "opts": [
    "Vasodilatation surtout veineuse qui baisse la précharge",
-   "Augmentation de la contractilité",
-   "Blocage des récepteurs β1",
-   "Inhibition de l'agrégation plaquettaire"
+   "Vasodilatation surtout artérielle qui baisse la postcharge",
+   "Vasoconstriction veineuse qui augmente le retour veineux",
+   "Ralentissement de la FC qui baisse la consommation d'O2"
   ],
   "a": 0,
   "e": "Trinitrine = veinodilatateur → précharge ↓ → besoin en O2 ↓ (+ dilatation coronaire). Risque : hypotension, céphalées."
@@ -3228,9 +3228,9 @@ window.PATHOIII_BANK = [
   "q": "Le DEA arrive pendant la RCP. Que fais-tu ?",
   "opts": [
    "On l'allume et on suit ses instructions en limitant les pauses",
-   "On termine 5 cycles de RCP avant de le poser",
-   "On le pose seulement si le patient respire",
-   "On arrête la RCP pour lire la notice"
+   "On termine d'abord 5 cycles de RCP avant de poser les électrodes",
+   "On le pose seulement si la victime ne respire plus du tout",
+   "On arrête la RCP le temps de lire la notice et de l'allumer"
   ],
   "a": 0,
   "e": "Pauses courtes."
@@ -3256,9 +3256,9 @@ window.PATHOIII_BANK = [
   "q": "Que fais-tu devant un adulte conscient avec une obstruction sévère des voies aériennes ?",
   "opts": [
    "5 claques dans le dos puis 5 compressions abdominales",
-   "Allonger et faire des insufflations",
-   "Fouiller la bouche à l'aveugle",
-   "Compressions thoraciques d'emblée"
+   "5 compressions abdominales puis allonger et faire 2 insufflations",
+   "Faire tousser puis allonger et commencer 30 compressions",
+   "5 claques dans le dos puis allonger et faire 2 insufflations"
   ],
   "a": 0,
   "e": "Alterner jusqu'à désobstruction ou perte de conscience."
@@ -3396,9 +3396,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle de la PEEP ?",
   "opts": [
    "Maintenir les alvéoles ouvertes en fin d'expiration",
-   "Augmenter la fréquence respiratoire",
-   "Diminuer la FiO2",
-   "Supprimer le trigger"
+   "Augmenter le volume courant à chaque inspiration",
+   "Augmenter la FiO2 délivrée en fin d'expiration",
+   "Déclencher l'inspiration quand le patient fait un effort"
   ],
   "a": 0,
   "e": "Recrutement alvéolaire."
@@ -3586,7 +3586,6 @@ window.PATHOIII_BANK = [
   "e": "VNI = patient conscient, coopérant, voies aériennes protégées. Contre-indications : coma, vomissements, arrêt cardiaque, pneumothorax non drainé."
  }
 ];
-
 window.QCPATHOIII_BANK = [
  {
   "q": "Un homme de 58 ans, diabétique, fumeur et avec un LDL élevé, présente une douleur thoracique depuis 30 minutes avec des sueurs. L'ECG montre un sus-décalage du segment ST en DII, DIII et aVF.  a) Quel territoire est atteint et quelle artère est en cause ?  b) Quel est ton diagnostic et quel marqueur sanguin le confirme ? Pourquoi son diabète est-il un piège ?  c) Cite trois facteurs de risque modifiables chez lui et donne un conseil de prévention pour chacun.",
