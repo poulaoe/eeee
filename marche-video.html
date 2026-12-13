@@ -59,24 +59,41 @@ button:disabled{opacity:.35;cursor:default}
 body.setup .prow,body.setup .play-only,body.setup #pills,body.setup .card,body.setup #fin,body.setup #res,body.setup #examinfo{display:none!important}
 body:not(.setup) .setup-only{display:none!important}
 .bigstart{font-size:18px;min-height:56px;background:#27ae60;border-color:#27ae60;color:#fff}.bigstart.exambtn{background:#c0392b;border-color:#e74c3c}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:22px 20px;margin:6px 0 14px;background:radial-gradient(circle at 85% 20%,rgba(127,196,255,.35),transparent 45%),linear-gradient(135deg,#1f4f8f,#16213e 70%);border:1px solid #2f5d99}
+.hero h2{margin:0;font-size:28px;line-height:1.15}.hero p{margin:6px 0 12px;color:#c9d8ee;font-size:15px}
+.hero .big{position:absolute;right:16px;top:8px;font-size:76px;opacity:.22;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+body.setup h1,body.setup .sub{display:none}
+.setcard{background:#16213e;border:1px solid #2d2d50;border-radius:14px;padding:12px 14px}
+.setcard .lab{font-size:13px;font-weight:800;color:#9fb0c8;text-transform:uppercase;letter-spacing:.5px;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:7px 13px;border-radius:999px;background:#0f1a33;border:1px solid #2d3d66;color:#c9d8ee;font-weight:700;font-size:14px}
+.seg button.on{background:linear-gradient(135deg,#3498db,#5dade2);border-color:#7fc4ff;color:#fff;box-shadow:0 2px 10px rgba(52,152,219,.4)}
+.pgrid.nice{grid-template-columns:1fr 1fr}@media(max-width:640px){.pgrid.nice{grid-template-columns:1fr}}
+.bigstart{display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px;border-radius:16px;min-height:84px;border:0;transition:transform .12s}
+.bigstart:hover{transform:translateY(-2px)}
+.bigstart b{font-size:20px}.bigstart small{font-weight:600;font-size:13px;opacity:.92}
+#startTrain{background:linear-gradient(135deg,#1e9e57,#2ecc71);box-shadow:0 6px 20px rgba(46,204,113,.3)}
+#startExam{background:linear-gradient(135deg,#b03a2e,#e74c3c);box-shadow:0 6px 20px rgba(231,76,60,.3)}
 </style><link rel="stylesheet" href="theme.css">
 </head><body class="setup"><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
 <h1>🎥 Marche patho en vidéo</h1>
 <p class="sub">Un patient à la fois · vidéo sans son · vrais patients (Mission Gait).</p>
+<div class="hero setup-only"><span class="big">🚶</span><h2>🎥 Marche patho en vidéo</h2><p>Regarde un vrai patient marcher, sans son, et réponds aux QCU comme le jour de l'examen.</p><div class="chips"><span class="chip" id="hpat">🎬 – patients</span><span class="chip" id="hq">📝 – questions</span><span class="chip">⏱️ Examen 20 QCU</span></div></div>
 <div class="panel">
  <div class="prow">
   <div class="clock"><span class="tm" id="tm">00:00</span><button id="go" class="gobtn">▶ Start</button></div>
   <div class="prog"><div class="progtxt" id="cnt">0 / 0 répondues</div><div class="progbar"><div id="progfill"></div></div></div>
  </div>
- <div class="pgrid setup-only">
+ <div class="pgrid nice setup-only">
   <label class="fld"><span>🎬 Vidéos</span><select id="set"><option value="prof" selected>Comme la prof</option><option value="all">Toutes</option></select></label>
   <label class="fld"><span>📝 Questions</span><select id="nb"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option value="999">Toutes</option></select></label>
   <label class="fld"><span>🧮 Barème</span><select id="bar"><option value="simple" selected>Simple (+1 / 0)</option><option value="bac">Bac (+0,25 / −0,083)</option><option value="custom">Personnalisé</option></select></label>
   <label class="fld"><span>🔢 Propositions</span><select id="nbo"><option value="0" selected>Toutes</option><option value="3">3 propositions</option><option value="2">2 propositions</option></select></label>
   <div class="fld" id="custbox" style="display:none"><span>Points</span><div class="cust">+<input id="cg" type="number" step="0.01" value="1"> −<input id="cb" type="number" step="0.01" value="0.33"></div></div>
  </div>
- <div class="pact setup-only"><button id="startTrain" class="bigstart">▶ Commencer l'entraînement</button><button id="startExam" class="bigstart exambtn">⏱️ Commencer le mode examen</button></div>
+ <div class="pact setup-only"><button id="startTrain" class="bigstart"><b>▶ Entraînement</b><small>À ton rythme, sans chrono imposé</small></button><button id="startExam" class="bigstart exambtn"><b>⏱️ Mode examen</b><small>20 QCU · 40 min · comme le partiel</small></button></div>
  <div class="pact play-only"><button id="toSetup">⚙️ Changer les réglages</button><button id="re">↺ Nouveau tirage</button><button id="exam" class="exambtn" style="display:none">⏱️ Mode examen</button></div>
  <details class="info setup-only"><summary>ℹ️ C'est quoi « Comme la prof » ?</summary>Hémiplégies, prothèses de genou et vidéos montrées dans son cours : les plus proches de l'examen. La vidéo reste en haut pendant les questions du patient et s'arrête quand tu passes au suivant.</details>
 </div>
@@ -201,4 +218,21 @@ $('toSetup').onclick=()=>{if(run)$('go').click();yt('pauseVideo');document.body.
 draw();
 }
 </script><script>(function(){var c=document.getElementById('cnt'),f=document.getElementById('progfill');function u(){var m=(c.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);f.style.width=m&&+m[2]?(100*m[1]/m[2])+'%':'0'}new MutationObserver(u).observe(c,{childList:true,characterData:true,subtree:true});u()})();</script>
+<script>
+(function(){
+  try{const B=window.MARCHE_VIDEO_BANK||[];document.getElementById('hpat').textContent='🎬 '+B.length+' patients';document.getElementById('hq').textContent='📝 '+B.reduce((a,s)=>a+s.questions.length,0)+' questions';}catch(_){}
+  const SHORT={nbo:{'0':'Toutes','3':'3','2':'2'},bar:{simple:'Simple +1/0',bac:'Bac +0,25/−0,083',custom:'Perso'},set:{prof:'Comme la prof',all:'Toutes'},nb:{'999':'Toutes'}};
+  document.querySelectorAll('.pgrid.nice label.fld').forEach(function(lab){
+    const sel=lab.querySelector('select');if(!sel)return;
+    const card=document.createElement('div');card.className='setcard';
+    card.innerHTML='<div class="lab">'+lab.querySelector('span').textContent+'</div>';
+    const seg=document.createElement('div');seg.className='seg';
+    [...sel.options].forEach(function(o){const b=document.createElement('button');b.type='button';b.dataset.v=o.value;b.textContent=(SHORT[sel.id]||{})[o.value]||o.textContent;
+      b.onclick=function(){sel.value=o.value;sel.dispatchEvent(new Event('change'));paint()};seg.appendChild(b)});
+    function paint(){seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===sel.value)})}
+    sel.addEventListener('change',paint);paint();
+    card.appendChild(seg);lab.style.display='none';lab.parentNode.insertBefore(card,lab);card.appendChild(lab);
+  });
+})();
+</script>
 </body></html>
