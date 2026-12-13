@@ -330,9 +330,9 @@ window.PATHOIII_BANK = [
   "q": "Que se passe-t-il sur le plan circulatoire lors d'une manœuvre de Valsalva ?",
   "opts": [
    "Le retour veineux diminue puis la pression remonte brutalement",
-   "Le retour veineux augmente durablement",
-   "La fréquence cardiaque reste stable",
-   "La postcharge diminue"
+   "Le retour veineux augmente puis la pression chute brutalement",
+   "La précharge augmente puis la fréquence cardiaque baisse durablement",
+   "La postcharge baisse puis le débit cardiaque remonte brutalement"
   ],
   "a": 0,
   "e": "Augmentation de pression thoracique, puis baisse du retour veineux, puis rebond tensionnel."
@@ -806,9 +806,9 @@ window.PATHOIII_BANK = [
   "q": "Que permet surtout l'ergométrie avec analyse des gaz expirés ?",
   "opts": [
    "De distinguer une limitation cardiaque d'une limitation respiratoire",
-   "De visualiser les coronaires",
-   "De mesurer la FEVG au repos",
-   "De dépister une valvulopathie"
+   "De distinguer une ischémie d'une nécrose du myocarde",
+   "De mesurer la pression dans l'artère pulmonaire à l'effort",
+   "De localiser l'artère coronaire responsable de l'angor"
   ],
   "a": 0,
   "e": "On mesure VO2, seuils ventilatoires, réserve cardiaque et ventilatoire."
@@ -820,9 +820,9 @@ window.PATHOIII_BANK = [
   "q": "À quoi sert la scintigraphie myocardique ?",
   "opts": [
    "Distinguer un myocarde perfusé, ischémique ou nécrosé",
-   "Mesurer l'intervalle PR",
-   "Visualiser les valves",
-   "Enregistrer le rythme sur 24 h"
+   "Mesurer la fraction d'éjection et la taille des cavités",
+   "Enregistrer les troubles du rythme pendant l'effort",
+   "Visualiser directement les sténoses des artères coronaires"
   ],
   "a": 0,
   "e": "Imagerie de la perfusion du muscle cardiaque."
@@ -876,9 +876,9 @@ window.PATHOIII_BANK = [
   "q": "Une onde Q de nécrose :",
   "opts": [
    "Apparaît quelques heures après le début de l'infarctus et persiste souvent définitivement",
-   "Apparaît dans les premières minutes et disparaît en 24 h",
-   "Se voit seulement dans les infarctus sans sus-décalage ST",
-   "Signe une ischémie réversible sans nécrose"
+   "Apparaît dans les premières minutes de l'infarctus et disparaît en quelques jours",
+   "Apparaît quelques jours après l'infarctus et disparaît à la cicatrisation",
+   "Apparaît quelques heures après une ischémie et disparaît après revascularisation"
   ],
   "a": 0,
   "e": "Chronologie STEMI : onde T ample → sus-ST → onde Q (nécrose, heures) qui reste souvent = cicatrice. Elle permet de dater un infarctus ancien."
@@ -1184,9 +1184,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle des monocytes dans la formation de l'athérome ?",
   "opts": [
    "Ils entrent dans l'intima et deviennent des macrophages qui captent le LDL oxydé",
-   "Ils forment directement la chape fibreuse",
-   "Ils oxydent le HDL dans le sang",
-   "Ils calcifient la média"
+   "Ils entrent dans l'intima et deviennent des cellules musculaires lisses qui forment la chape",
+   "Ils restent dans le sang et oxydent le LDL avant son entrée dans l'intima",
+   "Ils migrent dans la média et y déposent du calcium qui rigidifie l'artère"
   ],
   "a": 0,
   "e": "Endothélium lésé → LDL entre et s'oxyde → monocytes attirés → macrophages → avalent le LDL oxydé → cellules spumeuses → strie lipidique."
@@ -1240,9 +1240,9 @@ window.PATHOIII_BANK = [
   "q": "Quel élément distingue l'infarctus de l'angor stable ?",
   "opts": [
    "Douleur prolongée qui ne cède ni au repos ni à la trinitrine",
-   "Douleur déclenchée par l'effort",
-   "Douleur rétrosternale constrictive",
-   "Irradiation possible au bras gauche"
+   "Douleur rétrosternale constrictive irradiant au bras gauche",
+   "Douleur déclenchée par l'effort qui cède en quelques minutes",
+   "Douleur thoracique accompagnée d'un essoufflement à l'effort"
   ],
   "a": 0,
   "e": "L'angor stable cède au repos ou à la trinitrine en quelques minutes."
@@ -1352,9 +1352,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle situation justifie l'appel immédiat du 112 ?",
   "opts": [
    "Douleur thoracique de plus de 20 min avec sueurs",
-   "Palpitations brèves isolées",
-   "Œdèmes des chevilles le soir",
-   "Douleur reproduite à la palpation"
+   "Douleur thoracique de quelques secondes reproduite à la palpation",
+   "Palpitations brèves sans malaise qui cèdent spontanément",
+   "Œdèmes des chevilles apparus le soir après une longue journée"
   ],
   "a": 0,
   "e": "Suspicion de syndrome coronarien aigu."
@@ -1422,9 +1422,9 @@ window.PATHOIII_BANK = [
   "q": "Parmi ces syncopes, laquelle est la plus inquiétante ?",
   "opts": [
    "Brutale, sans prodromes, à l'effort",
-   "Précédée de nausées et de chaleur",
-   "Après un lever brusque chez un patient déshydraté",
-   "Lors d'une prise de sang"
+   "Brutale, après un lever rapide, chez un patient sous diurétique",
+   "Progressive, précédée de nausées, de chaleur et de sueurs",
+   "Brutale, au cours d'une prise de sang, avec bradycardie"
   ],
   "a": 0,
   "e": "Syncope d'effort brutale = cause cardiaque possible."
@@ -1562,9 +1562,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le principal objectif de la phase II de réadaptation cardiaque ?",
   "opts": [
    "Améliorer la capacité d'effort par un réentraînement progressif et surveillé",
-   "Maintenir le patient au lit pour cicatriser la nécrose",
-   "Atteindre la FC maximale théorique dès la 1re semaine",
-   "Remplacer le traitement médicamenteux"
+   "Maintenir un repos strict au lit le temps que la nécrose cicatrise",
+   "Atteindre la FC maximale théorique dès la première semaine de séances",
+   "Remplacer progressivement le traitement médicamenteux par l'exercice"
   ],
   "a": 0,
   "e": "Phase I = hospitalisation (mobilisation précoce), phase II = centre/réadaptation (réentraînement surveillé, éducation, FDR), phase III = maintien à vie."
@@ -1786,9 +1786,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le traitement initial d'un œdème aigu pulmonaire cardiogénique ?",
   "opts": [
    "Diurétique de l'anse, dérivés nitrés, O2",
-   "Bêtabloquant à forte dose",
-   "Remplissage vasculaire rapide",
-   "Digoxine seule"
+   "Bêtabloquant, remplissage vasculaire, O2",
+   "Digoxine, remplissage vasculaire, décubitus strict",
+   "Bêtabloquant, dérivés nitrés, décubitus strict"
   ],
   "a": 0,
   "e": "Furosémide, nitrés, O2 ± VNI, ± dobutamine si choc."
@@ -1856,9 +1856,9 @@ window.PATHOIII_BANK = [
   "q": "Chez l'insuffisant cardiaque, pourquoi l'orthopnée apparaît-elle en position allongée ?",
   "opts": [
    "Le retour veineux augmente et surcharge la circulation pulmonaire",
-   "La postcharge baisse et le débit chute",
-   "Le diaphragme est paralysé en décubitus",
-   "La FC baisse fortement la nuit"
+   "Le retour veineux diminue et le débit cardiaque chute",
+   "La postcharge augmente et surcharge le ventricule droit",
+   "La FC augmente la nuit et raccourcit la diastole"
   ],
   "a": 0,
   "e": "Allongé → retour veineux ↑ → le VG défaillant ne suit pas → pression ↑ dans les poumons → dyspnée. Assis = soulagé."
@@ -1884,9 +1884,9 @@ window.PATHOIII_BANK = [
   "q": "Dans l'insuffisance cardiaque gauche, les crépitants aux bases traduisent :",
   "opts": [
    "Un œdème alvéolaire par hausse de la pression capillaire pulmonaire",
-   "Une infection bronchique associée",
-   "Un épanchement péricardique",
-   "Une bronchoconstriction réflexe"
+   "Une bronchoconstriction réflexe liée à la congestion veineuse",
+   "Un épanchement pleural lié à la hausse de la pression veineuse",
+   "Une infection bronchique favorisée par la stase pulmonaire"
   ],
   "a": 0,
   "e": "VG défaillant → pression ↑ dans OG → veines et capillaires pulmonaires → le liquide passe dans les alvéoles = crépitants (OAP si massif)."
@@ -2164,9 +2164,9 @@ window.PATHOIII_BANK = [
   "q": "Quelle précaution prends-tu en kiné chez un patient sous AVK après une valve mécanique ?",
   "opts": [
    "Éviter les manœuvres traumatisantes et surveiller les hématomes",
-   "Masser fort pour prévenir les thromboses",
-   "Arrêter l'AVK la veille des séances",
-   "Contre-indiquer toute mobilisation active"
+   "Éviter l'exercice actif et privilégier les massages appuyés",
+   "Arrêter les mobilisations si l'INR est dans la cible thérapeutique",
+   "Contre-indiquer toute mobilisation active pendant le traitement"
   ],
   "a": 0,
   "e": "Risque hémorragique."
@@ -2262,9 +2262,9 @@ window.PATHOIII_BANK = [
   "q": "Pourquoi le rétrécissement mitral peut-il donner un œdème pulmonaire ?",
   "opts": [
    "La pression monte dans l'oreillette gauche puis dans les veines pulmonaires",
-   "Le VG se dilate et ne se contracte plus",
-   "Le sang reflue de l'aorte vers le VG",
-   "Le VD éjecte moins de sang dans les poumons"
+   "La pression monte dans le ventricule gauche puis dans l'aorte",
+   "La pression baisse dans l'oreillette gauche et le VD se dilate",
+   "Le sang reflue du ventricule gauche vers l'oreillette gauche"
   ],
   "a": 0,
   "e": "RM = obstacle OG → VG. Le sang s'accumule en amont : OG dilatée (→ FA) puis poumons (dyspnée, OAP). Le VG, lui, est protégé."
@@ -2486,9 +2486,9 @@ window.PATHOIII_BANK = [
   "q": "Une extrasystole ventriculaire se reconnaît à :",
   "opts": [
    "Un QRS large prématuré, sans onde P avant, suivi d'une pause",
-   "Un QRS fin prématuré précédé d'une onde P différente",
-   "Un PR qui s'allonge progressivement",
-   "Une onde P non suivie de QRS"
+   "Un QRS fin prématuré, précédé d'une onde P différente, sans pause",
+   "Un QRS large qui arrive en retard, après une onde P normale",
+   "Un QRS fin prématuré, sans onde P avant, suivi d'une pause"
   ],
   "a": 0,
   "e": "ESV = QRS LARGE (naît dans le ventricule), pas de P, pause compensatoire. ESA = P prématurée + QRS fin."
@@ -3060,8 +3060,8 @@ window.PATHOIII_BANK = [
   "q": "Signes évocateurs d'une intoxication à la digoxine :",
   "opts": [
    "Nausées, troubles de la vision des couleurs, bradycardie",
-   "Toux sèche, angio-œdème",
-   "Œdèmes des chevilles, flush",
+   "Toux sèche, angio-œdème, hypotension",
+   "Œdèmes des chevilles, flush, céphalées",
    "Hypertension, tachycardie, sueurs"
   ],
   "a": 0,
@@ -3088,9 +3088,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le mécanisme d'action des dérivés nitrés (trinitrine) ?",
   "opts": [
    "Vasodilatation surtout veineuse qui baisse la précharge",
-   "Augmentation de la contractilité",
-   "Blocage des récepteurs β1",
-   "Inhibition de l'agrégation plaquettaire"
+   "Vasodilatation surtout artérielle qui baisse la postcharge",
+   "Vasoconstriction veineuse qui augmente le retour veineux",
+   "Ralentissement de la FC qui baisse la consommation d'O2"
   ],
   "a": 0,
   "e": "Trinitrine = veinodilatateur → précharge ↓ → besoin en O2 ↓ (+ dilatation coronaire). Risque : hypotension, céphalées."
@@ -3228,9 +3228,9 @@ window.PATHOIII_BANK = [
   "q": "Le DEA arrive pendant la RCP. Que fais-tu ?",
   "opts": [
    "On l'allume et on suit ses instructions en limitant les pauses",
-   "On termine 5 cycles de RCP avant de le poser",
-   "On le pose seulement si le patient respire",
-   "On arrête la RCP pour lire la notice"
+   "On termine d'abord 5 cycles de RCP avant de poser les électrodes",
+   "On le pose seulement si la victime ne respire plus du tout",
+   "On arrête la RCP le temps de lire la notice et de l'allumer"
   ],
   "a": 0,
   "e": "Pauses courtes."
@@ -3256,9 +3256,9 @@ window.PATHOIII_BANK = [
   "q": "Que fais-tu devant un adulte conscient avec une obstruction sévère des voies aériennes ?",
   "opts": [
    "5 claques dans le dos puis 5 compressions abdominales",
-   "Allonger et faire des insufflations",
-   "Fouiller la bouche à l'aveugle",
-   "Compressions thoraciques d'emblée"
+   "5 compressions abdominales puis allonger et faire 2 insufflations",
+   "Faire tousser puis allonger et commencer 30 compressions",
+   "5 claques dans le dos puis allonger et faire 2 insufflations"
   ],
   "a": 0,
   "e": "Alterner jusqu'à désobstruction ou perte de conscience."
@@ -3396,9 +3396,9 @@ window.PATHOIII_BANK = [
   "q": "Quel est le rôle de la PEEP ?",
   "opts": [
    "Maintenir les alvéoles ouvertes en fin d'expiration",
-   "Augmenter la fréquence respiratoire",
-   "Diminuer la FiO2",
-   "Supprimer le trigger"
+   "Augmenter le volume courant à chaque inspiration",
+   "Augmenter la FiO2 délivrée en fin d'expiration",
+   "Déclencher l'inspiration quand le patient fait un effort"
   ],
   "a": 0,
   "e": "Recrutement alvéolaire."
@@ -3586,77 +3586,90 @@ window.PATHOIII_BANK = [
   "e": "VNI = patient conscient, coopérant, voies aériennes protégées. Contre-indications : coma, vomissements, arrêt cardiaque, pneumothorax non drainé."
  }
 ];
-
 window.QCPATHOIII_BANK = [
  {
   "q": "Un homme de 58 ans, diabétique, fumeur et avec un LDL élevé, présente une douleur thoracique depuis 30 minutes avec des sueurs. L'ECG montre un sus-décalage du segment ST en DII, DIII et aVF.  a) Quel territoire est atteint et quelle artère est en cause ?  b) Quel est ton diagnostic et quel marqueur sanguin le confirme ? Pourquoi son diabète est-il un piège ?  c) Cite trois facteurs de risque modifiables chez lui et donne un conseil de prévention pour chacun.",
   "r": "a) Inférieur, coronaire droite. b) Infarctus avec sus-ST (STEMI) ; troponine. Diabète = neuropathie, puis infarctus parfois silencieux / douleur atypique. c) Tabac (arrêt), LDL (alimentation, statine, activité), diabète (équilibre glycémique), + activité physique régulière, poids, HTA à contrôler.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "sca"
  },
  {
   "q": "Une femme de 75 ans, aux antécédents de valvulopathie, est essoufflée la nuit et quand elle s'allonge, et ses chevilles sont gonflées.  a) Quelle est la cause n°1 de l'insuffisance cardiaque et quelle différence fais-tu entre insuffisance cardiaque gauche et droite ?  b) Donne deux signes d'insuffisance cardiaque gauche et deux signes d'insuffisance cardiaque droite.  c) Quel est le rôle du kiné ? Cite trois éléments que tu surveilles ou adaptes en séance.",
   "r": "a) Cardiopathie ischémique. Gauche, puis poumons ; droite, puis corps. b) G : dyspnée, orthopnée, DPN, crépitants. D : jugulaires, hépatomégalie, œdèmes MI, prise de poids. c) Borg / dyspnée (NYHA), poids quotidien (+2 kg en 2-3 j = alerte), TA et lever lent (hypotension orthostatique), pas de Valsalva ni d'isométrie, effort progressif.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "ic"
  },
  {
   "q": "En salle de rééducation, un patient s'effondre. Il ne répond pas et fait des gasps.  a) Comment interprètes-tu ces gasps ? Tes 3 premières actions :  b) Paramètres des compressions (fréquence, profondeur, rapport) :  c) Le DEA analyse : quels rythmes il choque, et que fais-tu juste après le choc ?",
   "r": "a) Gasps = arrêt cardiaque (pas une respiration normale). Sécurité / stimuler, appeler 112 + demander DEA, commencer la RCP (≤ 10 s pour évaluer). b) 100-120/min, 5-6 cm, réexpansion complète, 30 : 2, relais toutes les 2 min. c) FV et TV sans pouls. On reprend la RCP immédiatement après le choc.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "rcp"
  },
  {
   "q": "Un patient BPCO en exacerbation a un pH à 7,32 et une PaCO2 élevée.  a) Quels paramètres agissent sur le CO2 et lesquels agissent sur l'oxygénation ?  b) Quelle ventilation proposes-tu en première intention, et que fait-on si elle échoue ?  c) Définis l'IPAP, l'EPAP et la pression de soutien.",
   "r": "a) CO2 : VT et FR (ventilation minute = VT × FR). Oxygénation : FiO2 et PEEP. b) VNI (acidose respiratoire modérée pH > 7,30, BPCO = indication acceptée). Échec, puis VM invasive (IOT). c) IPAP = pression inspiratoire (l'assistance). EPAP = pression expiratoire (↑ CRF, ↓ hypoxémie, ≈ PEEP). Pression de soutien = IPAP − EPAP.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "ventil"
  },
  {
   "q": "Un homme de 72 ans présente un souffle systolique au foyer aortique et a fait une syncope en montant les escaliers.  a) Quelle valvulopathie est probable et quelle est sa triade clinique ?  b) Quelles en sont les causes chez le sujet âgé et chez le sujet jeune, et quel est le lien avec le RAA ?  c) Il reçoit une valve mécanique. Quel traitement prend-il, comment est-il surveillé et quelles précautions prends-tu en kiné (deux) ?",
   "r": "a) Rétrécissement aortique serré : angor, syncope d'effort, dyspnée. b) > 65 ans : dégénérative (calcification). Jeune : bicuspidie. RAA : angine strepto A, puis valvulopathie rhumatismale (surtout mitrale, aussi aortique). c) AVK à vie, INR ; attention hématomes (pas de massages appuyés, mobilisations douces), surveiller signes d'endocardite (fièvre), effort progressif, Borg.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "valve"
  },
  {
   "q": "Une femme de 64 ans a fait un infarctus antérieur il y a trois semaines, traité par stent. Elle est sous bêtabloquant et en réadaptation.  a) Dans quelles dérivations voyait-on l'infarctus et quelle artère était en cause ?  b) Comment doses-tu l'effort chez elle ? Justifie ta réponse.  c) Cite quatre signes qui te font arrêter la séance, puis décris ta conduite si elle perd connaissance et n'a plus de pouls.",
   "r": "a) V1-V4 (antérieur), IVA. b) Échelle de Borg + dyspnée (parler possible), car le bêtabloquant empêche la FC de monter. c) Douleur thoracique, dyspnée disproportionnée, malaise / vertige, chute de TA à l'effort, arythmie / palpitations, pâleur, sueurs. Sans pouls : 112 + DEA, RCP 30 : 2, 100-120/min, 5-6 cm, choc si FV/TV sans pouls puis reprise immédiate.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "readapt"
  },
  {
   "q": "Femme 55 ans, douleur thoracique au repos qui dure, ECG : sus-décalage en V1 à V4.  a) Territoire, artère, et pourquoi c'est grave :  b) 3 autres causes de douleur thoracique à éliminer (DD) avec leur caractéristique :  c) Quel examen montre les coronaires et permet de les déboucher ?",
   "r": "a) Antérieur (+ septum), IVA : grande partie du VG, puis risque d'IC, d'arythmie. b) Péricardique (penché en avant, sus-ST diffus), aortique (dos, déchirante), pleurale (inspiration, latérale), mécanique (palpation), œsophagienne (spasme, nitrés). c) Coronarographie + angioplastie / stent.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "sca"
  },
  {
   "q": "Retour veineux et signes d'alerte.  a) Quels sont les trois mécanismes du retour veineux ?  b) Quels sont les signes d'une thrombose veineuse profonde et que fais-tu si tu les observes ?  c) Quels sont les signes d'une embolie pulmonaire ?",
   "r": "a) Vis a tergo (pression résiduelle), vis a fronte (respiration), pompe musculaire (mollet). b) Mollet douloureux, œdème unilatéral, chaleur, rougeur, puis arrêt, pas de manipulation, avis médical. c) Dyspnée brutale, douleur thoracique, tachycardie, malaise, toux / hémoptysie, puis urgence.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "veineux"
  },
  {
   "q": "Électrophysiologie et ECG.  a) Pour les phases 0, 2 et 3 du potentiel d'action ventriculaire, indique le mouvement ionique responsable et ce qui lui correspond sur l'ECG.  b) Quels sont les différents automatismes cardiaques et à quelle fréquence bat chacun (nœud sinusal, nœud auriculo-ventriculaire, Purkinje) ?  c) Quelles sont les indications du Holter ECG et de la MAPA ?",
   "r": "a) 0 : Na+ entre, dépolarisation (QRS). 2 : plateau Ca2+ (contraction, segment ST). 3 : K+ sort, repolarisation (onde T). b) Sinusal 60-100, AV 40-60, His 40-60, Purkinje 25-40. c) Holter : arythmies intermittentes (palpitations, syncope), relier symptôme et rythme. MAPA : PA sur 24 h (HTA).",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "ecg"
  },
  {
   "q": "Un patient est intubé en réanimation.  a) La ventilation mécanique est-elle un traitement ou un soutien ? Quel est son objectif principal ?  b) Cite deux paramètres qui agissent sur le CO2 et deux qui agissent sur l'oxygénation.  c) Compare le mode contrôlé et le mode spontané (aide inspiratoire) en donnant un avantage et un inconvénient de chacun.",
   "r": "a) Soutien, pas un traitement : garder en vie le temps de traiter la cause. Objectif : échange gazeux adéquat (SpO2 88-95 %). b) CO2 : VT, FR. O2 : FiO2, PEEP. c) Contrôlé (VCV) : VT fixe / pression haute, patient passif. PSV : confortable / n'assure pas le VT.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "ventil"
  },
  {
   "q": "Valvulopathies.  a) Définis une sténose et une insuffisance valvulaire.  b) Cite deux valvulopathies qui donnent un souffle systolique et deux qui donnent un souffle diastolique.  c) Explique le mécanisme du RAA et cite la valvulopathie qu'il donne typiquement chez l'adulte.",
   "r": "a) Sténose = s'ouvre mal (obstacle). Insuffisance = se ferme mal (fuite). b) Systolique : RA, insuffisance mitrale (et RP, IT). Diastolique : RM (+ claquement d'ouverture), insuffisance aortique. c) Angine strepto A, puis 2-4 sem, puis anticorps qui attaquent le cœur (cardite), puis adulte : RM surtout (80 % des RM).",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "valve"
  },
  {
   "q": "Un patient insuffisant cardiaque stable est en réadaptation. Il est sous bêtabloquant, diurétique et IECA.  a) Définis les termes inotrope et chronotrope, et donne un exemple de médicament inotrope.  b) Quelles précautions prends-tu en kiné du fait de son traitement (trois) ?  c) Quels signes de décompensation te font arrêter la séance et prévenir le médecin (trois) ?",
   "r": "a) Inotrope = force de contraction (dobutamine). Chronotrope = fréquence. b) Borg (FC monte mal), lever lent + TA (hypotension orthostatique), pas de Valsalva / isométrie, surveiller le poids. c) +2 kg en 2-3 j, dyspnée qui augmente / orthopnée, œdèmes, crépitants, fatigue inhabituelle, SpO2 qui baisse.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "ic"
  },
  {
   "q": "Un homme de 66 ans, hypertendu, sédentaire et avec un LDL élevé, a depuis deux mois une douleur à l'effort qui cède au repos. Ce matin, il a une douleur au repos depuis 40 minutes.  a) Quelle pathologie avait-il depuis deux mois et que se passe-t-il ce matin ? Explique le mécanisme au niveau de la plaque.  b) Comment distingues-tu un angor instable, un infarctus sans sus-décalage ST et un infarctus avec sus-décalage ST ?  c) Après la pose d'un stent, il part en réadaptation. Quels paramètres surveilles-tu (trois) et quels conseils de prévention lui donnes-tu (trois) ?",
   "r": "a) Angor stable (plaque stable). Ce matin : SCA par rupture d'une plaque instable, puis thrombose. b) STEMI = sus-ST ; NSTEMI = pas de sus-ST, troponine ↑ ; angor instable = pas de sus-ST, troponine normale. c) FC, TA, SpO2, Borg / dyspnée, douleur. Prévention : activité physique régulière, arrêt tabac, alimentation (LDL), contrôle TA, poids, diabète.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "sca"
  },
  {
   "q": "Un patient intubé en réanimation fait un arrêt cardiaque.  a) Quels sont la fréquence et la profondeur des compressions, et comment ventile-t-on un patient qui a une voie aérienne avancée ?  b) Quels sont les rythmes choquables et non choquables, et quelle est la conduite pour chacun ?  c) Cite deux erreurs fréquentes pendant la RCP.",
   "r": "a) 100-120 /min, 5-6 cm, réexpansion complète ; compressions continues + 1 ventilation toutes les 6 s. b) FV, TV sans pouls, puis choc puis RCP immédiate. Asystolie, AESP, puis RCP + chercher la cause. c) Hyperventilation, compressions trop lentes / superficielles, interruptions longues, mains mal placées.",
-  "kind": "grande"
+  "kind": "grande",
+  "th": "rcp"
  },
  {
   "kind": "courte",
@@ -4003,42 +4016,50 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "grande",
   "q": "Un patient de 62 ans est en réadaptation dix jours après un infarctus.  a) Quels paramètres surveilles-tu pendant la séance (quatre) ?  b) Quels signes te font arrêter l'effort (deux) ?",
-  "r": "Surveillance : FC, TA, SpO2, dyspnée / Borg (aussi : douleur thoracique, ECG si télémétrie). Arrêt : douleur thoracique, dyspnée disproportionnée, chute de TA à l'effort, malaise / vertige, arythmie, pâleur ou sueurs."
+  "r": "Surveillance : FC, TA, SpO2, dyspnée / Borg (aussi : douleur thoracique, ECG si télémétrie). Arrêt : douleur thoracique, dyspnée disproportionnée, chute de TA à l'effort, malaise / vertige, arythmie, pâleur ou sueurs.",
+  "th": "readapt"
  },
  {
   "kind": "grande",
   "q": "Insuffisance cardiaque gauche et droite.  a) Dans l'insuffisance cardiaque gauche, vers où le sang reflue-t-il ?  b) Donne deux signes d'insuffisance cardiaque gauche.  c) Dans l'insuffisance cardiaque droite, vers où le sang reflue-t-il ?  d) Donne deux signes d'insuffisance cardiaque droite.",
-  "r": "IC gauche, puis les poumons : dyspnée, orthopnée, crépitants aux bases (toux, œdème pulmonaire). IC droite, puis le corps (circulation veineuse) : œdèmes des MI, turgescence jugulaire, hépatomégalie, prise de poids."
+  "r": "IC gauche, puis les poumons : dyspnée, orthopnée, crépitants aux bases (toux, œdème pulmonaire). IC droite, puis le corps (circulation veineuse) : œdèmes des MI, turgescence jugulaire, hépatomégalie, prise de poids.",
+  "th": "ic"
  },
  {
   "kind": "grande",
   "q": "Un homme de 64 ans, hypertendu et fumeur, est en réadaptation cardiaque trois semaines après un infarctus antérieur.  a) Quelle artère est probablement atteinte et dans quelles dérivations ECG voyait-on l'infarctus ?  b) Quels paramètres surveilles-tu en séance (quatre) ?  c) Il est sous bêtabloquant. Comment doses-tu l'effort ? Justifie ta réponse.  d) Quels conseils de prévention secondaire lui donnes-tu (deux) ?",
-  "r": "a) IVA ; V1-V4. b) FC, TA, SpO2, Borg/dyspnée (+ douleur, ECG si télémétrie). c) Échelle de Borg + signes cliniques (la FC est freinée). d) Arrêt du tabac, contrôle de la TA, activité physique régulière, alimentation/LDL, observance du traitement."
+  "r": "a) IVA ; V1-V4. b) FC, TA, SpO2, Borg/dyspnée (+ douleur, ECG si télémétrie). c) Échelle de Borg + signes cliniques (la FC est freinée). d) Arrêt du tabac, contrôle de la TA, activité physique régulière, alimentation/LDL, observance du traitement.",
+  "th": "readapt"
  },
  {
   "kind": "grande",
   "q": "Une femme de 68 ans, qui a eu une angine mal soignée dans l'enfance, est essoufflée à l'effort. On entend un souffle systolique au foyer mitral qui irradie vers l'aisselle.  a) De quelle valvulopathie s'agit-il ?  b) Quel est le lien avec son angine d'enfance ?  c) On lui pose une valve mécanique. Quel traitement prend-elle à vie et quelle surveillance biologique faut-il ?  d) Quelle précaution prends-tu en kiné du fait de ce traitement ?",
-  "r": "a) Insuffisance mitrale. b) RAA après angine à streptocoque, puis atteinte valvulaire (surtout mitrale). c) Anticoagulant AVK, surveillance de l'INR. d) Risque hémorragique : pas de massage appuyé, prévention des chutes, surveiller hématomes."
+  "r": "a) Insuffisance mitrale. b) RAA après angine à streptocoque, puis atteinte valvulaire (surtout mitrale). c) Anticoagulant AVK, surveillance de l'INR. d) Risque hémorragique : pas de massage appuyé, prévention des chutes, surveiller hématomes.",
+  "th": "valve"
  },
  {
   "kind": "grande",
   "q": "Un patient de 75 ans hospitalisé présente une dyspnée, une orthopnée, des crépitants aux bases, des œdèmes des chevilles et des jugulaires turgescentes.  a) Quels signes viennent du cœur gauche et lesquels viennent du cœur droit ?  b) Quelle est la cause la plus fréquente de l'insuffisance cardiaque ?  c) Cite deux médicaments de l'insuffisance cardiaque et un effet que tu surveilles en séance.  d) À quel stade NYHA est-il s'il est essoufflé au moindre effort ?",
-  "r": "a) Gauche : dyspnée, orthopnée, crépitants. Droite : œdèmes, jugulaires. b) Cardiopathie ischémique. c) Diurétique (furosémide), IECA, bêtabloquant, puis hypotension orthostatique, fatigue, FC freinée. d) NYHA III."
+  "r": "a) Gauche : dyspnée, orthopnée, crépitants. Droite : œdèmes, jugulaires. b) Cardiopathie ischémique. c) Diurétique (furosémide), IECA, bêtabloquant, puis hypotension orthostatique, fatigue, FC freinée. d) NYHA III.",
+  "th": "ic"
  },
  {
   "kind": "grande",
   "q": "En réanimation, un patient est intubé et ventilé après un arrêt cardiaque.  a) Pendant l'arrêt, quels étaient les deux rythmes choquables et quels sont les paramètres des compressions ?  b) Quels paramètres règle-t-on sur le respirateur (quatre) ?  c) Quel est le rôle de la PEEP ?  d) Si la SpO2 baisse, quels réglages peut-on modifier (deux) ?",
-  "r": "a) FV et TV sans pouls. 100-120/min, 5-6 cm, 30:2, relâchement complet. b) Volume courant, fréquence, FiO2, PEEP. c) Garder les alvéoles ouvertes en fin d'expiration, meilleure oxygénation. d) Augmenter FiO2 et/ou PEEP."
+  "r": "a) FV et TV sans pouls. 100-120/min, 5-6 cm, 30:2, relâchement complet. b) Volume courant, fréquence, FiO2, PEEP. c) Garder les alvéoles ouvertes en fin d'expiration, meilleure oxygénation. d) Augmenter FiO2 et/ou PEEP.",
+  "th": "rcp"
  },
  {
   "kind": "grande",
   "q": "Une femme de 55 ans est alitée quatre jours après une chirurgie du genou. Son mollet droit est gonflé, chaud et douloureux, puis elle devient brutalement essoufflée.  a) Quelle est ta première hypothèse pour le mollet, et pour l'essoufflement ?  b) Cite la triade de Virchow et explique ce qui la concerne ici.  c) Quelle est ta conduite immédiate en séance ?  d) Cite deux moyens de prévention.",
-  "r": "a) TVP, puis embolie pulmonaire. b) Stase (alitement), lésion de paroi (chirurgie), hypercoagulabilité (post-op). c) Arrêt de la séance, patient au repos demi-assis, alerter le médecin/112, surveiller SpO2, FC, conscience. d) Lever précoce, mobilisation active des chevilles, bas de contention, anticoagulant préventif."
+  "r": "a) TVP, puis embolie pulmonaire. b) Stase (alitement), lésion de paroi (chirurgie), hypercoagulabilité (post-op). c) Arrêt de la séance, patient au repos demi-assis, alerter le médecin/112, surveiller SpO2, FC, conscience. d) Lever précoce, mobilisation active des chevilles, bas de contention, anticoagulant préventif.",
+  "th": "veineux"
  },
  {
   "kind": "grande",
   "q": "Homme 58 ans, diabétique depuis 15 ans, LDL élevé. Douleur dans le mollet à la marche qui cède à l'arrêt.  a) Quelle pathologie et quel mécanisme ?  b) 3 étapes de la formation de la plaque d'athérome :  c) Quel risque particulier son diabète entraîne-t-il en cas d'infarctus ? Explique :  d) Rôle du kiné : quel type de travail et pourquoi ?",
-  "r": "a) Artériopathie oblitérante des MI (claudication) due à l'athérome. b) LDL dans la paroi + oxydation, puis macrophages/cellules spumeuses, puis plaque avec chape fibreuse. c) Neuropathie diabétique, puis douleur atténuée ou absente. d) Marche régulière jusqu'à la douleur (réentraînement) pour développer la circulation collatérale + éducation aux facteurs de risque."
+  "r": "a) Artériopathie oblitérante des MI (claudication) due à l'athérome. b) LDL dans la paroi + oxydation, puis macrophages/cellules spumeuses, puis plaque avec chape fibreuse. c) Neuropathie diabétique, puis douleur atténuée ou absente. d) Marche régulière jusqu'à la douleur (réentraînement) pour développer la circulation collatérale + éducation aux facteurs de risque.",
+  "th": "aomi"
  },
  {
   "kind": "courte",
@@ -4115,11 +4136,85 @@ window.QCPATHOIII_BANK = [
  {
   "kind": "grande",
   "q": "M. D., 62 ans, fumeur (35 PA), diabétique de type 2, hypertendu, LDL élevé. Douleur rétrosternale constrictive depuis 40 min, irradiant à la mâchoire, avec sueurs, pas soulagée par la trinitrine. ECG : sus-décalage ST de V1 à V4.  a) Territoire touché et artère en cause :  b) Diagnostic. Donne 2 critères qui le différencient d'un angor stable, et le marqueur biologique de confirmation :  c) Décris les étapes de formation de la plaque d'athérome jusqu'à cette complication :  d) Ses facteurs de risque modifiables et 2 mesures de prévention secondaire :  e) En réadaptation, il est sous bêtabloquant : comment doses-tu l'effort ? Donne 3 critères d'arrêt :",
-  "r": "a) Antérieur (+ septum) = IVA. b) Infarctus (STEMI) : douleur > 20 min, au repos, résistante à la trinitrine (angor stable : effort, cède au repos/trinitrine en < 10 min). Confirmation : troponine. c) Lésion/dysfonction endothéliale → LDL entre dans l'intima et s'oxyde → monocytes → macrophages → cellules spumeuses → strie lipidique → CML de la média migrent, collagène → plaque fibro-lipidique (chape) → chape fine = instable → rupture → thrombus → occlusion. d) Tabac, HTA, diabète, LDL (+ sédentarité, surpoids). Prévention secondaire : arrêt tabac, réadaptation/activité physique, contrôle PA-glycémie-LDL (statine), antiagrégant. e) FC freinée par le BB → échelle de Borg (12-14) / seuil ventilatoire / test d'effort, pas 220 − âge. Arrêt : douleur thoracique, chute de PAS à l'effort, dyspnée/malaise, arythmie, sus/sous-décalage ST, signes de bas débit (pâleur, sueurs)."
+  "r": "a) Antérieur (+ septum) = IVA. b) Infarctus (STEMI) : douleur > 20 min, au repos, résistante à la trinitrine (angor stable : effort, cède au repos/trinitrine en < 10 min). Confirmation : troponine. c) Lésion/dysfonction endothéliale → LDL entre dans l'intima et s'oxyde → monocytes → macrophages → cellules spumeuses → strie lipidique → CML de la média migrent, collagène → plaque fibro-lipidique (chape) → chape fine = instable → rupture → thrombus → occlusion. d) Tabac, HTA, diabète, LDL (+ sédentarité, surpoids). Prévention secondaire : arrêt tabac, réadaptation/activité physique, contrôle PA-glycémie-LDL (statine), antiagrégant. e) FC freinée par le BB → échelle de Borg (12-14) / seuil ventilatoire / test d'effort, pas 220 − âge. Arrêt : douleur thoracique, chute de PAS à l'effort, dyspnée/malaise, arythmie, sus/sous-décalage ST, signes de bas débit (pâleur, sueurs).",
+  "th": "sca"
  },
  {
   "kind": "grande",
   "q": "Mme L., 68 ans, angine mal soignée dans l'enfance, valve mécanique mitrale posée il y a 10 ans. Elle est essoufflée à la toilette, a des œdèmes des chevilles, les jugulaires turgescentes et un foie douloureux. ECG : FA.  a) IC droite, gauche ou globale ? Justifie avec les signes. Quelle est la 1re cause d'IC droite ?  b) Quelle maladie de l'enfance explique sa valvulopathie ? Quelle valve est la plus touchée et quel souffle (temps, foyer) donne le rétrécissement de cette valve ?  c) Valve mécanique : traitement à vie, examen de surveillance et précautions pour le kiné :  d) Classe NYHA de sa dyspnée ? Donne un signe de décompensation à surveiller chaque jour :  e) Elle fait un OAP et passe sous VNI : rôle de l'EPAP, et quel paramètre augmentes-tu si la PaCO2 monte ?",
-  "r": "a) Signes droits (jugulaires, hépatomégalie douloureuse, œdèmes MI) sur une atteinte gauche (mitrale) = IC globale ; 1re cause d'IC droite = IC gauche. b) RAA (strepto A → cardite) → mitrale. RM : roulement diastolique à l'apex (+ claquement d'ouverture) ; FA par dilatation de l'OG. c) AVK à vie (Sintrom/warfarine), surveillance INR. Kiné : risque hémorragique/hématomes, pas de manœuvres traumatiques, vérifier INR, signaler saignement. d) NYHA III (gêne aux petits efforts) ; prise de poids > 2 kg en 2-3 jours (+ dyspnée/orthopnée qui augmente, œdèmes). e) EPAP (≈ PEEP) : garde les alvéoles ouvertes, ↑ CRF, ↓ hypoxémie et repousse l'œdème alvéolaire ; PaCO2 ↑ → augmenter l'IPAP/pression de soutien (VT) ou la FR."
+  "r": "a) Signes droits (jugulaires, hépatomégalie douloureuse, œdèmes MI) sur une atteinte gauche (mitrale) = IC globale ; 1re cause d'IC droite = IC gauche. b) RAA (strepto A → cardite) → mitrale. RM : roulement diastolique à l'apex (+ claquement d'ouverture) ; FA par dilatation de l'OG. c) AVK à vie (Sintrom/warfarine), surveillance INR. Kiné : risque hémorragique/hématomes, pas de manœuvres traumatiques, vérifier INR, signaler saignement. d) NYHA III (gêne aux petits efforts) ; prise de poids > 2 kg en 2-3 jours (+ dyspnée/orthopnée qui augmente, œdèmes). e) EPAP (≈ PEEP) : garde les alvéoles ouvertes, ↑ CRF, ↓ hypoxémie et repousse l'œdème alvéolaire ; PaCO2 ↑ → augmenter l'IPAP/pression de soutien (VT) ou la FR.",
+  "th": "valve"
+ },
+ {
+  "kind": "grande",
+  "th": "arythmie",
+  "q": "Mme R., 78 ans, hypertendue, se plaint de palpitations depuis 2 jours. Le pouls est irrégulier, autour de 120/min. ECG : pas d'onde P visible, ligne de base irrégulière, QRS fins à intervalles irréguliers.  a) Quel trouble du rythme reconnais-tu et sur quels signes ECG ?  b) Quelle est sa complication principale et par quel mécanisme ?  c) Quel traitement de fond prévient cette complication et quelle surveillance biologique faut-il s'il s'agit d'un AVK ?  d) En séance, comment surveilles-tu l'effort et quelle précaution prends-tu à cause de son traitement ?",
+  "r": "a) Fibrillation atriale : pas d'onde P (activité atriale anarchique), ligne de base irrégulière, QRS fins (origine supra-ventriculaire) et irréguliers. b) AVC / embolie : les oreillettes ne se contractent plus → stase dans l'oreillette gauche → thrombus → embole vers le cerveau. c) Anticoagulant (AVK ou anticoagulant direct). AVK → INR, cible ≈ 2-3. d) FC irrégulière, peu fiable → échelle de Borg + symptômes, pouls pris sur une minute. Anticoagulé → risque de saignement et d'hématome : pas de manœuvres traumatisantes, attention aux chutes."
+ },
+ {
+  "kind": "grande",
+  "th": "conduction",
+  "q": "M. B., 81 ans, fait plusieurs malaises avec perte de connaissance brève. FC à 35/min. ECG : ondes P régulières et QRS réguliers mais sans aucun lien entre eux.  a) Quel trouble de la conduction reconnais-tu ?  b) Pourquoi fait-il des syncopes ?  c) Quel est le traitement habituel ?  d) Quelles précautions prends-tu en kiné dans les semaines qui suivent ce traitement ?",
+  "r": "a) Bloc atrio-ventriculaire du 3e degré (BAV complet) : dissociation atrio-ventriculaire, aucune P n'est conduite, échappement ventriculaire lent. b) FC trop lente → débit cardiaque (FC × VES) effondré → bas débit cérébral → syncope. c) Pose d'un stimulateur cardiaque (pacemaker). d) Bras du côté du boîtier : pas d'élévation au-dessus de 90° ni de charge lourde les premières semaines (sonde qui peut bouger) ; pas d'électrothérapie près du boîtier ; surveiller la cicatrice et la tolérance à l'effort."
+ },
+ {
+  "kind": "grande",
+  "th": "pericarde",
+  "q": "M. T., 32 ans, a eu un syndrome grippal il y a 10 jours. Il a une douleur thoracique qui augmente à l'inspiration profonde et allongé, et diminue quand il se penche en avant. On entend un frottement. ECG : sus-décalage ST diffus dans presque toutes les dérivations, sans image en miroir.  a) Quel est le diagnostic le plus probable ?  b) Donne deux éléments qui le différencient d'un infarctus.  c) Quelle complication grave faut-il surveiller et quels en sont les signes ?  d) Quel conseil donnes-tu pour le sport ?",
+  "r": "a) Péricardite aiguë (souvent virale). b) Douleur qui varie avec la respiration et la position (soulagée penché en avant) ; sus-ST diffus, concave, sans miroir et sans territoire coronaire ; frottement péricardique ; sujet jeune après une virose (troponine souvent normale). c) Tamponnade (épanchement qui comprime le cœur) : hypotension, tachycardie, turgescence jugulaire, bruits du cœur assourdis, dyspnée. d) Repos sportif jusqu'à guérison complète, reprise progressive avec l'accord du médecin."
+ },
+ {
+  "kind": "grande",
+  "th": "infect",
+  "q": "Mme K., 47 ans, porteuse d'une prothèse valvulaire aortique, a de la fièvre depuis une semaine. Elle a eu des soins dentaires il y a un mois. Le médecin entend un souffle qui n'existait pas avant.  a) Quel diagnostic faut-il évoquer ?  b) Quelle est la porte d'entrée probable et pourquoi cette patiente est-elle à risque ?  c) Cite deux complications possibles.  d) Quelles mesures de prévention connais-tu ?",
+  "r": "a) Endocardite infectieuse (infection de l'endocarde / de la valve). b) Porte d'entrée dentaire (bactéries dans le sang) ; la prothèse valvulaire est une zone où les bactéries se fixent facilement. c) Destruction de la valve → fuite → insuffisance cardiaque ; embolies (cerveau = AVC, reins, rate) ; abcès. d) Hygiène bucco-dentaire, suivi dentaire régulier, antibioprophylaxie avant les soins à risque chez les porteurs de prothèse, traitement rapide des infections."
+ },
+ {
+  "kind": "grande",
+  "th": "veineux",
+  "q": "M. L., 70 ans, est au 5e jour d'une prothèse totale de hanche. Pendant la séance, il devient brutalement essoufflé, avec une douleur thoracique, une FC à 115/min et une SpO2 à 88 %.  a) Quel diagnostic suspectes-tu ?  b) Explique le lien avec une thrombose veineuse et cite les trois éléments de la triade de Virchow.  c) Que fais-tu immédiatement en tant que kiné ?  d) Comment aurait-on pu prévenir cet accident ?",
+  "r": "a) Embolie pulmonaire. b) Un caillot formé dans une veine profonde du membre inférieur (TVP) se détache et migre vers l'artère pulmonaire. Virchow : stase veineuse (alitement, chirurgie), lésion de la paroi (chirurgie), hypercoagulabilité. c) Arrêter l'exercice, installer demi-assis, ne pas le laisser seul, alerter l'équipe médicale, oxygène selon prescription, surveiller FC, SpO2, PA et conscience (RCP si arrêt). d) Lever précoce, mobilisation active des chevilles (pompe du mollet), contention, anticoagulant préventif, hydratation."
+ },
+ {
+  "kind": "grande",
+  "th": "fdr",
+  "q": "M. G., 52 ans, sédentaire, en surpoids, a une PA à 165/100 mmHg à plusieurs mesures. Il fume 10 cigarettes par jour.  a) À partir de quelle valeur parle-t-on d'HTA ?  b) Quels organes l'HTA abîme-t-elle à long terme ?  c) Quelles mesures hygiéno-diététiques proposes-tu ?  d) Quelles précautions prends-tu pendant le renforcement musculaire ?",
+  "r": "a) PA ≥ 140/90 mmHg au cabinet (mesures répétées). b) Cœur (hypertrophie du VG, IC, infarctus), cerveau (AVC), reins (insuffisance rénale), artères (athérome, AOMI), yeux (rétinopathie). c) Arrêt du tabac, activité physique d'endurance régulière, perte de poids, moins de sel, moins d'alcool, alimentation équilibrée. d) Pas d'effort à glotte fermée (Valsalva : souffler pendant l'effort), éviter l'isométrique lourd et prolongé, charges modérées, mesurer la PA avant ; PA de repos trop élevée = pas d'effort ce jour-là."
+ },
+ {
+  "kind": "grande",
+  "th": "pharmaco",
+  "q": "Mme V., 80 ans, insuffisante cardiaque, prend de la digoxine et un diurétique de l'anse. Depuis 3 jours, elle a des nausées, voit flou et sa FC est à 48/min. Elle a aussi des crampes.  a) Quel est le rôle de la digoxine ?  b) Que suspectes-tu et pourquoi ?  c) Quel effet du diurétique peut favoriser ce problème ?  d) Que fais-tu en séance ?",
+  "r": "a) Inotrope positif (augmente la force de contraction) et ralentit la FC / la conduction AV. b) Intoxication à la digoxine : nausées, troubles visuels, bradycardie (et troubles du rythme) ; marge thérapeutique étroite, surtout chez la personne âgée. c) Le diurétique fait perdre du potassium (hypokaliémie : crampes) et l'hypokaliémie augmente la toxicité de la digoxine ; il peut aussi donner une hypotension et une déshydratation. d) Pas d'effort, surveiller FC, PA et conscience, prévenir le médecin rapidement."
+ },
+ {
+  "kind": "grande",
+  "th": "ventil",
+  "q": "M. P., 74 ans, insuffisant cardiaque, arrive aux urgences très essoufflé, assis au bord du lit. FR 32/min, SpO2 86 %, crépitants dans les deux poumons, crachats mousseux rosés.  a) Quel tableau reconnais-tu et quelle partie du cœur est défaillante ?  b) Dans quelle position l'installes-tu et pourquoi ?  c) Pourquoi une ventilation avec pression positive (CPAP ou VNI) aide-t-elle ce patient ?  d) Quels paramètres surveilles-tu ?",
+  "r": "a) Œdème aigu du poumon : insuffisance cardiaque gauche, le sang reflue vers les poumons. b) Assis / demi-assis, jambes pendantes : moins de retour veineux (précharge) et meilleure respiration. c) La pression positive garde les alvéoles ouvertes (PEP / EPAP), repousse le liquide alvéolaire, améliore l'oxygénation, diminue le travail respiratoire et la précharge. d) SpO2, FR, FC, PA, conscience, tolérance du masque, signes de fatigue respiratoire."
+ },
+ {
+  "kind": "grande",
+  "th": "rcp",
+  "q": "Dans une salle de réadaptation, M. F., 56 ans, s'effondre sur le vélo. Il ne répond pas et ne respire pas normalement. Le DAE analyse le rythme et annonce « choc recommandé ».  a) Quels rythmes sont choquables ?  b) Donne la fréquence, la profondeur et le rapport compressions / insufflations.  c) Que fais-tu juste après avoir délivré le choc ?  d) Le patient reprend une respiration normale : que fais-tu ensuite ?",
+  "r": "a) Fibrillation ventriculaire et tachycardie ventriculaire sans pouls. b) 100-120/min, 5-6 cm chez l'adulte, 30 compressions pour 2 insufflations, en limitant les interruptions. c) Reprendre tout de suite les compressions pendant 2 min sans vérifier le pouls, jusqu'à la nouvelle analyse du DAE. d) Position latérale de sécurité, surveiller la respiration en continu, laisser le DAE branché, attendre les secours."
+ },
+ {
+  "kind": "grande",
+  "th": "hypoTA",
+  "q": "Mme D., 83 ans, sous diurétique et IEC, sort de 5 jours d'alitement. Au premier lever, elle devient pâle, a des vertiges et dit qu'elle va tomber.  a) Que suspectes-tu et comment le confirmes-tu ?  b) Quelles causes favorisent ce problème chez elle ?  c) Que fais-tu sur le moment et comment organises-tu les levers suivants ?  d) Explique le rôle de la pompe musculaire du mollet.",
+  "r": "a) Hypotension orthostatique : baisse de la PAS d'au moins 20 mmHg ou de la PAD d'au moins 10 mmHg dans les 3 minutes après le passage debout. b) Alitement (déconditionnement), médicaments (diurétique, IEC), déshydratation, âge. c) La rallonger jambes surélevées, surveiller PA et FC. Ensuite : verticalisation progressive (assis au bord du lit, pause), contractions des mollets avant de se lever, contention, bonne hydratation. d) En se contractant, les muscles du mollet compriment les veines profondes ; avec les valvules, le sang remonte vers le cœur (retour veineux, précharge)."
+ },
+ {
+  "kind": "grande",
+  "th": "ecg",
+  "q": "M. N., 44 ans, a des palpitations de temps en temps, surtout le soir. L'ECG de repos fait au cabinet est normal.  a) Quel examen proposer pour enregistrer ces épisodes et pourquoi ?  b) Cite deux indications du test d'effort.  c) Donne trois critères d'arrêt d'un test d'effort.  d) Pourquoi un ECG de repos normal n'élimine-t-il pas une maladie coronaire ?",
+  "r": "a) Holter ECG (24-48 h, ou plus longtemps) : enregistre en continu pendant la vie normale et attrape les troubles du rythme qui arrivent de temps en temps. b) Diagnostic d'une ischémie d'effort (angor), évaluer la capacité d'effort avant une réadaptation, trouver une FC d'entraînement, voir l'effet d'un traitement, arythmies d'effort. c) Douleur thoracique, sous-décalage ST important, chute de la PAS à l'effort, arythmie grave, épuisement ou dyspnée importante, signes de bas débit. d) L'ischémie peut n'apparaître qu'à l'effort, quand les besoins en oxygène du myocarde augmentent."
+ },
+ {
+  "kind": "grande",
+  "th": "sca",
+  "q": "Mme A., 71 ans, diabétique depuis 20 ans, se sent fatiguée et un peu essoufflée depuis ce matin, sans vraie douleur. ECG : sous-décalage ST en V4-V6. Troponine élevée.  a) Quel est le diagnostic ? Qu'est-ce qui le différencie d'un angor instable ?  b) Pourquoi la douleur est-elle absente ou atypique chez elle ?  c) Que veut dire un sous-décalage, par rapport à un sus-décalage ?  d) Quelles sont les grandes lignes du traitement en phase aiguë ?",
+  "r": "a) Infarctus sans sus-décalage ST (NSTEMI). Angor instable : même douleur et même ECG possibles mais troponine normale ; NSTEMI = troponine élevée (nécrose). b) Neuropathie diabétique → la douleur est moins bien perçue → infarctus silencieux ou atypique (fatigue, dyspnée). c) Sous-décalage = ischémie sous-endocardique (non transmurale). Sus-décalage = lésion transmurale, artère souvent occluse (STEMI, urgence de reperfusion). d) Hospitalisation en urgence, antiagrégants plaquettaires et anticoagulant, coronarographie avec revascularisation (stent) selon le risque, puis prévention secondaire et réadaptation."
  }
 ];

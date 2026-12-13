@@ -862,12 +862,36 @@ function drawWrittenQuestions() {
     if (!byCh.has(k)) byCh.set(k, []);
     byCh.get(k).push(x);
   });
+  // Les questions déjà vues récemment passent en dernier (variété d'un partiel à l'autre).
+  const seen = qcSeenList();
+  const age = (x) => { const k = seen.indexOf(qcKey(x)); return k < 0 ? -1 : 1000 - k; };
+  const fresh = (a, b) => age(a) - age(b);
+  byCh.forEach((list) => list.sort(fresh));
   const buckets = shuffle(Array.from(byCh.values()));
   const chosen = [];
   while (chosen.length < Math.min(courtes, courtesList.length)) {
     buckets.forEach((bk) => { if (chosen.length < courtes && bk.length) chosen.push(bk.shift()); });
   }
-  return pick(grandesList, grandes).concat(chosen);
+  // Cas cliniques : pas vus récemment d'abord, et jamais deux du même thème dans un tirage.
+  const gl = shuffle(grandesList.slice()).sort(fresh);
+  const gChosen = [], themes = new Set();
+  gl.forEach((x) => { if (gChosen.length < grandes && !(x.th && themes.has(x.th))) { gChosen.push(x); if (x.th) themes.add(x.th); } });
+  gl.forEach((x) => { if (gChosen.length < grandes && !gChosen.includes(x)) gChosen.push(x); });
+  const out = gChosen.concat(chosen);
+  qcRememberSeen(out);
+  return out;
+}
+
+function qcKey(x) { return String((x && x.q) || "").slice(0, 80); }
+function qcSeenKey() { return "qc_seen::" + (typeof SUBJECT_NAME !== "undefined" ? SUBJECT_NAME : "x"); }
+function qcSeenList() {
+  try { const v = JSON.parse(safeGetItem(qcSeenKey()) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+// Liste du plus récent (index 0) au plus ancien.
+function qcRememberSeen(list) {
+  const keys = list.map(qcKey);
+  const prev = qcSeenList().filter((k) => !keys.includes(k));
+  safeSetItem(qcSeenKey(), JSON.stringify(keys.concat(prev).slice(0, 120)));
 }
 
 function ensureQcControls() {
