@@ -354,7 +354,15 @@ function renderBoard() {
   }
 
   const shown = filtered.slice(0, showLimit);
-  list.innerHTML = shown.map((item, index) => {
+  let lastBox = '';
+  try {
+    const mine = (window.QCM_REMOTE && window.QCM_REMOTE.getMyResults) ? window.QCM_REMOTE.getMyResults() : [];
+    if (mine.length) {
+      const m = normalizeEntry(mine[0]);
+      lastBox = `<div class="entry" style="border:2px solid #3fb8ff;background:rgba(63,184,255,.12)"><div class="rank">📌</div><div><div class="subject">Ton dernier résultat · ${escapeHtml(m.subject || '')}</div><div class="name">${userLabel(m.user)}</div><div class="meta">${escapeHtml(formatDateLabel(m.date))}</div></div><div class="score">${formatNote(m.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${m.pct || 0} % de bonnes réponses</span></div></div>`;
+    }
+  } catch (e) {}
+  list.innerHTML = lastBox + shown.map((item, index) => {
     return `<div class="entry">
       <div class="rank">${index + 1}</div>
       <div>
@@ -408,7 +416,7 @@ function resetFilters() {
 
 document.getElementById('subject-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
 document.getElementById('user-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
-document.getElementById('sort-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
+document.getElementById('sort-filter').addEventListener('change', () => { showLimit = 50; if (document.getElementById('sort-filter').value === 'date') document.getElementById('mode-filter').value = 'all'; renderBoard(); });
 document.getElementById('mode-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
 document.getElementById('who-filter').addEventListener('change', () => { showLimit = 50; renderBoard(); });
 refreshBoard();
