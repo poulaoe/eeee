@@ -4084,20 +4084,6 @@ window.PATHOIII_BANK = [
   "ch": "T10 · Anatomie-physio",
   "label": "Partiel",
   "type": "direct",
-  "q": "Jusqu'à quelle valeur le débit cardiaque peut-il monter à l'effort ?",
-  "opts": [
-   "30 à 35 L/min",
-   "10 à 15 L/min",
-   "5 à 6 L/min",
-   "60 à 70 L/min"
-  ],
-  "a": 0,
-  "e": "Repos ≈ 5 L/min, effort jusqu'à 30 à 35 L/min."
- },
- {
-  "ch": "T10 · Anatomie-physio",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel effet l'entraînement en endurance a-t-il sur la FC de repos ?",
   "opts": [
    "Elle diminue par hausse du tonus parasympathique",
@@ -4322,34 +4308,6 @@ window.PATHOIII_BANK = [
   "ch": "T12 · Athérosclérose et FDR",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quelle lipoprotéine transporte les triglycérides alimentaires de l'intestin ?",
-  "opts": [
-   "Les chylomicrons",
-   "Les VLDL",
-   "Les LDL",
-   "Les HDL"
-  ],
-  "a": 0,
-  "e": "Chylomicrons 90 % TG (intestin), VLDL 65 % TG (foie), LDL cholestérol foie → organisme, HDL organisme → foie."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle lipoprotéine transporte les triglycérides du foie vers l'organisme ?",
-  "opts": [
-   "Les VLDL",
-   "Les chylomicrons",
-   "Les LDL",
-   "Les HDL"
-  ],
-  "a": 0,
-  "e": "VLDL : 65 % de TG, du foie vers l'organisme."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quelle enzyme les statines inhibent-elles ?",
   "opts": [
    "L'HMG-CoA réductase",
@@ -4359,160 +4317,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Statines : inhibent l'HMG-CoA réductase (synthèse hépatique du cholestérol)."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel lipide les fibrates font-ils surtout baisser ?",
-  "opts": [
-   "Les triglycérides",
-   "Le HDL-cholestérol",
-   "La Lp(a)",
-   "Le cholestérol absorbé par l'intestin"
-  ],
-  "a": 0,
-  "e": "Fibrates : activent PPARα, baissent le LDL et surtout les TG."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Comment agissent les anti-PCSK9 ?",
-  "opts": [
-   "Ils empêchent la destruction du récepteur des LDL",
-   "Ils empêchent la fabrication du récepteur des LDL",
-   "Ils empêchent l'absorption intestinale du cholestérol",
-   "Ils empêchent l'action de l'HMG-CoA réductase"
-  ],
-  "a": 0,
-  "e": "Anti-PCSK9 : le récepteur des LDL n'est plus détruit, forte baisse du LDL."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel est le mode d'action de l'ézétimibe ?",
-  "opts": [
-   "Il réduit l'absorption intestinale du cholestérol",
-   "Il réduit la synthèse hépatique du cholestérol",
-   "Il augmente l'élimination urinaire du cholestérol",
-   "Il active les récepteurs PPARα"
-  ],
-  "a": 0,
-  "e": "Ézétimibe : moins d'absorption du cholestérol, légère baisse du LDL, en association."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'est-ce qui détermine surtout le taux de Lp(a) ?",
-  "opts": [
-   "La génétique",
-   "L'alimentation",
-   "L'activité physique",
-   "Le tabac"
-  ],
-  "a": 0,
-  "e": "Lp(a) : taux déterminé à 90 % par la génétique ; à doser une fois dans la vie."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Un patient pèse 80 kg pour 1,70 m. Quel est son IMC ?",
-  "opts": [
-   "27,7, surpoids",
-   "27,7, obésité",
-   "31,2, obésité",
-   "24,9, poids normal"
-  ],
-  "a": 0,
-  "e": "80 ÷ (1,70 × 1,70) = 27,7 → surpoids (25 à 29,9)."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À partir de quel tour de taille parle-t-on d'obésité abdominale chez l'homme ?",
-  "opts": [
-   "102 cm",
-   "88 cm",
-   "110 cm",
-   "80 cm"
-  ],
-  "a": 0,
-  "e": "Obésité abdominale : ≥ 102 cm chez l'homme, ≥ 88 cm chez la femme."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel critère fait partie du syndrome métabolique ?",
-  "opts": [
-   "Triglycérides ≥ 150 mg/dL",
-   "Triglycérides ≥ 500 mg/dL",
-   "HDL ≥ 60 mg/dL",
-   "PA > 160/100 mmHg"
-  ],
-  "a": 0,
-  "e": "Obésité centrale + 2 critères : TG ≥ 150, HDL bas, PA > 130/85, glycémie > 100."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Un patient fume 20 cigarettes par jour depuis 30 ans. Quel est son nombre de paquets-années ?",
-  "opts": [
-   "30",
-   "600",
-   "15",
-   "60"
-  ],
-  "a": 0,
-  "e": "IPA = (cigarettes par jour × années) ÷ 20 = 20 × 30 ÷ 20 = 30."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Que mesure le test de Fagerström ?",
-  "opts": [
-   "La dépendance à la nicotine",
-   "La motivation à arrêter de fumer",
-   "Le nombre de paquets-années",
-   "Le risque cardiovasculaire à 10 ans"
-  ],
-  "a": 0,
-  "e": "Fagerström = dépendance ; Richmond = motivation."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Après l'arrêt du tabac, en combien de temps le risque redevient-il celui d'un non-fumeur ?",
-  "opts": [
-   "En 5 ans",
-   "En 2 ans",
-   "En 6 mois",
-   "En 15 ans"
-  ],
-  "a": 0,
-  "e": "Risque divisé par 2 en 2 ans, comme un non-fumeur en 5 ans."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle part des HTA est primaire, sans cause identifiable ?",
-  "opts": [
-   "80 à 90 %",
-   "10 à 20 %",
-   "40 à 50 %",
-   "50 à 60 %"
-  ],
-  "a": 0,
-  "e": "Primaire 80 à 90 %, secondaire 10 à 20 %."
  },
  {
   "ch": "T12 · Athérosclérose et FDR",
@@ -4532,20 +4336,6 @@ window.PATHOIII_BANK = [
   "ch": "T12 · Athérosclérose et FDR",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel est l'objectif tensionnel chez le diabétique selon le cours ?",
-  "opts": [
-   "Moins de 135/85 mmHg",
-   "Moins de 140/90 mmHg",
-   "Moins de 160/100 mmHg",
-   "Moins de 150/95 mmHg"
-  ],
-  "a": 0,
-  "e": "Objectifs : < 140/90 ; < 135/85 chez le diabétique ; < 160/100 si fragilité."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel critère pose le diagnostic de diabète ?",
   "opts": [
    "Glycémie à jeun ≥ 126 mg/dL",
@@ -4555,34 +4345,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Glycémie à jeun ≥ 126 ; HbA1c ≥ 6,5 % ; > 200 avec symptômes ou à 2 h."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel est le risque principal de la metformine ?",
-  "opts": [
-   "L'acidose lactique",
-   "L'hypoglycémie",
-   "L'infection urinaire",
-   "L'acidose respiratoire"
-  ],
-  "a": 0,
-  "e": "Metformine : acidose lactique. Sulfonylurées et insuline : hypoglycémie. Gliflozines : infections urinaires."
- },
- {
-  "ch": "T12 · Athérosclérose et FDR",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'estime le score de Framingham ?",
-  "opts": [
-   "Le risque cardiovasculaire à 10 ans",
-   "Le risque cardiovasculaire à 1 an",
-   "La dépendance au tabac",
-   "La gravité d'un infarctus"
-  ],
-  "a": 0,
-  "e": "Framingham : risque à 10 ans (âge, sexe, cholestérol, PA, tabac)."
  },
  {
   "ch": "T12 · Athérosclérose et FDR",
@@ -4630,20 +4392,6 @@ window.PATHOIII_BANK = [
   "ch": "T13 · Cardiopathie ischémique",
   "label": "Partiel",
   "type": "direct",
-  "q": "À quoi correspond la classe III de Killip ?",
-  "opts": [
-   "Un œdème pulmonaire avec râles sur plus de 50 % des champs",
-   "Un œdème pulmonaire avec râles sur moins de 50 % des champs",
-   "Un choc cardiogénique avec PAS < 90 mmHg",
-   "Une absence d'insuffisance cardiaque"
-  ],
-  "a": 0,
-  "e": "Killip II = râles < 50 %, III = OAP > 50 %."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel marqueur s'élève le plus tôt après un infarctus ?",
   "opts": [
    "La myoglobine",
@@ -4658,34 +4406,6 @@ window.PATHOIII_BANK = [
   "ch": "T13 · Cardiopathie ischémique",
   "label": "Partiel",
   "type": "direct",
-  "q": "Combien de temps la troponine T reste-t-elle élevée après un infarctus ?",
-  "opts": [
-   "5 à 14 jours",
-   "24 heures",
-   "48 à 72 heures",
-   "1 à 2 mois"
-  ],
-  "a": 0,
-  "e": "Troponine T : début 3 à 12 h, pic 12 à 48 h, normale en 5 à 14 jours."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel délai porte-ballon vise-t-on pour une angioplastie primaire ?",
-  "opts": [
-   "Moins de 90 min",
-   "Moins de 12 h",
-   "Moins de 24 h",
-   "Moins de 6 h"
-  ],
-  "a": 0,
-  "e": "Délai porte-ballon idéal < 90 min."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel traitement suit la pose d'un stent coronaire ?",
   "opts": [
    "Deux antiagrégants plaquettaires",
@@ -4695,20 +4415,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Aspirine + inhibiteur P2Y12 (clopidogrel, prasugrel, ticagrelor) pour éviter la thrombose du stent."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle enzyme l'aspirine inhibe-t-elle ?",
-  "opts": [
-   "La COX-1",
-   "L'HMG-CoA réductase",
-   "L'enzyme de conversion",
-   "Le récepteur P2Y12"
-  ],
-  "a": 0,
-  "e": "Aspirine : inhibe la COX-1, 75 à 300 mg/jour."
  },
  {
   "ch": "T13 · Cardiopathie ischémique",
@@ -4737,62 +4443,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Rupture d'un pilier = IM aiguë ; paroi libre = hémopéricarde, tamponnade."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quoi correspond la classe III de l'angor selon la classification canadienne ?",
-  "opts": [
-   "Angor en marchant 1 ou 2 pâtés de maisons ou en montant 1 étage",
-   "Angor pour des efforts intenses seulement",
-   "Angor au repos ou au moindre effort",
-   "Angor en marche rapide ou en montant les escaliers"
-  ],
-  "a": 0,
-  "e": "CCS : I efforts intenses, II marche rapide/escaliers, III 1 ou 2 pâtés de maisons ou 1 étage, IV repos."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'est-ce qu'un MINOCA ?",
-  "opts": [
-   "Un SCA avec des coronaires sans obstruction significative",
-   "Un SCA avec des coronaires occluses et un sus-décalage ST",
-   "Un SCA avec des coronaires saines et une troponine normale",
-   "Un angor stable avec des coronaires sténosées à plus de 70 %"
-  ],
-  "a": 0,
-  "e": "MINOCA : SCA typique mais coronarographie sans obstruction (< 50 %)."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle proportion des infarctus est atypique ou silencieuse ?",
-  "opts": [
-   "Environ 30 %",
-   "Environ 5 %",
-   "Environ 60 %",
-   "Environ 90 %"
-  ],
-  "a": 0,
-  "e": "30 % : forme atypique ou silencieuse (> 75 ans, femmes, diabétiques, insuffisants rénaux)."
- },
- {
-  "ch": "T13 · Cardiopathie ischémique",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quand envisage-t-on un défibrillateur implantable après un infarctus ?",
-  "opts": [
-   "Plus de 40 jours après",
-   "Dans les 48 premières heures",
-   "Plus de 2 ans après",
-   "Le jour de l'angioplastie"
-  ],
-  "a": 0,
-  "e": "DAI à considérer plus de 40 jours après l'infarctus."
  },
  {
   "ch": "T14 · Insuffisance cardiaque",
@@ -4826,20 +4476,6 @@ window.PATHOIII_BANK = [
   "ch": "T14 · Insuffisance cardiaque",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quelle FEVG définit l'insuffisance cardiaque à FE légèrement diminuée ?",
-  "opts": [
-   "40 à 49 %",
-   "Moins de 40 %",
-   "Plus de 50 %",
-   "30 à 39 %"
-  ],
-  "a": 0,
-  "e": "FER < 40 %, FEmr 40 à 49 %, FEP > 50 %."
- },
- {
-  "ch": "T14 · Insuffisance cardiaque",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel effet l'activation du SRAA a-t-elle dans l'insuffisance cardiaque ?",
   "opts": [
    "Rétention d'eau et de sel",
@@ -4849,34 +4485,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "SRAA → rétention hydrosodée ; sympathique → tachycardie + vasoconstriction."
- },
- {
-  "ch": "T14 · Insuffisance cardiaque",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel apport en sel recommande-t-on à l'insuffisant cardiaque ?",
-  "opts": [
-   "2 à 3 g par jour",
-   "6 à 8 g par jour",
-   "Moins de 0,5 g par jour",
-   "10 g par jour"
-  ],
-  "a": 0,
-  "e": "Sel 2 à 3 g/j ; liquides 1,5 à 2 L/j (moins si décompensation)."
- },
- {
-  "ch": "T14 · Insuffisance cardiaque",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel est le bénéfice des inhibiteurs SGLT2 comme la dapagliflozine dans l'IC ?",
-  "opts": [
-   "Moins d'hospitalisations et meilleur pronostic",
-   "Plus de contractilité sans effet sur le pronostic",
-   "Moins d'œdèmes sans effet sur le pronostic",
-   "Baisse de la FC sans effet sur le pronostic"
-  ],
-  "a": 0,
-  "e": "SGLT2 : moins d'hospitalisations, meilleur pronostic."
  },
  {
   "ch": "T14 · Insuffisance cardiaque",
@@ -4896,34 +4504,6 @@ window.PATHOIII_BANK = [
   "ch": "T14 · Insuffisance cardiaque",
   "label": "Partiel",
   "type": "direct",
-  "q": "Pour quel patient la resynchronisation biventriculaire est-elle indiquée ?",
-  "opts": [
-   "FEVG basse avec désynchronisation, symptomatique malgré un traitement optimal",
-   "FEVG normale avec désynchronisation, symptomatique malgré un traitement optimal",
-   "FEVG basse sans désynchronisation, asymptomatique",
-   "FEVG basse avec désynchronisation, asymptomatique sous traitement"
-  ],
-  "a": 0,
-  "e": "Resynchronisation : FEVG basse + désynchronisation, toujours symptomatique malgré traitement optimal."
- },
- {
-  "ch": "T14 · Insuffisance cardiaque",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quoi correspond le stade B de l'AHA/ACC ?",
-  "opts": [
-   "Maladie cardiaque structurelle sans symptômes",
-   "Maladie cardiaque structurelle avec symptômes",
-   "Patient à risque sans maladie cardiaque",
-   "Insuffisance cardiaque réfractaire"
-  ],
-  "a": 0,
-  "e": "A à risque, B structurelle sans symptômes, C structurelle avec symptômes, D réfractaire."
- },
- {
-  "ch": "T14 · Insuffisance cardiaque",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Que dit la loi de Frank-Starling ?",
   "opts": [
    "Plus la précharge augmente, plus le volume systolique augmente",
@@ -4933,20 +4513,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "C'est le volume systolique qui augmente ; la contractilité est indépendante de la précharge."
- },
- {
-  "ch": "T15 · Valvulopathies",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle est la surface normale de l'orifice mitral ?",
-  "opts": [
-   "4 à 5 cm²",
-   "1,5 à 2,5 cm²",
-   "Moins de 1,5 cm²",
-   "8 à 10 cm²"
-  ],
-  "a": 0,
-  "e": "Normale 4 à 5 cm² ; modérée 1,5 à 2,5 ; sévère < 1,5."
  },
  {
   "ch": "T15 · Valvulopathies",
@@ -4994,20 +4560,6 @@ window.PATHOIII_BANK = [
   "ch": "T15 · Valvulopathies",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quand une endocardite est-elle définie selon les critères de Duke ?",
-  "opts": [
-   "2 majeurs, ou 1 majeur et 3 mineurs, ou 5 mineurs",
-   "2 majeurs, ou 1 majeur et 2 mineurs, ou 4 mineurs",
-   "1 majeur et 1 mineur, ou 3 mineurs",
-   "1 majeur, ou 2 mineurs"
-  ],
-  "a": 0,
-  "e": "Définie : 2 M, ou 1 M + 3 m, ou 5 m. Possible : 1 M + 1 m, ou 3 m."
- },
- {
-  "ch": "T15 · Valvulopathies",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel germe d'origine buccale cause souvent une endocardite ?",
   "opts": [
    "Le streptocoque viridans",
@@ -5050,20 +4602,6 @@ window.PATHOIII_BANK = [
   "ch": "T15 · Valvulopathies",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quelle technique percutanée traite une insuffisance mitrale ?",
-  "opts": [
-   "Le clip mitral",
-   "Le TAVI",
-   "La valvuloplastie aortique par ballonnet",
-   "Le pontage coronarien"
-  ],
-  "a": 0,
-  "e": "Clip mitral = IM ; TAVI = sténose aortique."
- },
- {
-  "ch": "T15 · Valvulopathies",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel souffle donne l'insuffisance tricuspide ?",
   "opts": [
    "Systolique droit",
@@ -5073,20 +4611,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "IT = systolique droit ; sténose tricuspide = diastolique droit."
- },
- {
-  "ch": "T15 · Valvulopathies",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle valve est la plus touchée dans l'endocardite du cœur droit ?",
-  "opts": [
-   "La tricuspide",
-   "La pulmonaire",
-   "La mitrale",
-   "L'aortique"
-  ],
-  "a": 0,
-  "e": "Droite : tricuspide > pulmonaire. Gauche : mitrale > aortique."
  },
  {
   "ch": "T16 · Arythmies",
@@ -5148,20 +4672,6 @@ window.PATHOIII_BANK = [
   "ch": "T16 · Arythmies",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel trouble ionique peut causer une bradyarythmie selon le cours ?",
-  "opts": [
-   "L'hyperkaliémie",
-   "L'hyponatrémie",
-   "L'hypernatrémie",
-   "L'hypochlorémie"
-  ],
-  "a": 0,
-  "e": "Causes endocrino-métaboliques : hyperkaliémie, hyper/hypocalcémie, hypermagnésémie, hypothermie, hypothyroïdie."
- },
- {
-  "ch": "T16 · Arythmies",
-  "label": "Partiel",
-  "type": "direct",
   "q": "À quelle fréquence bat une tachycardie ventriculaire selon le cours ?",
   "opts": [
    "150 à 250 /min",
@@ -5190,20 +4700,6 @@ window.PATHOIII_BANK = [
   "ch": "T17 · Autres patho CV",
   "label": "Partiel",
   "type": "direct",
-  "q": "Qu'est-ce que la pentalogie de Fallot ?",
-  "opts": [
-   "Une tétralogie de Fallot avec une CIA",
-   "Une tétralogie de Fallot avec un canal artériel",
-   "Une tétralogie de Fallot avec une coarctation",
-   "Une CIV avec une CIA"
-  ],
-  "a": 0,
-  "e": "Pentalogie = tétralogie + CIA."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Dans une CIA, dans quel sens passe le sang ?",
   "opts": [
    "De l'oreillette gauche vers la droite",
@@ -5218,20 +4714,6 @@ window.PATHOIII_BANK = [
   "ch": "T17 · Autres patho CV",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel est le stade III de l'évolution ECG d'une péricardite ?",
-  "opts": [
-   "Inversion diffuse des ondes T",
-   "Élévation diffuse du ST avec dépression du PR",
-   "Normalisation du ST et du PR",
-   "Normalisation complète de l'ECG"
-  ],
-  "a": 0,
-  "e": "I : ST ↑ + PR ↓ ; II : normalisation ST/PR ; III : T inversées ; IV : ECG normal."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quel est le traitement de la péricardite aiguë selon le cours ?",
   "opts": [
    "AINS à forte dose",
@@ -5241,48 +4723,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "AAS 1 g toutes les 6 h ou ibuprofène 600 mg toutes les 6 à 8 h."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Combien de critères faut-il pour diagnostiquer une péricardite ?",
-  "opts": [
-   "2 critères sur 3",
-   "1 critère sur 3",
-   "3 critères sur 3",
-   "2 critères sur 4"
-  ],
-  "a": 0,
-  "e": "Douleur péricardique, frottement, signes ECG : 2 sur 3."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'est-ce qui définit un anévrisme vrai ?",
-  "opts": [
-   "Une dilatation de la paroi qui conserve les 3 couches",
-   "Une dilatation de la paroi avec rupture d'une couche",
-   "Une séparation des couches avec une fausse lumière",
-   "Une hémorragie confinée à la média"
-  ],
-  "a": 0,
-  "e": "Anévrisme : dilatation en conservant les 3 couches. Pseudo-anévrisme : rupture d'une couche."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'est-ce qu'un hématome intramural aortique ?",
-  "opts": [
-   "Une hémorragie confinée à la média par rupture des vasa vasorum",
-   "Une hémorragie confinée à l'intima par rupture d'une plaque",
-   "Une séparation de l'intima avec une fausse lumière",
-   "Une plaie profonde d'une plaque d'athérome"
-  ],
-  "a": 0,
-  "e": "Hématome intramural = média, vasa vasorum. Dissection = fausse lumière. Ulcère pénétrant = plaie de plaque."
  },
  {
   "ch": "T17 · Autres patho CV",
@@ -5311,48 +4751,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "3 à 6 mois si cause résolue ; indéfini si non résolue."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Qu'est-ce que le syndrome de Paget-Schroetter ?",
-  "opts": [
-   "Une TVP récidivante du membre supérieur, fréquente chez le sportif",
-   "Une TVP récidivante du membre inférieur, fréquente chez le sportif",
-   "Une ischémie artérielle du membre supérieur, fréquente chez le sportif",
-   "Une insuffisance veineuse du membre supérieur, fréquente chez l'âgé"
-  ],
-  "a": 0,
-  "e": "Syndrome du scalène : TVP récidivante du membre supérieur, sportifs."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quoi correspond la classe C2 de la classification CEAP ?",
-  "opts": [
-   "Des varices",
-   "Des télangiectasies",
-   "Un œdème sans changement cutané",
-   "Un ulcère actif"
-  ],
-  "a": 0,
-  "e": "C1 télangiectasies, C2 varices, C3 œdème, C4 peau, C5 ulcère cicatrisé, C6 ulcère actif."
- },
- {
-  "ch": "T17 · Autres patho CV",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quoi correspond la classe C6 de la classification CEAP ?",
-  "opts": [
-   "Un ulcère veineux actif",
-   "Un ulcère veineux cicatrisé",
-   "Des varices",
-   "Une lipodermatosclérose"
-  ],
-  "a": 0,
-  "e": "C5 = ulcère cicatrisé, C6 = ulcère actif."
  },
  {
   "ch": "T17 · Autres patho CV",
@@ -5414,20 +4812,6 @@ window.PATHOIII_BANK = [
   "ch": "T18 · Pharmacologie",
   "label": "Partiel",
   "type": "direct",
-  "q": "Sur quoi agit la ranolazine ?",
-  "opts": [
-   "Les canaux sodiques cardiaques",
-   "Les canaux calciques vasculaires",
-   "Les récepteurs β1 cardiaques",
-   "Le nœud sinusal"
-  ],
-  "a": 0,
-  "e": "Ranolazine : canaux sodiques, moins de surcharge calcique, ni FC ni PA modifiées."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Comment la digoxine augmente-t-elle la contractilité ?",
   "opts": [
    "Elle inhibe la pompe Na+/K+, le calcium intracellulaire augmente",
@@ -5470,34 +4854,6 @@ window.PATHOIII_BANK = [
   "ch": "T18 · Pharmacologie",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel effet a la dopamine à forte dose ?",
-  "opts": [
-   "Vasoconstriction par les récepteurs α",
-   "Effet inotrope par les récepteurs β1",
-   "Vasodilatation rénale par les récepteurs dopaminergiques",
-   "Bronchodilatation par les récepteurs β2"
-  ],
-  "a": 0,
-  "e": "Faible dose dopaminergique, dose moyenne β1 (inotrope), forte dose α (vasoconstriction)."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quel est l'effet principal de la noradrénaline ?",
-  "opts": [
-   "Vasopresseur",
-   "Vasodilatateur",
-   "Chronotrope négatif",
-   "Inotrope négatif"
-  ],
-  "a": 0,
-  "e": "Noradrénaline : surtout vasopresseur (α1), plus effet inotrope (β1)."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Comment agit l'héparine ?",
   "opts": [
    "Elle se lie à l'antithrombine III et inactive la thrombine et le Xa",
@@ -5512,20 +4868,6 @@ window.PATHOIII_BANK = [
   "ch": "T18 · Pharmacologie",
   "label": "Partiel",
   "type": "direct",
-  "q": "À quelle classe appartient l'alteplase ?",
-  "opts": [
-   "Thrombolytique",
-   "Anticoagulant",
-   "Antiagrégant",
-   "Hypolipémiant"
-  ],
-  "a": 0,
-  "e": "Alteplase = thrombolytique (dissout le caillot)."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Sur quels facteurs de coagulation agissent les AVK ?",
   "opts": [
    "II, VII, IX et X",
@@ -5535,62 +4877,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "AVK : facteurs vitamine K-dépendants II, VII, IX, X ; surveillance INR."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Que bloque le dabigatran ?",
-  "opts": [
-   "La thrombine",
-   "Le facteur Xa",
-   "La vitamine K",
-   "La COX-1"
-  ],
-  "a": 0,
-  "e": "Dabigatran : thrombine (IIa). Apixaban, rivaroxaban : Xa."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quelle classe de Vaughan Williams appartient la flécaïnide ?",
-  "opts": [
-   "Classe I, bloqueur des canaux sodiques",
-   "Classe III, bloqueur des canaux potassiques",
-   "Classe IV, bloqueur des canaux calciques",
-   "Classe II, bêtabloquant"
-  ],
-  "a": 0,
-  "e": "I Na+ (flécaïnide, lidocaïne), II β, III K+ (amiodarone, sotalol), IV Ca2+ (vérapamil, diltiazem)."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quelle classe appartient l'aliskirène ?",
-  "opts": [
-   "Inhibiteur direct de la rénine",
-   "Inhibiteur de l'enzyme de conversion",
-   "Antagoniste du récepteur de l'angiotensine II",
-   "Antagoniste de l'aldostérone"
-  ],
-  "a": 0,
-  "e": "Aliskirène = inhibiteur direct de la rénine."
- },
- {
-  "ch": "T18 · Pharmacologie",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "À quelle classe appartient le losartan ?",
-  "opts": [
-   "ARA II",
-   "IECA",
-   "Inhibiteur direct de la rénine",
-   "Antagoniste calcique"
-  ],
-  "a": 0,
-  "e": "-sartan = ARA II ; -pril = IECA."
  },
  {
   "ch": "T18 · Pharmacologie",
@@ -5675,20 +4961,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "Patchs sur peau sèche : sous la clavicule droite, flanc gauche."
- },
- {
-  "ch": "T19 · RCP",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle nouveauté AHA 2025 concerne la surdose d'opioïdes ?",
-  "opts": [
-   "Un algorithme avec la naloxone",
-   "Un algorithme avec l'adrénaline",
-   "Un choc systématique",
-   "Une RCP sans compressions"
-  ],
-  "a": 0,
-  "e": "AHA 2025 : algorithme naloxone intégré."
  },
  {
   "ch": "T19 · RCP",
@@ -5876,20 +5148,6 @@ window.PATHOIII_BANK = [
   "ch": "T20 · Ventilation et O2",
   "label": "Partiel",
   "type": "direct",
-  "q": "Quel débit minimum faut-il pour un masque à réservoir sans réinhalation ?",
-  "opts": [
-   "10 L/min",
-   "2 L/min",
-   "5 L/min",
-   "40 L/min"
-  ],
-  "a": 0,
-  "e": "Sans réinhalation : débit minimum 10 L/min, FiO2 60 à 80 %, ballon toujours gonflé."
- },
- {
-  "ch": "T20 · Ventilation et O2",
-  "label": "Partiel",
-  "type": "direct",
   "q": "Quelle PaO2 justifie une oxygénothérapie chronique ?",
   "opts": [
    "Moins de 55 mmHg",
@@ -5899,34 +5157,6 @@ window.PATHOIII_BANK = [
   ],
   "a": 0,
   "e": "PaO2 < 55, ou < 60 avec cœur pulmonaire, polyglobulie, troubles du rythme ou cognitifs."
- },
- {
-  "ch": "T20 · Ventilation et O2",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Pourquoi ne jamais mettre de vaseline sur le nez d'un patient sous oxygène ?",
-  "opts": [
-   "Risque de combustion",
-   "Risque d'hypercapnie",
-   "Risque d'infection",
-   "Risque d'allergie"
-  ],
-  "a": 0,
-  "e": "Corps gras + O2 = risque d'incendie."
- },
- {
-  "ch": "T20 · Ventilation et O2",
-  "label": "Partiel",
-  "type": "direct",
-  "q": "Quelle source d'oxygène est de choix pour un patient qui se déplace ?",
-  "opts": [
-   "L'oxygène liquide",
-   "Le concentrateur",
-   "La bouteille de gaz",
-   "Le masque Venturi"
-  ],
-  "a": 0,
-  "e": "Liquide : patient qui se déplace. Concentrateur : de choix en général."
  }
 ];
 window.QCPATHOIII_BANK = [

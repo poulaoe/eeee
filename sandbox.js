@@ -875,7 +875,8 @@ function drawWrittenQuestions() {
   // Cas cliniques : pas vus récemment d'abord, et jamais deux du même thème dans un tirage.
   const gl = shuffle(grandesList.slice()).sort(fresh);
   const gChosen = [], themes = new Set();
-  gl.forEach((x) => { if (gChosen.length < grandes && !(x.th && themes.has(x.th))) { gChosen.push(x); if (x.th) themes.add(x.th); } });
+  const thg = (t) => String(t || "").split("-")[0]; // ecg-sca, ecg-acr… = même famille
+  gl.forEach((x) => { if (gChosen.length < grandes && !(x.th && themes.has(thg(x.th)))) { gChosen.push(x); if (x.th) themes.add(thg(x.th)); } });
   gl.forEach((x) => { if (gChosen.length < grandes && !gChosen.includes(x)) gChosen.push(x); });
   const out = gChosen.concat(chosen);
   qcRememberSeen(out);
@@ -1405,6 +1406,30 @@ function pickSessionWithHistory(pool, totalCount, options) {
     shuffle(list).sort((a, b) => staleness(a) - staleness(b)),
   );
   const draw = [];
+  // Poids par chapitre (window.CHAPTER_WEIGHTS = {"T10": 2, ...}) : les chapitres
+  // importants reçoivent plus de questions, proportionnellement au poids.
+  const W = window.CHAPTER_WEIGHTS;
+  if (W && buckets.length > 1) {
+    const wOf = (b) => {
+      const ch = (b[0] && b[0].ch) || "";
+      const k = Object.keys(W).find((p) => ch.startsWith(p));
+      return k ? W[k] : 1;
+    };
+    const items = buckets.map((b) => ({ b, w: wOf(b) }));
+    const sumW = items.reduce((a, x) => a + x.w, 0) || 1;
+    items.forEach((x) => {
+      const exact = (wanted * x.w) / sumW;
+      x.q = Math.min(Math.floor(exact), x.b.length);
+      x.r = exact - Math.floor(exact);
+    });
+    let left = wanted - items.reduce((a, x) => a + x.q, 0);
+    shuffle(items)
+      .sort((a, b) => b.r - a.r)
+      .forEach((x) => {
+        if (left > 0 && x.q < x.b.length) { x.q++; left--; }
+      });
+    items.forEach((x) => { draw.push(...x.b.splice(0, x.q)); });
+  }
   while (draw.length < wanted) {
     let progressed = false;
     for (const bucket of buckets) {
