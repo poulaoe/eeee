@@ -109,7 +109,7 @@ body.setup h1,body.setup .sub{display:none}
 <div style="text-align:center;margin:14px 0"><button id="fin" class="fin">✅ Terminer et corriger</button></div>
 <div id="res"></div>
 </div>
-<script src="Marche-video-bank.js?v=20"></script>
+<script src="Marche-video-bank.js?v=21"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
 <script src="report-btn.js"></script>
@@ -128,7 +128,7 @@ function units(s){
       if(q.q.includes(r[1])&&q.q.includes(r[2])&&q.q.includes('plan '+r[3])&&(/^Sans l'orthèse/.test(q.q)===/^Sans l'orthèse/.test(c.q))){u.qs.push(c);u.length++;used.add(j)}});
     U.push(u)});
   Q.forEach((q,i)=>{if(!used.has(i))U.push({i,qs:[q],length:1})});
-  U.forEach(u=>{if(/les altérations de ce patient/.test(u.qs[0].q))u.i=1e6+u.i});
+  U.forEach(u=>{if(/les altérations de ce patient|quel type de cause explique/.test(u.qs[0].q))u.i=1e6+u.i});
   return U.sort((a,b)=>a.i-b.i);
 }
 function draw(){
@@ -144,7 +144,11 @@ function draw(){
   let left=N;P0=[];
   for(const s of order){if(left<=0)break;if(!EXAM&&N>=999&&!BANK.includes(s))break;const k=Math.min(left,s.questions.length);
     const U=units(s);let pick=[],cnt=0;
-    if(k===s.questions.length)pick=U;else{for(const u of sh(U)){if(cnt+u.length<=k){pick.push(u);cnt+=u.length}}pick.sort((a,b)=>a.i-b.i)}
+    if(k===s.questions.length)pick=U;else{const G=u=>u.i>=1e6,hasAlt=()=>pick.some(u=>u.qs.some(q=>/altération observez-vous dans/.test(q.q)));
+      // une question « cause » générale n'est posée que si une question « altération » du même patient est posée avant
+      for(const u of sh(U.filter(u=>!G(u)))){if(cnt+u.length<=k){pick.push(u);cnt+=u.length}}
+      for(const u of U.filter(G)){if(hasAlt()&&cnt+u.length<=k){pick.push(u);cnt+=u.length}}
+      pick.sort((a,b)=>a.i-b.i)}
     const qs=[].concat(...pick.map(u=>u.qs));if(!qs.length)continue;
     P0.push({s,qs});left-=qs.length}
   try{const used=P0.map(x=>key(x.s));rec=rec.filter(k=>!used.includes(k)).concat(used).slice(-12);localStorage.setItem('mvRecent',JSON.stringify(rec))}catch(_){}
