@@ -2122,8 +2122,13 @@ function showResults() {
       const red5 = self.reduce((a, v) => a + (v || 0), 0) / n * 5;
       const tot = qcm5 + red5;
       const col = tot >= 5 ? "#2ecc71" : tot >= 4 ? "#f39c12" : "#e74c3c";
-      totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>${red5.toFixed(2).replace(".", ",")}</b> / 5 = <b style="color:${col};font-size:1.2rem">${tot.toFixed(2).replace(".", ",")} / 10</b>` +
-        (graded < n ? `<div style="color:#f39c12;font-size:.8rem">${n - graded} question(s) rédigée(s) pas encore notée(s), comptée(s) 0.</div>` : `<div style="color:#2ecc71;font-size:.8rem">Toutes les questions rédigées sont notées.</div>`);
+      if (graded < n) {
+        totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>?</b> / 5` +
+          `<div style="color:#f39c12;font-size:.9rem;margin-top:4px">⚠️ Ta note sur 10 n'est pas encore calculée : ${n - graded} question(s) rédigée(s) à noter. Descends à chaque question rédigée, clique « Voir la réponse » puis un bouton « Je me note ».</div>` +
+          `<div style="color:#aab;font-size:.8rem">Pour l'instant : ${qcm5.toFixed(2).replace(".", ",")} / 10 si tout le rédigé était faux, ${(qcm5 + 5).toFixed(2).replace(".", ",")} / 10 si tout était juste.</div>`;
+        return;
+      }
+      totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>${red5.toFixed(2).replace(".", ",")}</b> / 5 = <b style="color:${col};font-size:1.2rem">${tot.toFixed(2).replace(".", ",")} / 10</b><div style="color:#2ecc71;font-size:.8rem">Toutes les questions rédigées sont notées.</div>`;
     };
     resultsEl.querySelectorAll(".qc-self").forEach((row) => {
       const i = +row.dataset.i;
