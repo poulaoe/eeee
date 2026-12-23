@@ -18,6 +18,7 @@
       question:String(cur.question||'').slice(0,500),chapter:cur.chapter||'',description:desc||'',type:'report'};
     try{var k='qcm_feedback_reports_v1',a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift(r);localStorage.setItem(k,JSON.stringify(a.slice(0,200)))}catch(_){}
     try{if(window.QCM_REMOTE&&typeof window.QCM_REMOTE.pushFeedback==='function')window.QCM_REMOTE.pushFeedback(r).catch(function(){})}catch(_){}
+    if(window.QCM_REMOTE&&window.QCM_REMOTE.flagKey){flags[window.QCM_REMOTE.flagKey(r.subject,r.chapter,r.question)]=true;paintFlags()}
     if(btnRef){btnRef.textContent='✔ Signalé';btnRef.disabled=true}}
   window.qcmReport=function(info,btn){cur=info;btnRef=btn||null;var m=modal();document.getElementById('qr-q').textContent=info.question||'';document.getElementById('qr-d').value='';m.style.display='flex';document.getElementById('qr-d').focus()};
 
@@ -29,4 +30,15 @@
     var go=function(){var t=inp.value.trim();if(!t)return;cur=info;send(t);w.innerHTML='<span class="qr-ok">✔ Signalé avec ton commentaire, merci !</span>'};
     b.onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()}};
   var st2=document.createElement('style');st2.textContent='.qr-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.qr-ok{color:var(--ok);font-weight:800}.qr-in{flex:1;min-width:160px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px 10px;font:inherit}.qr-plus{border-radius:10px;padding:8px 12px;font-weight:800;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}';document.head.appendChild(st2);
+
+  // Repère « question signalée » : qcmFlag() renvoie un bandeau caché, affiché si la question est dans la liste.
+  var FLAGS_KEY='qcm_open_flags_v1',flags={};
+  try{flags=JSON.parse(localStorage.getItem(FLAGS_KEY)||'{}')||{}}catch(_){}
+  function paintFlags(){document.querySelectorAll('.qflag').forEach(function(el){el.hidden=!flags[el.dataset.fk]})}
+  window.qcmFlag=function(subject,chapter,question){
+    var R=window.QCM_REMOTE;if(!R||!R.flagKey)return'';var k=R.flagKey(subject,chapter,question);
+    return '<div class="qflag" data-fk="'+k+'"'+(flags[k]?'':' hidden')+'><i class="i i-flag"></i><span><b>Question signalée.</b> La réponse est peut-être fausse, vérifie dans ton cours.</span></div>'};
+  function loadFlags(){var R=window.QCM_REMOTE;if(!R||!R.fetchFlags)return;
+    R.fetchFlags().then(function(f){flags=f;try{localStorage.setItem(FLAGS_KEY,JSON.stringify(f))}catch(_){}paintFlags()}).catch(function(){})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadFlags);else loadFlags();
 })();

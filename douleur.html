@@ -103,7 +103,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
   .qnav{justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 <div id="home">
@@ -118,7 +118,6 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">S'entraîner</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel blanc</button>
-      <button class="module-tab" id="tab-feedback" type="button" onclick="switchModule('feedback')">Feedback</button>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px">
       <label for="global-timer" style="display:block;color:var(--text);margin-bottom:8px;font-size:.84rem">Durée du quiz (min)</label>
@@ -187,9 +186,6 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
         </div>
       </div>
       <div class="module-hint">Comme le jour J : le tirage couvre tous les chapitres et change à chaque essai.</div>
-    </div>
-    <div class="module-panel" id="module-feedback">
-      <!-- Feedback content loaded by renderFeedbackPanel() -->
     </div>
     <div class="module-panel" id="module-chat">
       <!-- Chat content loaded by renderChatPanel() -->
@@ -920,6 +916,7 @@ function buildUI(){
 
       ${q.type === 'fausse' || q.type === 'vraie' ? `<div class="qtag ${tc}">${tt}</div>` : ''}
       <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>
+      ${activeModule !== 'partiel' && window.qcmFlag ? window.qcmFlag('Douleur', q.ch, q.q) : ''}
       <div class="opts" id="opts-${i}">
         ${shuffledOpts[i].map((o, oi) => `<button class="opt" id="opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join('')}
       </div>
@@ -1027,6 +1024,7 @@ function showResults(){
     corrHTML += `<div class="corr-item ${cls || 'good'}" data-kind="${cls || 'good'}">
       <div class="ch-badge">${escapeHtml(q.ch)}</div>
       <div class="corr-q">${escapeHtml(q.q)}</div>
+      ${window.qcmFlag ? window.qcmFlag('Douleur', q.ch, q.q) : ''}
       <div class="corr-ans">Ta réponse : <span class="${ua === ca ? 'corr-ok' : 'corr-ko'}">${escapeHtml(ut)}</span></div>
       <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
       <div class="corr-expl">${escapeHtml(q.e)}</div>
@@ -1172,9 +1170,9 @@ if (globalTimerDouleur && partielTimerDouleur) {
 }
 </script>
   <script src="remote-config.js"></script>
-<script src="remote-sync.js?v=2"></script>
+<script src="remote-sync.js?v=3"></script>
 <script src="chat-bubble.js?v=2"></script>
 <script src="home-stats.js?v=3"></script>
-<script src="report-btn.js?v=2"></script>
+<script src="report-btn.js?v=3"></script>
 </body>
 </html>

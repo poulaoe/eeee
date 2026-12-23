@@ -75,7 +75,7 @@ body.setup h1,body.setup .sub{display:none}
 .bigstart b{font-size:20px}.bigstart small{font-weight:600;font-size:13px;opacity:.92}
 #startTrain{background:var(--accent);box-shadow:none;color:var(--on-accent)}
 #startExam{background:var(--accent);box-shadow:none;color:var(--on-accent)}
-</style><link rel="stylesheet" href="theme.css?v=3">
+</style><link rel="stylesheet" href="theme.css?v=4">
 </head><body class="setup"><div class="wrap">
 <div class="top"><button type="button" onclick="location.href='biomec.html'">Retour Biomec</button><button type="button" onclick="location.href='index.html'">Accueil</button></div>
 <h1>Marche patho en vidéo</h1>
@@ -111,8 +111,8 @@ body.setup h1,body.setup .sub{display:none}
 </div>
 <script src="Marche-video-bank.js?v=22"></script>
 <script src="remote-config.js"></script>
-<script src="remote-sync.js?v=2"></script>
-<script src="report-btn.js?v=2"></script>
+<script src="remote-sync.js?v=3"></script>
+<script src="report-btn.js?v=3"></script>
 <script>
 {
 const ALL=window.MARCHE_VIDEO_BANK||[];const PROF=['IV_IsstW-gA','ihz74Zv6D84','khuHQ-Nx5bM','0CdEPm-VYwA','7jJVj2ZNk_E','ntzzSZW8plk','9PO8BwtrBSU','Rk7vzPpvQ_E','O1QibgYaKbY','N9tJ7I4ls6I','4WzMGykqM1Q','9D8CmMabNJY','3AzshMAnImg'];let BANK=ALL.filter(s=>PROF.includes(s.video)),L='ABCD',$=id=>document.getElementById(id);
@@ -159,12 +159,13 @@ function draw(){
 }
 const all=()=>P.flatMap(p=>p.qs.map(x=>({x,s:p.s})));
 function yt(cmd){try{$('yt').contentWindow.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'*')}catch(_){}}
+const flag=(s,x)=>window.qcmFlag?qcmFlag('Marche vidéo',s.sujet,x.q.q):'';
 function show(){
   const p=P[cur];if(!p)return;
   if(loaded!==p.s.video){loaded=p.s.video;$('yt').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(p.s.video)+'?enablejsapi=1&mute=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)}
   $('ytl').href=p.s.url;$('suj').textContent='SUJET '+(cur+1)+' / '+P.length+' : '+p.s.sujet;
   $('qs').innerHTML=p.qs.map(x=>{const g=x.o.findIndex(o=>o.k===0),a=ans[x.n];
-    return '<div class="q"><div class="qt">'+(x.n+1)+'. '+esc(x.q.q)+'</div>'+x.o.map((o,m)=>{let c='op';if(done){if(m===g)c+=' ok';else if(a!=null&&m===a)c+=' ko'}else if(m===a)c+=' sel';return '<button class="'+c+'" data-n="'+x.n+'" data-m="'+m+'">'+L[m]+'. '+esc(o.t)+'</button>'}).join('')+
+    return '<div class="q"><div class="qt">'+(x.n+1)+'. '+esc(x.q.q)+'</div>'+(EXAM&&!done?'':flag(p.s,x))+x.o.map((o,m)=>{let c='op';if(done){if(m===g)c+=' ok';else if(a!=null&&m===a)c+=' ko'}else if(m===a)c+=' sel';return '<button class="'+c+'" data-n="'+x.n+'" data-m="'+m+'">'+L[m]+'. '+esc(o.t)+'</button>'}).join('')+
     (done&&a!=null?'<div class="ex">'+(a===g?'':'')+esc(x.q.e)+(x.q.src==='mg'?' (étiquette officielle Mission Gait)':x.q.src==='claude'?' non officiel':'')+'</div>':'')+
     (done&&a!=null?'<button class="rrep" data-rr="'+x.n+'">Je pense que la correction est fausse</button>':'')+(!done?'<button class="clrq" data-c="'+x.n+'"'+(a==null?' disabled':'')+' style="margin-top:6px;background:transparent;border:2px solid var(--accent);color:var(--text);font-weight:800;border-radius:10px;padding:8px 12px;opacity:'+(a==null?'.4':'1')+'">Effacer la sélection</button>':'')+'</div>'}).join('');
   $('prev').disabled=cur===0;$('next').disabled=cur===P.length-1;
@@ -213,7 +214,7 @@ $('fin').onclick=()=>{if(done)return;done=true;yt('pauseVideo');if(run)$('go').c
   h+='<div class="rmod"><div class="rmod-t">Correction</div><div class="cfilt"><button class="cf on" data-f="rko">Mes erreurs ('+(nb-ok)+')</button><button class="cf" data-f="rbl">Sans réponse ('+blank+')</button><button class="cf" data-f="rok">Justes ('+ok+')</button><button class="cf" data-f="all">Tout</button></div><div id="mv-corr" data-f="rko">';
   P.forEach(p=>{const qs=p.qs;if(!qs.length)return;
     h+='<div class="rpat"><div class="rpt">'+esc(p.s.sujet)+'</div>'+qs.map(x=>{const a=ans[x.n],g=x.o.findIndex(o=>o.k===0),good=a===g,bl=a==null;
-      return '<div class="rq '+(bl?'rbl':good?'rok':'rko')+'"><div class="rqt"><b>'+(bl?'':good?'':'')+' '+(x.n+1)+'.</b> '+esc(x.q.q)+'</div>'+
+      return '<div class="rq '+(bl?'rbl':good?'rok':'rko')+'"><div class="rqt"><b>'+(bl?'':good?'':'')+' '+(x.n+1)+'.</b> '+esc(x.q.q)+'</div>'+flag(p.s,x)+
       (bl?'<div class="ra">Pas de réponse</div><div class="ra ok">Bonne réponse : '+esc(x.o[g].t)+'</div>':good?'<div class="ra ok">Ta réponse : '+esc(x.o[a].t)+'</div>':'<div class="ra ko">Ta réponse : '+esc(x.o[a].t)+'</div><div class="ra ok">Bonne réponse : '+esc(x.o[g].t)+'</div>')+
       '<div class="rex">'+esc(x.q.e)+(x.q.src==='claude'?' non officiel':'')+'</div>'+(bl?'':'<button class="rrep" data-rr="'+x.n+'">Je pense que la correction est fausse</button>')+'</div>'}).join('')+'</div>'});
   h+='</div><div class="cempty">Rien ici</div></div>';

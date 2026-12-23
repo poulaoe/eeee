@@ -99,6 +99,7 @@ button .i,.bio-vid .i{color:inherit}
 .i-clipboard-list{--i:url(icons/line/clipboard-list.svg)}
 .i-dna{--i:url(icons/line/dna.svg)}
 .i-dumbbell{--i:url(icons/line/dumbbell.svg)}
+.i-flag{--i:url(icons/line/flag.svg)}
 .i-footprints{--i:url(icons/line/footprints.svg)}
 .i-heart-pulse{--i:url(icons/line/heart-pulse.svg)}
 .i-hourglass{--i:url(icons/line/hourglass.svg)}
@@ -117,3 +118,11 @@ button .i,.bio-vid .i{color:inherit}
 .i-wind{--i:url(icons/line/wind.svg)}
 .i-zap{--i:url(icons/line/zap.svg)}
 iframe{color-scheme:normal}
+
+/* Question signalée par un étudiant */
+.qflag{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:8px;background:var(--warn-soft);color:var(--text);font-size:.86rem;line-height:1.4;text-align:left}
+.qflag[hidden]{display:none}
+.qflag .i{flex:none;margin-top:2px;color:var(--warn)}
+
+/* Téléphone : les boutons sous la question passent à la ligne au lieu de sortir de l'écran */
+@media (max-width:520px){.qnav{flex-wrap:wrap}.qnav .btn{flex:1 1 40%}.qnav>span:empty{display:none}}

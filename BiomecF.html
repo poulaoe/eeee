@@ -82,7 +82,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .chapter-chip{display:inline-block;margin:5px 6px 0 0;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;cursor:pointer;font-size:.78rem}
 .chapter-chip:hover{border-color:var(--accent);color:var(--text)}
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 <div id="home">
@@ -97,7 +97,6 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">S'entraîner</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel blanc</button>
-      <button class="module-tab" id="tab-feedback" type="button" onclick="switchModule('feedback')">Feedback</button>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px">
       <label for="global-timer" style="display:block;color:var(--text);margin-bottom:8px;font-size:.84rem">Durée du quiz (min)</label>
@@ -162,9 +161,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       </div>
       <div class="module-hint">Comme le jour J : le tirage couvre tous les chapitres et change à chaque essai.</div>
     </div>
-    <div class="module-panel" id="module-feedback">
-      <!-- Feedback content loaded by renderFeedbackPanel() -->
-    </div>    <div class="module-panel" id="module-chat">
+    <div class="module-panel" id="module-chat">
       <!-- Chat content loaded by renderChatPanel() -->
     </div>    <div class="stat-grid">
       <div class="stat"><span id="sc1">0</span>Chapitres</div>
@@ -223,8 +220,8 @@ if (!window.BANK.length) {
 }
 </script>
 <script src="remote-config.js"></script>
-<script src="remote-sync.js?v=2"></script>
-<script src="report-btn.js?v=2"></script>
-<script src="sandbox.js?v=13"></script>
+<script src="remote-sync.js?v=3"></script>
+<script src="report-btn.js?v=3"></script>
+<script src="sandbox.js?v=14"></script>
 </body>
 </html>
