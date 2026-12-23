@@ -106,11 +106,11 @@ function showFatalInitError(error) {
     error && error.message ? error.message : String(error || "Erreur inconnue");
   const stack =
     error && error.stack
-      ? `<pre style="white-space:pre-wrap;margin-top:10px;color:#ffd2d2">${error.stack}</pre>`
+      ? `<pre style="white-space:pre-wrap;margin-top:10px;color:var(--text)">${error.stack}</pre>`
       : "";
   document.body.innerHTML = `
-    <div style="max-width:820px;margin:40px auto;padding:20px;border-radius:12px;background:#2b1a1a;border:1px solid #a94442;color:#ffdede;font-family:Segoe UI,system-ui,sans-serif">
-      <h2 style="margin-bottom:10px;color:#ff8a8a">Erreur de chargement de la page</h2>
+    <div style="max-width:820px;margin:40px auto;padding:20px;border-radius:12px;background:var(--surface2);border:1px solid var(--accent);color:var(--text);font-family:Segoe UI,system-ui,sans-serif">
+      <h2 style="margin-bottom:10px;color:var(--accent)">Erreur de chargement de la page</h2>
       <p style="margin-bottom:8px">La page a rencontré une erreur JavaScript pendant l'initialisation.</p>
       <p style="margin-bottom:8px"><strong>Détail :</strong> ${message}</p>
       <p style="margin-bottom:0">Recharge la page (Ctrl+F5). Si l'erreur persiste, envoie ce message.</p>
@@ -353,23 +353,23 @@ function styleOptionsPanel() {
   const style = document.createElement("style");
   style.id = "sandbox-enhanced-style";
   style.textContent = `
-    .options-shell{background:linear-gradient(180deg,#0f2f52,#0c2747);border:1px solid #29507a;border-radius:14px;padding:14px 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-    .options-shell .option-heading{font-size:.82rem;font-weight:800;letter-spacing:.08em;color:#c8dcf7;text-transform:uppercase;margin-bottom:10px}
-    .options-shell label{display:block;color:#d8e5f8;font-size:.86rem;margin-bottom:8px}
-    .options-shell select,.options-shell input[type='number'],.options-shell input[type='text'],.options-shell input[type='password']{width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid #3f5f84;background:#0a1e38;color:#ecf4ff}
+    .options-shell{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:none}
+    .options-shell .option-heading{font-size:.82rem;font-weight:800;letter-spacing:.08em;color:var(--text);text-transform:uppercase;margin-bottom:10px}
+    .options-shell label{display:block;color:var(--text);font-size:.86rem;margin-bottom:8px}
+    .options-shell select,.options-shell input[type='number'],.options-shell input[type='text'],.options-shell input[type='password']{width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid var(--accent);background:var(--surface2);color:var(--text)}
     .options-row{display:grid;grid-template-columns:1fr;gap:10px}
-    .option-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #355a87;background:#0b223d;border-radius:999px;color:#d6e6ff;font-size:.82rem;margin-right:7px;margin-bottom:8px}
+    .option-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--accent);background:var(--surface2);border-radius:999px;color:var(--text);font-size:.82rem;margin-right:7px;margin-bottom:8px}
     .option-chip input{width:auto;margin:0}
-    .account-shell{margin-top:14px;background:linear-gradient(180deg,#152d24,#11251e);border:1px solid #2f5c4d;border-radius:14px;padding:14px}
-    .account-shell h3{font-size:.95rem;color:#73d5a7;margin-bottom:8px}
-    .account-shell p{color:#b2c8c0;font-size:.82rem;line-height:1.45;margin-bottom:10px}
+    .account-shell{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .account-shell h3{font-size:.95rem;color:var(--accent);margin-bottom:8px}
+    .account-shell p{color:var(--muted);font-size:.82rem;line-height:1.45;margin-bottom:10px}
     .account-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .account-btn{padding:8px 12px;border-radius:9px;border:1px solid #3f6b5c;background:#17342a;color:#d2f5e7;cursor:pointer;font-weight:700;font-size:.82rem}
+    .account-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;font-weight:700;font-size:.82rem}
     .account-btn:hover{filter:brightness(1.08)}
-    .account-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#1d4435;color:#8ef0be;font-size:.78rem;font-weight:700;margin-bottom:10px}
-    .history-list{margin-top:10px;max-height:180px;overflow:auto;border-top:1px solid #2b5144;padding-top:8px}
-    .history-item{font-size:.78rem;color:#cde2da;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-    .chapter-chip.active{border-color:#e74c3c;background:rgba(231,76,60,.18);color:#fff}
+    .account-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--surface2);color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:10px}
+    .history-list{margin-top:10px;max-height:180px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+    .history-item{font-size:.78rem;color:var(--text);padding:7px 0;border-bottom:1px solid var(--line)}
+    .chapter-chip.active{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
   `;
   document.head.appendChild(style);
   const sandboxOptions =
@@ -622,29 +622,29 @@ function renderFeedbackPanel() {
   const panel = document.getElementById("module-feedback");
   if (!panel) return;
   const reports = loadFeedbackReports();
-  let html = `<div class="feedback-section"><h3>📋 Signalements de questions</h3><p style="font-size:.82rem;color:#aab;margin-bottom:12px">Questions signalées comme potentiellement erronées</p>`;
+  let html = `<div class="feedback-section"><h3>Signalements de questions</h3><p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Questions signalées comme potentiellement erronées</p>`;
   if (reports.length === 0) {
     html +=
-      '<div style="color:#888;font-size:.85rem">Aucun signalement pour le moment.</div>';
+      '<div style="color:var(--muted);font-size:.85rem">Aucun signalement pour le moment.</div>';
   } else {
     reports.slice(0, 20).forEach((r) => {
-      html += `<div style="background:#0f3460;border-radius:8px;padding:10px;margin-bottom:8px;border-left:3px solid #e74c3c">
-        <div style="font-size:.78rem;color:#999">${r.date ? new Date(r.date).toLocaleString("fr-FR") : "N/A"} • ${r.chapter} • ${r.subject}</div>
-        <div style="font-size:.82rem;color:#dde;margin:6px 0">${r.question}</div>
-        <div style="font-size:.78rem;color:#aab;font-style:italic">"${r.description}"</div>
-        <div style="font-size:.76rem;color:#777;margin-top:4px">Par: ${r.user}</div>
+      html += `<div style="background:var(--surface2);border-radius:8px;padding:10px;margin-bottom:8px;border-left:3px solid var(--accent)">
+        <div style="font-size:.78rem;color:var(--muted)">${r.date ? new Date(r.date).toLocaleString("fr-FR") : "N/A"} • ${r.chapter} • ${r.subject}</div>
+        <div style="font-size:.82rem;color:var(--text);margin:6px 0">${r.question}</div>
+        <div style="font-size:.78rem;color:var(--muted);font-style:italic">"${r.description}"</div>
+        <div style="font-size:.76rem;color:var(--muted);margin-top:4px">Par: ${r.user}</div>
       </div>`;
     });
   }
   html += `</div>
-    <div class="feedback-section" style="margin-top:20px;border-top:1px solid #2d2d50;padding-top:16px">
-      <h3>💬 Formulaire de contact</h3>
-      <p style="font-size:.82rem;color:#aab;margin-bottom:12px">Envoie un message direct</p>
+    <div class="feedback-section" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
+      <h3>Formulaire de contact</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Envoie un message direct</p>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <textarea id="contact-message" placeholder="Écris ton message..." style="background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;min-height:80px;font-family:inherit;font-size:.85rem;resize:vertical"></textarea>
-        <button onclick="sendContactMessage()" style="background:#27ae60;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem">Envoyer</button>
+        <textarea id="contact-message" placeholder="Écris ton message..." style="background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-height:80px;font-family:inherit;font-size:.85rem;resize:vertical"></textarea>
+        <button onclick="sendContactMessage()" style="background:var(--accent);color:var(--on-accent);border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem">Envoyer</button>
       </div>
-      <div id="contact-status" style="margin-top:8px;font-size:.78rem;color:#aab"></div>
+      <div id="contact-status" style="margin-top:8px;font-size:.78rem;color:var(--muted)"></div>
     </div>`;
   panel.innerHTML = html;
 }
@@ -654,16 +654,16 @@ function renderChatPanel() {
   if (!panel) return;
   panel.innerHTML = `
     <div class="chat-section" style="display:flex;flex-direction:column;height:400px">
-      <h3>💬 Chat public</h3>
-      <p style="font-size:.82rem;color:#aab;margin-bottom:12px">Discute avec d'autres utilisateurs</p>
-      <div id="quiz-chat-messages" style="flex:1;overflow-y:auto;background:#0f2847;border:1px solid #2d2d50;border-radius:8px;padding:10px;margin-bottom:10px;font-size:.8rem;display:flex;flex-direction:column;gap:8px">
-        <div style="color:#666;text-align:center;padding:20px">⏳ Chargement...</div>
+      <h3>Chat public</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Discute avec d'autres utilisateurs</p>
+      <div id="quiz-chat-messages" style="flex:1;overflow-y:auto;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;font-size:.8rem;display:flex;flex-direction:column;gap:8px">
+        <div style="color:var(--muted);text-align:center;padding:20px">Chargement...</div>
       </div>
       <div style="display:flex;gap:8px;align-items:flex-end">
-        <textarea id="quiz-chat-input" placeholder="Message rapide..." style="flex:1;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:8px;color:#fff;min-height:40px;max-height:80px;font-family:inherit;font-size:.82rem;resize:vertical" maxlength="2000"></textarea>
-        <button onclick="sendQuizChatMessage()" style="background:#27ae60;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.8rem;white-space:nowrap">Envoyer</button>
+        <textarea id="quiz-chat-input" placeholder="Message rapide..." style="flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text);min-height:40px;max-height:80px;font-family:inherit;font-size:.82rem;resize:vertical" maxlength="2000"></textarea>
+        <button onclick="sendQuizChatMessage()" style="background:var(--accent);color:var(--on-accent);border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.8rem;white-space:nowrap">Envoyer</button>
       </div>
-      <div id="quiz-chat-status" style="margin-top:6px;font-size:.76rem;color:#777"></div>
+      <div id="quiz-chat-status" style="margin-top:6px;font-size:.76rem;color:var(--muted)"></div>
     </div>`;
   loadQuizChatMessages();
   if (window.__qcmQuizChatInterval) clearInterval(window.__qcmQuizChatInterval);
@@ -687,12 +687,12 @@ async function loadQuizChatMessages() {
     if (status) status.textContent = "";
     if (!Array.isArray(messages)) {
       container.innerHTML =
-        '<div style="color:#666">Erreur chargement messages</div>';
+        '<div style="color:var(--muted)">Erreur chargement messages</div>';
       return;
     }
     if (messages.length === 0) {
       container.innerHTML =
-        '<div style="color:#888;text-align:center;padding:20px">Aucun message. Sois le premier !</div>';
+        '<div style="color:var(--muted);text-align:center;padding:20px">Aucun message. Sois le premier !</div>';
       return;
     }
     container.innerHTML = messages
@@ -704,12 +704,12 @@ async function loadQuizChatMessages() {
             })
           : "N/A";
         const isOwn = msg.user === (currentUser || "Invité");
-        return `<div style="background:${isOwn ? "rgba(52,152,219,0.15)" : "rgba(255,255,255,0.06)"};border-radius:6px;padding:8px;border-left:2px solid ${isOwn ? "#3498db" : "#27ae60"}">
+        return `<div style="background:${isOwn ? "var(--accent-soft)" : "var(--surface2)"};border-radius:6px;padding:8px;border-left:2px solid ${isOwn ? "var(--accent)" : "var(--ok)"}">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-          <span style="font-weight:700;color:#a8d8ff">${escapeHtml(msg.user)}</span>
-          <span style="color:#666;font-size:.75rem">${time}</span>
+          <span style="font-weight:700;color:var(--text)">${escapeHtml(msg.user)}</span>
+          <span style="color:var(--muted);font-size:.75rem">${time}</span>
         </div>
-        <div style="color:#d4e4f7">${escapeHtml(msg.message)}</div>
+        <div style="color:var(--text)">${escapeHtml(msg.message)}</div>
       </div>`;
       })
       .join("");
@@ -909,11 +909,11 @@ function ensureQcControls() {
   const saved = readQcSettings();
   const opts = (max, val) =>
     Array.from({ length: max + 1 }, (_, i) => `<option value="${i}"${i === val ? " selected" : ""}>${i}</option>`).join("");
-  const selStyle = "width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff";
-  const lblStyle = "display:block;color:#ccd;margin-bottom:6px;font-size:.84rem";
+  const selStyle = "width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)";
+  const lblStyle = "display:block;color:var(--text);margin-bottom:6px;font-size:.84rem";
   const box = document.createElement("div");
   box.id = "qc-box";
-  box.style.cssText = "background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
+  box.style.cssText = "background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
   box.innerHTML = `
     <div style="display:grid;grid-template-columns:${kinds ? "1fr 1fr" : "1fr"};gap:10px">
       <div>
@@ -925,7 +925,7 @@ function ensureQcControls() {
         <select id="qc-grandes" style="${selStyle}">${opts(Math.min(nG, 6), Math.min(saved.grandes, nG))}</select>
       </div>` : ""}
     </div>
-    <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">À la fin du quiz, sous la note. Mets 0 pour ne pas en avoir.</div>`;
+    <div style="font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px">À la fin du quiz, sous la note. Mets 0 pour ne pas en avoir.</div>`;
   anchor.insertAdjacentElement("afterend", box);
   const save = () => {
     try { localStorage.setItem(qcSettingsKey(), JSON.stringify(currentQcSettings())); } catch (e) {}
@@ -954,7 +954,7 @@ function initSandboxPage() {
     const accountZone = document.getElementById("account-zone");
     messageZone = document.createElement("div");
     messageZone.id = "message-zone";
-    messageZone.style.color = "#9fb0c8";
+    messageZone.style.color = "var(--muted)";
     messageZone.style.fontSize = ".86rem";
     messageZone.style.lineHeight = "1.45";
     messageZone.style.margin = "0 0 10px";
@@ -1100,7 +1100,7 @@ function renderChapterList() {
   );
   if (chapters.length === 0) {
     preview.innerHTML =
-      '<div style="color:#aaa;font-size:.9rem">Pas de chapitres disponibles.</div>';
+      '<div style="color:var(--muted);font-size:.9rem">Pas de chapitres disponibles.</div>';
     return;
   }
   chapters.forEach((ch) => {
@@ -1138,19 +1138,19 @@ function renderChapterList() {
     list.style.display = "block";
     list.style.marginTop = "8px";
     list.style.marginBottom = "12px";
-    list.style.borderTop = "1px solid #2d2d50";
+    list.style.borderTop = "1px solid var(--line)";
     list.style.paddingTop = "8px";
-    list.innerHTML = `<div style="color:#e6eefc;font-weight:700;margin-bottom:8px">${escapeHtml(ch)}</div>`;
+    list.innerHTML = `<div style="color:var(--text);font-weight:700;margin-bottom:8px">${escapeHtml(ch)}</div>`;
     questionBank
       .filter((q) => q.ch === ch)
       .slice(0, 6)
       .forEach((q) => {
         const qi = document.createElement("div");
         qi.style.padding = "8px";
-        qi.style.border = "1px solid #2d2d50";
+        qi.style.border = "1px solid var(--line)";
         qi.style.borderRadius = "8px";
         qi.style.marginBottom = "6px";
-        qi.style.background = "rgba(0,0,0,0.02)";
+        qi.style.background = "var(--surface2)";
         qi.innerHTML = `<strong>Q</strong> ${q.q.length > 140 ? q.q.slice(0, 140) + "…" : q.q}`;
         list.appendChild(qi);
       });
@@ -1540,8 +1540,8 @@ function ensureShuffleLaunchButton() {
     shuffleBtn.id = "shuffle-launch-btn";
     shuffleBtn.type = "button";
     shuffleBtn.className = "btn-start";
-    shuffleBtn.textContent = "🔀 Nouveau tirage";
-    shuffleBtn.style.background = "linear-gradient(135deg,#1f6fb2,#3498db)";
+    shuffleBtn.textContent = "Nouveau tirage";
+    shuffleBtn.style.background = "var(--accent)";
     shuffleBtn.onclick = startFreshShuffleExam;
     actions.appendChild(shuffleBtn);
   }
@@ -1551,7 +1551,7 @@ function ensureFloatingClearButton() {
   if (document.getElementById("floating-clear-btn")) return;
   const style = document.createElement("style");
   style.id = "floating-clear-style";
-  style.textContent = `#floating-clear-btn{position:fixed;right:16px;bottom:16px;z-index:1200;background:#16213e;border:2px solid #e74c3c;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;}#floating-clear-btn:hover{background:#1f2b4d}`;
+  style.textContent = `#floating-clear-btn{position:fixed;right:16px;bottom:16px;z-index:1200;background:var(--surface);border:2px solid var(--accent);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800;box-shadow:none;display:none;}#floating-clear-btn:hover{background:var(--surface2)}`;
   document.head.appendChild(style);
   const button = document.createElement("button");
   button.id = "floating-clear-btn";
@@ -1566,7 +1566,7 @@ function ensureFloatingClearButton() {
 // ============================================================
 function formatTime(s) {
   const m = Math.floor(s / 60);
-  return `⏱ ${m}:${(s % 60).toString().padStart(2, "0")}`;
+  return `${m}:${(s % 60).toString().padStart(2, "0")}`;
 }
 
 function attachTimerToHeader() {
@@ -1577,7 +1577,7 @@ function attachTimerToHeader() {
     timer = document.createElement("div");
     timer.id = "timer";
     timer.style.cssText =
-      "font-weight:800;font-size:1rem;color:#fff;padding:6px 12px;background:#0f2f52;border:1px solid #29507a;border-radius:8px;margin-left:auto";
+      "font-weight:800;font-size:1rem;color:var(--text);padding:6px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;margin-left:auto";
     header.appendChild(timer);
   }
   timer.style.display = "inline-block";
@@ -1772,14 +1772,14 @@ function ensureDisplayToggle() {
   if (!anchor) return;
   const box = document.createElement("div");
   box.id = "display-box";
-  box.style.cssText = "background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
-  box.innerHTML = `<label for="display-mode" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Affichage des questions</label>
-    <select id="display-mode" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+  box.style.cssText = "background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left";
+  box.innerHTML = `<label for="display-mode" style="display:block;color:var(--text);margin-bottom:6px;font-size:.84rem">Affichage des questions</label>
+    <select id="display-mode" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
       <option value="one">Une par une</option>
       <option value="all">Toutes à la suite (comme une copie)</option>
     </select>`;
-  box.innerHTML += `<label for="nb-opts" style="display:block;color:#ccd;margin:10px 0 6px;font-size:.84rem">Propositions par QCM</label>
-    <select id="nb-opts" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+  box.innerHTML += `<label for="nb-opts" style="display:block;color:var(--text);margin:10px 0 6px;font-size:.84rem">Propositions par QCM</label>
+    <select id="nb-opts" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
       <option value="0">Toutes</option>
       <option value="4">4 propositions</option>
       <option value="3">3 propositions</option>
@@ -1823,10 +1823,10 @@ function buildUI() {
           : "tag-direct";
     const tt =
       q.type === "fausse"
-        ? "❌ LAQUELLE EST FAUSSE ?"
+        ? "LAQUELLE EST FAUSSE ?"
         : q.type === "vraie"
-          ? "✅ LAQUELLE EST VRAIE ?"
-          : "❓ QUESTION DIRECTE";
+          ? "LAQUELLE EST VRAIE ?"
+          : "QUESTION DIRECTE";
     const card = document.createElement("div");
     card.className = "qcard" + (i === 0 ? " active" : "");
     card.id = "qcard-" + i;
@@ -1873,17 +1873,17 @@ function renderQcExam() {
   } catch (e) {}
   const box = document.createElement("div");
   box.id = "qc-exam";
-  box.style.cssText = "margin:18px 0;padding:14px;border:1px solid #2d2d50;border-radius:12px;background:rgba(15,52,96,.35)";
+  box.style.cssText = "margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)";
   box.innerHTML =
-    '<div style="font-weight:700;font-size:1rem;margin-bottom:4px">📝 Questions rédigées</div>' +
-    '<div style="color:#aab;font-size:.8rem;margin-bottom:10px">Réponds ici pendant l\'examen (sauvegarde automatique). Le corrigé s\'affiche après « Terminer l\'examen ».</div>' +
+    '<div style="font-weight:700;font-size:1rem;margin-bottom:4px">Questions rédigées</div>' +
+    '<div style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Réponds ici pendant l\'examen (sauvegarde automatique). Le corrigé s\'affiche après « Terminer l\'examen ».</div>' +
     currentQC.map((qc, i) => {
       const item = qc || {};
-      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
+      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">Cas clinique</span>' : "";
       const q = escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>");
-      return `<div style="margin:12px 0"><div style="font-weight:600;font-size:.9rem;color:#dde;line-height:1.45;margin-bottom:6px">${tag}Q${i + 1}. ${q}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}<textarea class="qc-ans" data-i="${i}" rows="5" placeholder="Ta réponse…" style="width:100%;box-sizing:border-box;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;font-family:inherit;font-size:.88rem;line-height:1.45;resize:vertical"></textarea></div>`;
+      return `<div style="margin:12px 0"><div style="font-weight:600;font-size:.9rem;color:var(--text);line-height:1.45;margin-bottom:6px">${tag}Q${i + 1}. ${q}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}<textarea class="qc-ans" data-i="${i}" rows="5" placeholder="Ta réponse…" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);font-family:inherit;font-size:.88rem;line-height:1.45;resize:vertical"></textarea></div>`;
     }).join("") +
-    '<div id="qc-saved" style="color:#8fb3a8;font-size:.75rem"></div>';
+    '<div id="qc-saved" style="color:var(--muted);font-size:.75rem"></div>';
   const zone = document.getElementById("submit-zone");
   zone.parentNode.insertBefore(box, zone);
   box.querySelectorAll(".qc-ans").forEach((t) => {
@@ -1902,7 +1902,7 @@ function renderQcExam() {
     p.className = "pill";
     p.id = "pill-qc";
     p.title = "Questions rédigées";
-    p.textContent = "✍️";
+    p.textContent = "✎";
     p.onclick = () => box.scrollIntoView({ behavior: "smooth", block: "start" });
     pills.appendChild(p);
   }
@@ -2016,8 +2016,8 @@ function showResults() {
         <div class="corr-q">${escapeHtml(item.q || "Question")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}
         <div class="corr-ans">Ta réponse : <span class="${ua === ca ? "corr-ok" : "corr-ko"}">${escapeHtml(ut)}</span></div>
         <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
-        <div class="corr-expl">💡 ${escapeHtml(item.e || "Explication indisponible")}</div>
-        ${ua !== null && ua !== undefined ? `<div style="margin-top:8px"><button class="corr-rep" onclick="(window.qcmQuickReport||function(){openReportModal(${i})})(window.__corrRep[${i}],this)">🚩 Je pense que la correction est fausse</button></div>` : ""}
+        <div class="corr-expl">${escapeHtml(item.e || "Explication indisponible")}</div>
+        ${ua !== null && ua !== undefined ? `<div style="margin-top:8px"><button class="corr-rep" onclick="(window.qcmQuickReport||function(){openReportModal(${i})})(window.__corrRep[${i}],this)">Je pense que la correction est fausse</button></div>` : ""}
       </div>`;
   });
   const sessionSize = Math.max(
@@ -2031,14 +2031,6 @@ function showResults() {
   const maxScore = maxScoreValue.toFixed(2);
   const finalNoteValue = maxScoreValue > 0 ? (raw / maxScoreValue) * 20 : 0;
   const finalNote = finalNoteValue.toFixed(2);
-  const emoji =
-    finalNoteValue >= 7
-      ? "🏆"
-      : finalNoteValue >= 5
-        ? "👍"
-        : finalNoteValue >= 4
-          ? "📖"
-          : "💪";
   const resultDate = buildResultTimestamp();
   try {
     recordLeaderboardResult({
@@ -2066,55 +2058,55 @@ function showResults() {
   const qcHTML = (Array.isArray(currentQC) ? currentQC : [])
     .map((qc, i) => {
       const item = qc || {};
-      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">🩺 Cas clinique</span>' : "";
+      const tag = item.kind === "grande" ? '<span style="display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px">Cas clinique</span>' : "";
       const mine = String((qcAnswers && qcAnswers[i]) || "").trim();
       const mineHTML = mine
-        ? `<div style="background:rgba(46,204,113,.08);border-left:3px solid #2ecc71;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.82rem;color:#dde;line-height:1.5"><b>Ta réponse :</b><br>${escapeHtml(mine).replace(/\n/g, "<br>")}</div>`
-        : `<div style="color:#8a8fa8;font-size:.78rem;margin:4px 0">Pas de réponse écrite.</div>`;
-      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div><div class="qc-self" data-i="${i}" style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:#ccd">Je me note :${[["0", "0"], ["0.25", "¼"], ["0.5", "½"], ["0.75", "¾"], ["1", "Tout bon"]].map(([v, l]) => `<button type="button" data-v="${v}" style="background:#0f3460;border:1px solid #2d2d50;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem">${l}</button>`).join("")}</div></div>`;
+        ? `<div style="background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.82rem;color:var(--text);line-height:1.5"><b>Ta réponse :</b><br>${escapeHtml(mine).replace(/\n/g, "<br>")}</div>`
+        : `<div style="color:var(--muted);font-size:.78rem;margin:4px 0">Pas de réponse écrite.</div>`;
+      return `<div class="qc-item"><div class="qc-q">${tag}Q${i + 1}. ${escapeHtml(String(item.q || "Question courte").replace(/^Q\d+\.\s*/, "")).replace(/\s{2,}(?=[a-e]\) )/g, "<br>")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}${mineHTML}<button class="show-r-btn" id="sbtn-${i}" onclick="toggleR(${i})">Voir la réponse</button><div class="qc-r" id="qcr-${i}">${escapeHtml(item.r || "Réponse indisponible").replace(/ (?=[b-e]\) )/g, "<br>")}</div><div class="qc-self" data-i="${i}" style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--text)">Je me note :${[["0", "0"], ["0.25", "¼"], ["0.5", "½"], ["0.75", "¾"], ["1", "Tout bon"]].map(([v, l]) => `<button type="button" data-v="${v}" style="background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem">${l}</button>`).join("")}</div></div>`;
     })
     .join("");
   const note10 = finalNoteValue / 2;
-  const noteCol = note10 >= 5 ? "#2ecc71" : note10 >= 4 ? "#f39c12" : "#e74c3c";
+  const noteCol = note10 >= 5 ? "var(--ok)" : note10 >= 4 ? "var(--warn)" : "var(--ko)";
   const answered = correct + wrong;
   const chRows = Object.keys(chStats).sort().map((k) => {
     const c = chStats[k], tot = c.ok + c.ko + c.sk, p = tot ? Math.round((c.ok / tot) * 100) : 0;
-    const col = c.ko === 0 && c.ok > 0 ? "#2ecc71" : c.ok >= c.ko ? "#f39c12" : "#e74c3c";
-    return `<div class="chrow"><div class="chname">${escapeHtml(k)}</div><div class="chbar"><div style="width:${p}%;background:${col}"></div></div><div class="chval">${c.ok}/${tot}${c.ko ? ` · <span style="color:#ff7b6b">${c.ko}✗</span>` : ""}</div></div>`;
+    const col = c.ko === 0 && c.ok > 0 ? "var(--ok)" : c.ok >= c.ko ? "var(--warn)" : "var(--ko)";
+    return `<div class="chrow"><div class="chname">${escapeHtml(k)}</div><div class="chbar"><div style="width:${p}%;background:${col}"></div></div><div class="chval">${c.ok}/${tot}${c.ko ? ` · <span style="color:var(--accent)">${c.ko}✗</span>` : ""}</div></div>`;
   }).join("");
   resultsEl.innerHTML = `
-    ${qcHTML ? `<div class="rmod" id="qc-total" style="border:2px solid #3498db"><div class="rmod-t">🧮 Note du partiel complet</div><div id="qc-total-line" style="font-size:1rem;line-height:1.6"></div><div class="rmod-sub">QCM sur 5 + questions rédigées sur 5. Note chaque question rédigée avec le corrigé (« Je me note »).</div></div>` : ""}
+    ${qcHTML ? `<div class="rmod" id="qc-total" style="border:2px solid var(--accent)"><div class="rmod-t">Note du partiel complet</div><div id="qc-total-line" style="font-size:1rem;line-height:1.6"></div><div class="rmod-sub">QCM sur 5 + questions rédigées sur 5. Note chaque question rédigée avec le corrigé (« Je me note »).</div></div>` : ""}
     <div class="rmods">
       <div class="rmod rmod-note">
-        ${qcHTML ? `<div class="rmod-t">🎯 QCM seuls</div>` : ""}
+        ${qcHTML ? `<div class="rmod-t">QCM seuls</div>` : ""}
         <div class="ring" style="--p:${Math.max(0, Math.min(100, note10 * 10))};--c:${noteCol}"><div class="ringin"><b style="color:${noteCol}">${note10.toFixed(1).replace(".", ",")}</b><small>/10</small></div></div>
-        <div class="rmod-sub">${emoji} ${pct}% de bonnes réponses</div>
+        <div class="rmod-sub">${pct}% de bonnes réponses</div>
       </div>
       <div class="rmod rmod-stats">
-        <div class="rmod-t">📊 Bilan</div>
-        <div class="stl ok"><span>✅ Justes</span><b>${correct}</b></div>
-        <div class="stl ko"><span>❌ Faux</span><b>${wrong}</b></div>
-        <div class="stl"><span>⚪ Sans réponse</span><b>${skipped}</b></div>
-        <div class="stl"><span>⏱ Temps</span><b>${mu} min ${su.toString().padStart(2, "0")}</b></div>
+        <div class="rmod-t">Bilan</div>
+        <div class="stl ok"><span>Justes</span><b>${correct}</b></div>
+        <div class="stl ko"><span>Faux</span><b>${wrong}</b></div>
+        <div class="stl"><span>Sans réponse</span><b>${skipped}</b></div>
+        <div class="stl"><span>Temps</span><b>${mu} min ${su.toString().padStart(2, "0")}</b></div>
         <div class="rmod-sub">Barème +${+Number(correctPoints).toFixed(2)} / −${+Number(wrongPoints).toFixed(2)} · brut ${rawScore}/${maxScore}</div>
       </div>
     </div>
-    ${chRows ? `<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>${chRows}</div>` : ""}
-    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions rédigées <span class="rmod-hint">compare ta réponse au corrigé</span></div>${qcHTML}</div>` : ""}
+    ${chRows ? `<div class="rmod"><div class="rmod-t">Par chapitre</div>${chRows}</div>` : ""}
+    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">Questions rédigées <span class="rmod-hint">compare ta réponse au corrigé</span></div>${qcHTML}</div>` : ""}
     <div class="rmod">
-      <div class="rmod-t">📋 Correction</div>
+      <div class="rmod-t">Correction</div>
       <div class="cfilt">
-        <button class="cf on" data-f="wrong">❌ Mes erreurs (${wrong})</button>
-        <button class="cf" data-f="good">✅ Justes (${correct})</button>
-        <button class="cf" data-f="skipped">⚪ Sans réponse (${skipped})</button>
+        <button class="cf on" data-f="wrong">Mes erreurs (${wrong})</button>
+        <button class="cf" data-f="good">Justes (${correct})</button>
+        <button class="cf" data-f="skipped">Sans réponse (${skipped})</button>
         <button class="cf" data-f="all">Tout</button>
       </div>
       <div id="corr-list" data-f="wrong">${corrHTML || '<div class="corr-item skipped">Aucune correction disponible.</div>'}</div>
-      <div class="cempty">Rien ici 👌</div>
+      <div class="cempty">Rien ici</div>
     </div>
     <div style="text-align:center;padding:20px">
-      <div style="color:#8fb3a8;font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte : ${escapeHtml(currentUser)}` : "Connecte-toi pour sauvegarder tes résultats."}</div>
-      <button class="restart-btn" onclick="newExam()">🔄 Nouveau partiel (tirage différent)</button>
+      <div style="color:var(--muted);font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte : ${escapeHtml(currentUser)}` : "Connecte-toi pour sauvegarder tes résultats."}</div>
+      <button class="restart-btn" onclick="newExam()">Nouveau partiel (tirage différent)</button>
     </div>`;
   (function () {
     const list = resultsEl.querySelector("#corr-list"), btns = resultsEl.querySelectorAll(".cf"), empty = resultsEl.querySelector(".cempty");
@@ -2133,21 +2125,21 @@ function showResults() {
       const graded = self.filter((v) => v !== null).length;
       const red5 = self.reduce((a, v) => a + (v || 0), 0) / n * 5;
       const tot = qcm5 + red5;
-      const col = tot >= 5 ? "#2ecc71" : tot >= 4 ? "#f39c12" : "#e74c3c";
+      const col = tot >= 5 ? "var(--ok)" : tot >= 4 ? "var(--warn)" : "var(--ko)";
       if (graded < n) {
         totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>?</b> / 5` +
-          `<div style="color:#f39c12;font-size:.9rem;margin-top:4px">⚠️ Ta note sur 10 n'est pas encore calculée : ${n - graded} question(s) rédigée(s) à noter. Descends à chaque question rédigée, clique « Voir la réponse » puis un bouton « Je me note ».</div>` +
-          `<div style="color:#aab;font-size:.8rem">Pour l'instant : ${qcm5.toFixed(2).replace(".", ",")} / 10 si tout le rédigé était faux, ${(qcm5 + 5).toFixed(2).replace(".", ",")} / 10 si tout était juste.</div>`;
+          `<div style="color:var(--warn);font-size:.9rem;margin-top:4px">Ta note sur 10 n'est pas encore calculée : ${n - graded} question(s) rédigée(s) à noter. Descends à chaque question rédigée, clique « Voir la réponse » puis un bouton « Je me note ».</div>` +
+          `<div style="color:var(--muted);font-size:.8rem">Pour l'instant : ${qcm5.toFixed(2).replace(".", ",")} / 10 si tout le rédigé était faux, ${(qcm5 + 5).toFixed(2).replace(".", ",")} / 10 si tout était juste.</div>`;
         return;
       }
-      totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>${red5.toFixed(2).replace(".", ",")}</b> / 5 = <b style="color:${col};font-size:1.2rem">${tot.toFixed(2).replace(".", ",")} / 10</b><div style="color:#2ecc71;font-size:.8rem">Toutes les questions rédigées sont notées.</div>`;
+      totalEl.innerHTML = `QCM <b>${qcm5.toFixed(2).replace(".", ",")}</b> / 5 + rédigé <b>${red5.toFixed(2).replace(".", ",")}</b> / 5 = <b style="color:${col};font-size:1.2rem">${tot.toFixed(2).replace(".", ",")} / 10</b><div style="color:var(--accent);font-size:.8rem">Toutes les questions rédigées sont notées.</div>`;
     };
     resultsEl.querySelectorAll(".qc-self").forEach((row) => {
       const i = +row.dataset.i;
       row.querySelectorAll("button").forEach((b) => {
         b.onclick = () => {
           self[i] = parseFloat(b.dataset.v);
-          row.querySelectorAll("button").forEach((x) => { const on = x === b; x.style.background = on ? "#3498db" : "#0f3460"; x.style.fontWeight = on ? "700" : "400"; });
+          row.querySelectorAll("button").forEach((x) => { const on = x === b; x.style.background = on ? "var(--accent)" : "var(--surface2)"; x.style.color = on ? "var(--on-accent)" : "var(--text)"; x.style.fontWeight = on ? "700" : "400"; });
           draw();
         };
       });
@@ -2257,64 +2249,64 @@ if (document.readyState === "loading") {
   style.textContent = `
     #chat-bubble-btn {
       position:fixed;bottom:60px;right:16px;z-index:2000;
-      background:linear-gradient(135deg,#27ae60,#229954);
-      color:#fff;border:none;border-radius:50%;width:52px;height:52px;
-      font-size:1.4rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);
+      background:var(--accent);
+      color:var(--on-accent);border:none;border-radius:50%;width:52px;height:52px;
+      font-size:1.4rem;cursor:pointer;box-shadow:none;
       display:flex;align-items:center;justify-content:center;
       transition:transform .2s;
     }
     #chat-bubble-btn:hover{transform:scale(1.1)}
     #chat-bubble-badge {
-      position:absolute;top:-4px;right:-4px;background:#e74c3c;color:#fff;
+      position:absolute;top:-4px;right:-4px;background:var(--accent);color:var(--on-accent);
       border-radius:999px;padding:1px 6px;font-size:.68rem;font-weight:800;
       display:none;animation:chatPulse .8s infinite;
     }
     @keyframes chatPulse{0%,100%{opacity:1}50%{opacity:.5}}
     #chat-mini-panel {
       position:fixed;bottom:120px;right:16px;z-index:2000;
-      width:300px;background:linear-gradient(180deg,#0f3460,#0d2847);
-      border:1px solid #29507a;border-radius:12px;
-      box-shadow:0 8px 32px rgba(0,0,0,.5);display:none;
+      width:300px;background:var(--surface2);
+      border:1px solid var(--line);border-radius:12px;
+      box-shadow:none;display:none;
       flex-direction:column;overflow:hidden;
     }
     #chat-mini-panel.open{display:flex}
     #chat-mini-header {
-      padding:10px 14px;background:#1a4d7a;
+      padding:10px 14px;background:var(--surface2);
       display:flex;justify-content:space-between;align-items:center;
     }
-    #chat-mini-header span{color:#a8d8ff;font-weight:700;font-size:.88rem}
+    #chat-mini-header span{color:var(--text);font-weight:700;font-size:.88rem}
     #chat-mini-close {
-      background:transparent;border:none;color:#fff;cursor:pointer;font-size:1rem;
+      background:transparent;border:none;color:var(--text);cursor:pointer;font-size:1rem;
     }
     #chat-mini-messages {
       max-height:180px;overflow-y:auto;padding:10px;
       display:flex;flex-direction:column;gap:6px;font-size:.78rem;
     }
     .chat-mini-msg {
-      background:rgba(255,255,255,.06);border-radius:6px;padding:7px;
-      border-left:2px solid #27ae60;
+      background:var(--surface2);border-radius:6px;padding:7px;
+      border-left:2px solid var(--accent);
     }
-    .chat-mini-msg.own{border-left-color:#3498db;background:rgba(52,152,219,.1)}
-    .chat-mini-msg-user{font-weight:700;color:#a8d8ff;font-size:.72rem;margin-bottom:3px}
-    .chat-mini-msg-text{color:#d4e4f7}
+    .chat-mini-msg.own{border-left-color:var(--accent);background:var(--accent-soft)}
+    .chat-mini-msg-user{font-weight:700;color:var(--text);font-size:.72rem;margin-bottom:3px}
+    .chat-mini-msg-text{color:var(--text)}
     #chat-mini-input-zone {
-      padding:8px;border-top:1px solid #29507a;
+      padding:8px;border-top:1px solid var(--line);
       display:flex;gap:6px;
     }
     #chat-mini-input {
-      flex:1;background:#0a1e38;border:1px solid #29507a;border-radius:6px;
-      color:#fff;padding:6px 8px;font-size:.78rem;resize:none;
+      flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:6px;
+      color:var(--text);padding:6px 8px;font-size:.78rem;resize:none;
       font-family:inherit;min-height:32px;max-height:60px;
     }
     #chat-mini-send {
-      background:#27ae60;color:#fff;border:none;border-radius:6px;
+      background:var(--accent);color:var(--on-accent);border:none;border-radius:6px;
       padding:6px 10px;cursor:pointer;font-weight:700;font-size:.75rem;
     }
     #chat-mini-link {
-      text-align:center;padding:6px;border-top:1px solid #29507a;
+      text-align:center;padding:6px;border-top:1px solid var(--line);
     }
     #chat-mini-link a {
-      color:#6bb6ff;font-size:.74rem;text-decoration:none;
+      color:var(--accent);font-size:.74rem;text-decoration:none;
     }
   `;
   document.head.appendChild(style);
@@ -2322,7 +2314,7 @@ if (document.readyState === "loading") {
   // Bouton bulle
   const btn = document.createElement("button");
   btn.id = "chat-bubble-btn";
-  btn.innerHTML = '💬<span id="chat-bubble-badge"></span>';
+  btn.innerHTML = '<i class="i i-message-circle"></i><span id="chat-bubble-badge"></span>';
   document.body.appendChild(btn);
 
   // Mini panel
@@ -2330,10 +2322,10 @@ if (document.readyState === "loading") {
   panel.id = "chat-mini-panel";
   panel.innerHTML = `
     <div id="chat-mini-header">
-      <span>💬 Chat</span>
+      <span>Chat</span>
       <button id="chat-mini-close" onclick="document.getElementById('chat-mini-panel').classList.remove('open')">✕</button>
     </div>
-    <div id="chat-mini-messages"><div style="color:#888;text-align:center;padding:10px">⏳ Chargement...</div></div>
+    <div id="chat-mini-messages"><div style="color:var(--muted);text-align:center;padding:10px">Chargement...</div></div>
     <div id="chat-mini-input-zone">
       <textarea id="chat-mini-input" placeholder="Répondre..." maxlength="500"></textarea>
       <button id="chat-mini-send" onclick="sendMiniChatMessage()">→</button>
@@ -2367,7 +2359,7 @@ if (document.readyState === "loading") {
       lastMiniCount = messages.length;
       if (messages.length === 0) {
         container.innerHTML =
-          '<div style="color:#888;text-align:center;padding:10px">Aucun message</div>';
+          '<div style="color:var(--muted);text-align:center;padding:10px">Aucun message</div>';
         return;
       }
       const user =
@@ -2385,7 +2377,7 @@ if (document.readyState === "loading") {
               })
             : "";
           return `<div class="chat-mini-msg ${isOwn ? "own" : ""}">
-          <div class="chat-mini-msg-user">${isOwn ? "👤 Toi" : msg.user} <span style="color:#555;font-weight:400">${time}</span></div>
+          <div class="chat-mini-msg-user">${isOwn ? "Toi" : msg.user} <span style="color:var(--muted);font-weight:400">${time}</span></div>
           <div class="chat-mini-msg-text">${String(msg.message || "")
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")

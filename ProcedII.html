@@ -6,104 +6,104 @@
 <title>Banque Partiel — Proces II (150 questions)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f0;min-height:100vh}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 #home{max-width:600px;margin:40px auto;padding:24px;text-align:center}
-.home-card{background:#16213e;border-radius:16px;padding:32px;border:1px solid #2d2d50}
-.home-card h2{color:#e74c3c;font-size:1.4rem;margin-bottom:12px}
-.home-card p{color:#aaa;font-size:.9rem;line-height:1.6;margin-bottom:20px}
+.home-card{background:var(--surface);border-radius:16px;padding:32px;border:1px solid var(--line)}
+.home-card h2{color:var(--accent);font-size:1.4rem;margin-bottom:12px}
+.home-card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:20px}
 .home-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
 .module-tabs{display:flex;gap:8px;justify-content:center;margin:8px 0 16px;flex-wrap:wrap}
-.module-tab{border:1px solid #2d2d50;background:#0f3460;color:#cfd7e6;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.82rem}
-.module-tab.active{background:#c0392b;color:#fff;border-color:#e74c3c}
-.module-panel{display:none;background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left}
+.module-tab{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.82rem}
+.module-tab.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.module-panel{display:none;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left}
 .module-panel.active{display:block}
-.module-panel label{display:block;color:#ccd;margin-bottom:8px;font-size:.84rem}
-.module-panel select,.module-panel input{width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff}
+.module-panel label{display:block;color:var(--text);margin-bottom:8px;font-size:.84rem}
+.module-panel select,.module-panel input{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)}
 .module-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.module-hint{font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px}
+.module-hint{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px}
 .stat-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.stat{background:#0f3460;border-radius:8px;padding:10px 16px;font-size:.82rem;color:#aac}
-.stat span{display:block;font-size:1.4rem;font-weight:800;color:#e74c3c}
+.stat{background:var(--surface2);border-radius:8px;padding:10px 16px;font-size:.82rem;color:var(--muted)}
+.stat span{display:block;font-size:1.4rem;font-weight:800;color:var(--accent)}
 .btn-start,.restart-btn{border:none;cursor:pointer;font-weight:800}
-.btn-start{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;padding:14px 36px;border-radius:10px;font-size:1rem;letter-spacing:.5px}
-.btn-start:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(192,57,43,.4)}
-.home-btn{padding:7px 10px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:#fff;border-radius:9px;cursor:pointer;font-size:.8rem;font-weight:700;margin-left:8px}
-.home-btn:hover{background:rgba(0,0,0,.35)}
-.toggle-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #2d2d50;border-radius:8px;background:#0f3460;color:#dbe4f5}
+.btn-start{background:var(--accent);color:var(--on-accent);padding:14px 36px;border-radius:10px;font-size:1rem;letter-spacing:.5px}
+.btn-start:hover{transform:translateY(-2px);box-shadow:none}
+.home-btn{padding:7px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:9px;cursor:pointer;font-size:.8rem;font-weight:700;margin-left:8px}
+.home-btn:hover{background:var(--surface2)}
+.toggle-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text)}
 .toggle-row input{width:16px;height:16px}
-#header{background:linear-gradient(135deg,#c0392b,#922b21);padding:14px 22px;display:none;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.5);gap:10px;flex-wrap:wrap}
+#header{background:var(--accent);padding:14px 22px;display:none;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:none;gap:10px;flex-wrap:wrap;color:var(--on-accent)}
 #header h1{font-size:.9rem;font-weight:700;letter-spacing:.5px;line-height:1.3}
-#timer{font-size:1.25rem;font-weight:800;background:rgba(0,0,0,.3);padding:6px 14px;border-radius:20px;min-width:76px;text-align:center;transition:color .3s,background .3s;flex-shrink:0}
-#timer.warn{color:#f39c12;background:rgba(243,156,18,.2)}
-#timer.danger{color:#e74c3c;background:rgba(231,76,60,.3);animation:blink 1s infinite}
+#timer{font-size:1.25rem;font-weight:800;background:var(--surface2);padding:6px 14px;border-radius:20px;min-width:76px;text-align:center;transition:color .3s,background .3s;flex-shrink:0}
+#timer.warn{color:var(--warn);background:var(--warn-soft)}
+#timer.danger{color:var(--ko);background:var(--ko-soft);animation:blink 1s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
-#progress-bar{display:none;background:#16213e;height:4px}
-#progress-fill{height:4px;background:linear-gradient(90deg,#c0392b,#e74c3c);transition:width .3s}
-#nav-pills{display:none;background:#16213e;padding:10px 18px;display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid #2d2d50}
-.pill{width:30px;height:30px;border-radius:50%;border:2px solid #2d2d50;background:transparent;color:#aaa;cursor:pointer;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.pill:hover{border-color:#c0392b;color:#fff}
-.pill.answered{background:#27ae60;border-color:#27ae60;color:#fff}
-.pill.current{border-color:#e74c3c;color:#e74c3c;transform:scale(1.15)}
-.pill.answered.current{background:#c0392b;border-color:#c0392b;color:#fff}
+#progress-bar{display:none;background:var(--surface);height:4px}
+#progress-fill{height:4px;background:var(--accent);transition:width .3s;color:var(--on-accent)}
+#nav-pills{display:none;background:var(--surface);padding:10px 18px;display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--line)}
+.pill{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.pill.answered{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pill.current{border-color:var(--accent);color:var(--accent);transform:scale(1.15)}
+.pill.answered.current{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 #main{display:none;max-width:820px;margin:0 auto;padding:18px}
-.qcard{display:none;background:#16213e;border-radius:12px;padding:22px;margin-bottom:14px;border:1px solid #2d2d50}
+.qcard{display:none;background:var(--surface);border-radius:12px;padding:22px;margin-bottom:14px;border:1px solid var(--line)}
 .qcard.active{display:block;animation:fadein .25s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .qtag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:800;letter-spacing:1px;margin-bottom:8px}
-.tag-neuro{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid rgba(192,57,43,.4)}
-.tag-clinique{background:rgba(52,152,219,.2);color:#3498db;border:1px solid rgba(52,152,219,.4)}
-.tag-physio{background:rgba(39,174,96,.2);color:#2ecc71;border:1px solid rgba(39,174,96,.4)}
-.tag-psycho{background:rgba(241,196,15,.18);color:#f1c40f;border:1px solid rgba(241,196,15,.35)}
-.chapitre-tag{font-size:.62rem;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
-.qtext{font-size:.97rem;line-height:1.6;font-weight:500;margin-bottom:18px;color:#dde}
+.tag-neuro{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.tag-clinique{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.tag-physio{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.tag-psycho{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.chapitre-tag{font-size:.62rem;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.qtext{font-size:.97rem;line-height:1.6;font-weight:500;margin-bottom:18px;color:var(--text)}
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{background:#0f3460;border:2px solid #2d2d50;border-radius:8px;padding:11px 15px;cursor:pointer;font-size:.88rem;color:#ccd;transition:all .2s;text-align:left;font-weight:400}
-.opt:hover{border-color:#c0392b;background:#1a1a2e;color:#fff}
-.opt.selected{border-color:#3498db;background:rgba(52,152,219,.15);color:#fff}
+.opt{background:var(--surface2);border:2px solid var(--line);border-radius:8px;padding:11px 15px;cursor:pointer;font-size:.88rem;color:var(--text);transition:all .2s;text-align:left;font-weight:400}
+.opt:hover{border-color:var(--accent);background:var(--bg);color:var(--text)}
+.opt.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .corr-ans span{font-weight:400!important;font-size:inherit!important}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px;flex-wrap:wrap}
 .btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-size:.83rem;font-weight:700;transition:all .2s}
-.btn-prev{background:#2d2d50;color:#aaa}.btn-prev:hover{background:#3d3d70;color:#fff}
+.btn-prev{background:var(--surface2);color:var(--muted)}.btn-prev:hover{background:var(--surface2);color:var(--text)}
 .btn-prev:disabled{opacity:.3;cursor:default}
-.btn-skip{background:transparent;border:2px solid #555;color:#999}.btn-skip:hover{border-color:#aaa;color:#ccc}
-.btn-next{background:#c0392b;color:#fff}.btn-next:hover{background:#e74c3c}
-.btn-submit{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;padding:12px 30px;font-size:.95rem}
-#submit-zone{text-align:center;padding:22px;background:#16213e;border-radius:12px;border:1px solid #2d2d50;margin-top:6px}
-#submit-zone p{color:#aaa;margin-bottom:14px;font-size:.88rem}
+.btn-skip{background:transparent;border:2px solid var(--line);color:var(--muted)}.btn-skip:hover{border-color:var(--line);color:var(--muted)}
+.btn-next{background:var(--accent);color:var(--on-accent)}.btn-next:hover{background:var(--accent);color:var(--on-accent)}
+.btn-submit{background:var(--accent);color:var(--on-accent);padding:12px 30px;font-size:.95rem}
+#submit-zone{text-align:center;padding:22px;background:var(--surface);border-radius:12px;border:1px solid var(--line);margin-top:6px}
+#submit-zone p{color:var(--muted);margin-bottom:14px;font-size:.88rem}
 #results{display:none;max-width:820px;margin:0 auto;padding:18px}
-.score-card{background:linear-gradient(135deg,#0f3460,#16213e);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px;border:1px solid #2d2d50}
+.score-card{background:var(--surface2);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px;border:1px solid var(--line)}
 .score-num{font-size:3.2rem;font-weight:900;margin-bottom:4px}
 .score-detail{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.sc-box{background:rgba(255,255,255,.05);border-radius:8px;padding:7px 12px;font-size:.8rem}
-.corr-item{background:#16213e;border-radius:10px;padding:14px 18px;margin-bottom:9px;border-left:4px solid #27ae60}
-.corr-item.wrong{border-left-color:#e74c3c}.corr-item.skipped{border-left-color:#f39c12}
-.corr-q{font-size:.83rem;font-weight:700;margin-bottom:8px;color:#f0f0f0;line-height:1.5}
-.corr-ans{font-size:.81rem;font-weight:600;margin-bottom:4px;color:#c5d3e8}
-.corr-ok{color:#2ecc71;font-weight:500}.corr-ko{color:#e74c3c;font-weight:500}
-.corr-expl{font-size:.76rem;color:#9aab;font-weight:400;line-height:1.55;margin-top:7px;padding-top:6px;border-top:1px solid #2d2d50;font-style:normal}
-#qc-section{background:#16213e;border-radius:12px;padding:22px;margin-top:6px;border:1px solid #2d2d50}
-#qc-section h2{color:#e74c3c;margin-bottom:14px;font-size:.95rem}
+.sc-box{background:var(--surface2);border-radius:8px;padding:7px 12px;font-size:.8rem}
+.corr-item{background:var(--surface);border-radius:10px;padding:14px 18px;margin-bottom:9px;border-left:4px solid var(--ok)}
+.corr-item.wrong{border-left-color:var(--ko)}.corr-item.skipped{border-left-color:var(--warn)}
+.corr-q{font-size:.83rem;font-weight:700;margin-bottom:8px;color:var(--text);line-height:1.5}
+.corr-ans{font-size:.81rem;font-weight:600;margin-bottom:4px;color:var(--text)}
+.corr-ok{color:var(--ok);font-weight:500}.corr-ko{color:var(--ko);font-weight:500}
+.corr-expl{font-size:.76rem;color:var(--muted);font-weight:400;line-height:1.55;margin-top:7px;padding-top:6px;border-top:1px solid var(--line);font-style:normal}
+#qc-section{background:var(--surface);border-radius:12px;padding:22px;margin-top:6px;border:1px solid var(--line)}
+#qc-section h2{color:var(--accent);margin-bottom:14px;font-size:.95rem}
 .qc-item{margin-bottom:16px}
-.qc-q{font-weight:600;margin-bottom:5px;font-size:.86rem;color:#dde}
-.qc-r{background:#0f3460;border-radius:6px;padding:10px;font-size:.79rem;color:#aac;line-height:1.5;display:none}
-.show-r-btn{margin-top:5px;background:transparent;border:1px solid #3498db;color:#3498db;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.73rem}
-.restart-btn{background:#c0392b;color:#fff;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;font-size:.88rem;font-weight:700;margin-top:14px}
-.ch-badge{display:inline-block;background:rgba(192,57,43,.15);color:#e74c3c;border-radius:4px;padding:2px 7px;font-size:.68rem;font-weight:700;margin-bottom:6px}
-.account-shell{margin-top:14px;background:linear-gradient(180deg,#152d24,#11251e);border:1px solid #2f5c4d;border-radius:14px;padding:14px}
-.account-shell h3{font-size:.95rem;color:#73d5a7;margin-bottom:8px}
-.account-shell p{color:#b2c8c0;font-size:.82rem;line-height:1.45;margin-bottom:10px}
+.qc-q{font-weight:600;margin-bottom:5px;font-size:.86rem;color:var(--text)}
+.qc-r{background:var(--surface2);border-radius:6px;padding:10px;font-size:.79rem;color:var(--muted);line-height:1.5;display:none}
+.show-r-btn{margin-top:5px;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.73rem}
+.restart-btn{background:var(--accent);color:var(--on-accent);padding:12px 28px;border-radius:8px;border:none;cursor:pointer;font-size:.88rem;font-weight:700;margin-top:14px}
+.ch-badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:2px 7px;font-size:.68rem;font-weight:700;margin-bottom:6px}
+.account-shell{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.account-shell h3{font-size:.95rem;color:var(--accent);margin-bottom:8px}
+.account-shell p{color:var(--muted);font-size:.82rem;line-height:1.45;margin-bottom:10px}
 .account-actions{display:flex;gap:8px;flex-wrap:wrap}
-.account-btn{padding:8px 12px;border-radius:9px;border:1px solid #3f6b5c;background:#17342a;color:#d2f5e7;cursor:pointer;font-weight:700;font-size:.82rem}
+.account-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;font-weight:700;font-size:.82rem}
 .account-btn:hover{filter:brightness(1.08)}
-.account-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#1d4435;color:#8ef0be;font-size:.78rem;font-weight:700;margin-bottom:10px}
-.history-list{margin-top:10px;max-height:170px;overflow:auto;border-top:1px solid #2b5144;padding-top:8px}
-.history-item{font-size:.78rem;color:#cde2da;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.account-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--surface2);color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:10px}
+.history-list{margin-top:10px;max-height:170px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+.history-item{font-size:.78rem;color:var(--text);padding:7px 0;border-bottom:1px solid var(--line)}
 @media (max-width: 640px){
   .module-grid{grid-template-columns:1fr}
   .qnav{justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div id="home">
@@ -112,7 +112,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <button class="home-btn" type="button" onclick="window.history.length > 1 ? history.back() : window.location.href='index.html'">Retour</button>
       <button class="home-btn" type="button" onclick="window.location.href='index.html'">Accueil</button>
     </div>
-    <div style="font-size:2.5rem;margin-bottom:8px">📚</div>
+    <div style="font-size:2.5rem;margin-bottom:8px"><i class="i i-book-open"></i></div>
     <h2>Banque Partiel — Proces II</h2>
     <p>Banque locale au format Patho avec modules, partiel et chapitres.<br>
     Les partiels tirent un sous-ensemble de questions et affichent un timer 45 min si activé.</p>
@@ -120,16 +120,16 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">Bac à sable</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel</button>
       <button class="module-tab" id="tab-chapitres" type="button" onclick="switchModule('chapitres')">Chapitres</button>
-      <button class="module-tab" id="tab-feedback" type="button" onclick="switchModule('feedback')">Feedback 💬</button>
+      <button class="module-tab" id="tab-feedback" type="button" onclick="switchModule('feedback')">Feedback</button>
     </div>
-    <div style="background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px">
-      <label for="global-timer" style="display:block;color:#ccd;margin-bottom:8px;font-size:.84rem">Durée du quiz (min)</label>
-      <input id="global-timer" type="number" min="1" step="1" value="45" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
-      <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
+    <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px">
+      <label for="global-timer" style="display:block;color:var(--text);margin-bottom:8px;font-size:.84rem">Durée du quiz (min)</label>
+      <input id="global-timer" type="number" min="1" step="1" value="45" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
     </div>
-    <div id="grading-box" style="background:rgba(15,52,96,.35);border:1px solid #2d2d50;border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
-      <label for="partiel-grading" style="display:block;color:#ccd;margin-bottom:8px;font-size:.84rem">Barème</label>
-      <select id="partiel-grading" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+    <div id="grading-box" style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
+      <label for="partiel-grading" style="display:block;color:var(--text);margin-bottom:8px;font-size:.84rem">Barème</label>
+      <select id="partiel-grading" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
         <option value="bac" selected>Bac (+0,25 / -0,083)</option>
         <option value="simple">Simple (+1 / 0, sans points négatifs)</option>
         <option value="custom">Personnalisé</option>
@@ -137,16 +137,16 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <div id="partiel-custom-box" style="display:none;margin-top:10px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div>
-            <label for="custom-good" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Bonne réponse</label>
-            <input id="custom-good" type="number" step="0.01" value="0.25" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+            <label for="custom-good" style="display:block;color:var(--text);margin-bottom:6px;font-size:.84rem">Bonne réponse</label>
+            <input id="custom-good" type="number" step="0.01" value="0.25" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
           </div>
           <div>
-            <label for="custom-bad" style="display:block;color:#ccd;margin-bottom:6px;font-size:.84rem">Mauvaise réponse (enlève)</label>
-            <input id="custom-bad" type="number" step="0.01" value="0.083" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
+            <label for="custom-bad" style="display:block;color:var(--text);margin-bottom:6px;font-size:.84rem">Mauvaise réponse (enlève)</label>
+            <input id="custom-bad" type="number" step="0.01" value="0.083" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
           </div>
         </div>
       </div>
-      <div style="font-size:.8rem;color:#9fb0c8;line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
     </div>
     <div class="module-panel active" id="module-sandbox">
       <label for="exam-size">Nombre de QCM</label>
@@ -209,12 +209,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
       <p>Connecte-toi pour enregistrer l'historique de tes scores sur cet appareil.</p>
       <div id="account-content"></div>
     </div>
-    <button class="btn-start" onclick="startExam()">🚀 Lancer un partiel</button>
+    <button class="btn-start" onclick="startExam()">Lancer un partiel</button>
   </div>
 </div>
 
 <div id="header">
-  <h1>📋 PARTIEL BLANC — Proces II (tirage aléatoire)</h1>
+  <h1>PARTIEL BLANC — Proces II (tirage aléatoire)</h1>
   <div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end">
     <div id="timer">45:00</div>
     <button class="home-btn" type="button" onclick="goBack()">Retour</button>
@@ -227,19 +227,19 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f
   <div id="questions-zone"></div>
   <div id="submit-zone" style="display:none">
     <p>Répondues : <span id="answered-count">0</span>/20 — Questions non répondues = 0 point</p>
-    <button class="btn btn-submit" onclick="submitExam()">✅ Terminer l'examen</button>
+    <button class="btn btn-submit" onclick="submitExam()">Terminer l'examen</button>
   </div>
 </div>
 <div id="results"></div>
-<div id="report-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:999;justify-content:center;align-items:center;padding:20px">
-  <div style="background:#16213e;border-radius:12px;padding:24px;max-width:400px;width:100%;border:1px solid #2d2d50">
-    <h3 style="margin-bottom:12px;color:#e74c3c">🚩 Signaler une question</h3>
-    <p style="font-size:.85rem;color:#aab;margin-bottom:12px">Décris le problème que tu as trouvé avec cette question.</p>
+<div id="report-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:var(--overlay);z-index:999;justify-content:center;align-items:center;padding:20px">
+  <div style="background:var(--surface);border-radius:12px;padding:24px;max-width:400px;width:100%;border:1px solid var(--line)">
+    <h3 style="margin-bottom:12px;color:var(--accent)">Signaler une question</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">Décris le problème que tu as trouvé avec cette question.</p>
     <input id="report-question-idx" type="hidden">
-    <textarea id="report-description" placeholder="Ex: La réponse marquée correcte est fausse, la question est mal formulée, etc..." style="width:100%;background:#0f3460;border:1px solid #2d2d50;border-radius:8px;padding:10px;color:#fff;min-height:80px;font-family:inherit;font-size:.85rem;resize:vertical;margin-bottom:12px"></textarea>
+    <textarea id="report-description" placeholder="Ex: La réponse marquée correcte est fausse, la question est mal formulée, etc..." style="width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-height:80px;font-family:inherit;font-size:.85rem;resize:vertical;margin-bottom:12px"></textarea>
     <div style="display:flex;gap:8px">
-      <button onclick="closeReportModal()" style="flex:1;background:#2d2d50;border:none;color:#aaa;padding:10px;border-radius:8px;cursor:pointer;font-weight:700">Annuler</button>
-      <button onclick="submitReport()" style="flex:1;background:#e74c3c;border:none;color:#fff;padding:10px;border-radius:8px;cursor:pointer;font-weight:700">Signaler</button>
+      <button onclick="closeReportModal()" style="flex:1;background:var(--surface2);border:none;color:var(--muted);padding:10px;border-radius:8px;cursor:pointer;font-weight:700">Annuler</button>
+      <button onclick="submitReport()" style="flex:1;background:var(--accent);border:none;color:var(--on-accent);padding:10px;border-radius:8px;cursor:pointer;font-weight:700">Signaler</button>
     </div>
   </div>
 </div>
@@ -487,11 +487,11 @@ function renderAccountPanel(){
   if(!currentUser || !accounts[currentUser]){
     content.innerHTML = `
       <div style="display:grid;grid-template-columns:1fr;gap:10px">
-        <label style="color:#d8e5f8;font-size:.86rem">Nom d'utilisateur
-          <input id="account-username" type="text" maxlength="30" placeholder="ex: sara" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid #3f5f84;background:#0a1e38;color:#ecf4ff">
+        <label style="color:var(--text);font-size:.86rem">Nom d'utilisateur
+          <input id="account-username" type="text" maxlength="30" placeholder="ex: sara" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid var(--accent);background:var(--surface2);color:var(--text)">
         </label>
-        <label style="color:#d8e5f8;font-size:.86rem">Code PIN (4 à 8 chiffres)
-          <input id="account-pin" type="password" maxlength="8" placeholder="ex: 1234" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid #3f5f84;background:#0a1e38;color:#ecf4ff">
+        <label style="color:var(--text);font-size:.86rem">Code PIN (4 à 8 chiffres)
+          <input id="account-pin" type="password" maxlength="8" placeholder="ex: 1234" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:10px;border:1px solid var(--accent);background:var(--surface2);color:var(--text)">
         </label>
       </div>
       <div class="account-actions" style="margin-top:10px">
@@ -830,8 +830,8 @@ function ensureShuffleLaunchButton(){
   shuffleBtn.id = 'shuffle-launch-btn';
   shuffleBtn.type = 'button';
   shuffleBtn.className = 'btn-start';
-  shuffleBtn.textContent = '🔀 Nouveau tirage';
-  shuffleBtn.style.background = 'linear-gradient(135deg,#1f6fb2,#3498db)';
+  shuffleBtn.textContent = 'Nouveau tirage';
+  shuffleBtn.style.background = 'var(--accent)';
   shuffleBtn.onclick = () => {
     lastPartielSignature = '';
     startExam({ forceDifferent: true });
@@ -929,7 +929,7 @@ function buildUI(){
     p.onclick=()=>goTo(i);
     document.getElementById('nav-pills').appendChild(p);
     const tc=q.type === 'fausse' ? 'tag-neuro' : q.type === 'vraie' ? 'tag-physio' : q.ch === 'Psychosociaux' ? 'tag-psycho' : 'tag-clinique';
-    const tt=q.type === 'fausse' ? '❌ LAQUELLE EST FAUSSE ?' : q.type === 'vraie' ? '✅ LAQUELLE EST VRAIE ?' : '❓ QUESTION DIRECTE';
+    const tt=q.type === 'fausse' ? 'LAQUELLE EST FAUSSE ?' : q.type === 'vraie' ? 'LAQUELLE EST VRAIE ?' : 'QUESTION DIRECTE';
     const card=document.createElement('div');
     card.className='qcard' + (i === 0 ? ' active' : '');
     card.id='qcard-'+i;
@@ -1046,8 +1046,8 @@ function showResults(){
       <div class="corr-q">${escapeHtml(q.q)}</div>
       <div class="corr-ans">Ta réponse : <span class="${ua === ca ? 'corr-ok' : 'corr-ko'}">${escapeHtml(ut)}</span></div>
       <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
-      <div class="corr-expl">💡 ${escapeHtml(q.e)}</div>
-      ${ua !== null ? `<div style="margin-top:8px"><button class="corr-rep" onclick="qcmQuickReport(window.__corrRep[${i}],this)">🚩 Je pense que la correction est fausse</button></div>` : ''}
+      <div class="corr-expl">${escapeHtml(q.e)}</div>
+      ${ua !== null ? `<div style="margin-top:8px"><button class="corr-rep" onclick="qcmQuickReport(window.__corrRep[${i}],this)">Je pense que la correction est fausse</button></div>` : ''}
     </div>`;
     (window.__corrRep = window.__corrRep || [])[i] = {subject:'Procédure II', chapter:q.ch||'', question:q.q+' | Réponse du site : '+ct+' | Ma réponse : '+ut};
   });
@@ -1056,7 +1056,6 @@ function showResults(){
   const pct = Math.round(currentSession.length ? correct / currentSession.length * 100 : 0);
   const maxScore = (currentSession.length * gradingConfig.good).toFixed(2);
   const noteSur10 = maxScore > 0 ? (raw / parseFloat(maxScore) * 10).toFixed(2) : '0.00';
-  const emoji = score >= 5.5 ? '🏆' : score >= 4 ? '👍' : score >= 3 ? '📖' : '💪';
   const dateLabel = new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 
   recordLeaderboardResult({
@@ -1085,38 +1084,38 @@ function showResults(){
   document.getElementById('results').innerHTML = `
     <div class="rmods">
       <div class="rmod rmod-note">
-        <div class="ring" style="--p:${Math.max(0, Math.min(100, parseFloat(noteSur10) * 10))};--c:${parseFloat(noteSur10) >= 5 ? '#2ecc71' : parseFloat(noteSur10) >= 4 ? '#f39c12' : '#e74c3c'}"><div class="ringin"><b style="color:${parseFloat(noteSur10) >= 5 ? '#2ecc71' : parseFloat(noteSur10) >= 4 ? '#f39c12' : '#e74c3c'}">${parseFloat(noteSur10).toFixed(1).replace('.', ',')}</b><small>/10</small></div></div>
-        <div class="rmod-sub">${emoji} ${pct}% de bonnes réponses</div>
+        <div class="ring" style="--p:${Math.max(0, Math.min(100, parseFloat(noteSur10) * 10))};--c:${parseFloat(noteSur10) >= 5 ? 'var(--ok)' : parseFloat(noteSur10) >= 4 ? 'var(--warn)' : 'var(--ko)'}"><div class="ringin"><b style="color:${parseFloat(noteSur10) >= 5 ? 'var(--ok)' : parseFloat(noteSur10) >= 4 ? 'var(--warn)' : 'var(--ko)'}">${parseFloat(noteSur10).toFixed(1).replace('.', ',')}</b><small>/10</small></div></div>
+        <div class="rmod-sub">${pct}% de bonnes réponses</div>
       </div>
       <div class="rmod rmod-stats">
-        <div class="rmod-t">📊 Bilan</div>
-        <div class="stl ok"><span>✅ Justes</span><b>${correct}</b></div>
-        <div class="stl ko"><span>❌ Faux</span><b>${wrong}</b></div>
-        <div class="stl"><span>⚪ Sans réponse</span><b>${skipped}</b></div>
-        <div class="stl"><span>⏱ Temps</span><b>${mu} min ${String(su).padStart(2, '0')}</b></div>
+        <div class="rmod-t">Bilan</div>
+        <div class="stl ok"><span>Justes</span><b>${correct}</b></div>
+        <div class="stl ko"><span>Faux</span><b>${wrong}</b></div>
+        <div class="stl"><span>Sans réponse</span><b>${skipped}</b></div>
+        <div class="stl"><span>Temps</span><b>${mu} min ${String(su).padStart(2, '0')}</b></div>
         <div class="rmod-sub">${gradingConfig.label} · brut ${score}/${maxScore}</div>
       </div>
     </div>
-    ${(function () { const rows = Object.keys(chStats).sort().map(function (k) { const c = chStats[k], tot = c.ok + c.ko + c.sk, p = tot ? Math.round(c.ok / tot * 100) : 0, col = c.ko === 0 && c.ok > 0 ? '#2ecc71' : c.ok >= c.ko ? '#f39c12' : '#e74c3c';
-      return '<div class="chrow"><div class="chname">' + escapeHtml(k) + '</div><div class="chbar"><div style="width:' + p + '%;background:' + col + '"></div></div><div class="chval">' + c.ok + '/' + tot + (c.ko ? ' · <span style="color:#ff7b6b">' + c.ko + '✗</span>' : '') + '</div></div>'; }).join('');
-      return rows ? '<div class="rmod"><div class="rmod-t">📚 Par chapitre</div>' + rows + '</div>' : ''; })()}
-    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">📝 Questions courtes <span class="rmod-hint">rédige d'abord, puis dévoile</span></div>${qcHTML}</div>` : ''}
+    ${(function () { const rows = Object.keys(chStats).sort().map(function (k) { const c = chStats[k], tot = c.ok + c.ko + c.sk, p = tot ? Math.round(c.ok / tot * 100) : 0, col = c.ko === 0 && c.ok > 0 ? 'var(--ok)' : c.ok >= c.ko ? 'var(--warn)' : 'var(--ko)';
+      return '<div class="chrow"><div class="chname">' + escapeHtml(k) + '</div><div class="chbar"><div style="width:' + p + '%;background:' + col + '"></div></div><div class="chval">' + c.ok + '/' + tot + (c.ko ? ' · <span style="color:var(--accent)">' + c.ko + '✗</span>' : '') + '</div></div>'; }).join('');
+      return rows ? '<div class="rmod"><div class="rmod-t">Par chapitre</div>' + rows + '</div>' : ''; })()}
+    ${qcHTML ? `<div class="rmod" id="qc-section"><div class="rmod-t">Questions courtes <span class="rmod-hint">rédige d'abord, puis dévoile</span></div>${qcHTML}</div>` : ''}
     <div class="rmod">
-      <div class="rmod-t">📋 Correction</div>
+      <div class="rmod-t">Correction</div>
       <div class="cfilt">
-        <button class="cf on" data-f="wrong">❌ Mes erreurs (${wrong})</button>
-        <button class="cf" data-f="good">✅ Justes (${correct})</button>
-        <button class="cf" data-f="skipped">⚪ Sans réponse (${skipped})</button>
+        <button class="cf on" data-f="wrong">Mes erreurs (${wrong})</button>
+        <button class="cf" data-f="good">Justes (${correct})</button>
+        <button class="cf" data-f="skipped">Sans réponse (${skipped})</button>
         <button class="cf" data-f="all">Tout</button>
       </div>
       <div id="corr-list" data-f="wrong">${corrHTML}</div>
-      <div class="cempty">Rien ici 👌</div>
+      <div class="cempty">Rien ici</div>
     </div>
     <div style="text-align:center;padding:20px">
-      <div style="color:#aaa;font-size:.82rem;margin-bottom:10px">Banque : ${BANK.length} questions • ${QC_BANK.length} questions courtes</div>
-      <div style="color:#8fb3a8;font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte: ${currentUser}` : 'Connecte-toi avec un compte local pour sauvegarder tes résultats.'}</div>
-      <button class="restart-btn" onclick="newExam()">🔄 Nouveau partiel (tirage différent)</button>
-      <button class="restart-btn" style="margin-left:8px;background:#2d2d50" onclick="goHome()">🏠 Accueil</button>
+      <div style="color:var(--muted);font-size:.82rem;margin-bottom:10px">Banque : ${BANK.length} questions • ${QC_BANK.length} questions courtes</div>
+      <div style="color:var(--muted);font-size:.78rem;margin-bottom:10px">${currentUser ? `Résultat enregistré sur le compte: ${currentUser}` : 'Connecte-toi avec un compte local pour sauvegarder tes résultats.'}</div>
+      <button class="restart-btn" onclick="newExam()">Nouveau partiel (tirage différent)</button>
+      <button class="restart-btn" style="margin-left:8px;background:var(--surface2);color:var(--text)" onclick="goHome()">Accueil</button>
     </div>`;
   (function () { const r = document.getElementById('results'), list = r.querySelector('#corr-list'), btns = r.querySelectorAll('.cf'), empty = r.querySelector('.cempty'); if (!list) return;
     const apply = function (f) { list.dataset.f = f; btns.forEach(function (b) { b.classList.toggle('on', b.dataset.f === f); });
@@ -1191,10 +1190,10 @@ if (globalTimerprocedII && partielTimerprocedII) {
   });
 }
 </script>
-<script src="chat-bubble.js"></script>
+<script src="chat-bubble.js?v=2"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
-<script src="report-btn.js"></script>
+<script src="report-btn.js?v=2"></script>
 </body>
-<script src="home-stats.js"></script>
+<script src="home-stats.js?v=2"></script>
 </html>

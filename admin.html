@@ -52,10 +52,10 @@
     
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      background: var(--surface2);
       min-height: 100vh;
       padding: 20px;
-      color: #333;
+      color: var(--text);
     }
     
     .container {
@@ -68,11 +68,11 @@
       padding: 20px;
       border-radius: 12px;
       margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: none;
     }
     
     .header h1 {
-      color: #2a5298;
+      color: var(--accent);
       margin-bottom: 10px;
       font-size: 1.8rem;
     }
@@ -91,8 +91,8 @@
       align-items: center;
       justify-content: center;
       padding: 7px 12px;
-      background: #2a5298;
-      color: #fff;
+      background: var(--accent);
+      color: var(--on-accent);
       border: none;
       cursor: pointer;
       border-radius: 8px;
@@ -102,11 +102,11 @@
     }
 
     .header-link:hover {
-      background: #1e3c72;
+      background: var(--surface2);
     }
     
     .header p {
-      color: #666;
+      color: var(--muted);
       font-size: 0.95rem;
     }
     
@@ -118,7 +118,7 @@
       background: white;
       padding: 15px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: none;
     }
     
     .control-group {
@@ -129,14 +129,14 @@
     
     .control-group label {
       font-weight: 600;
-      color: #333;
+      color: var(--text);
       font-size: 0.85rem;
     }
     
     .control-group select,
     .control-group input {
       padding: 8px 12px;
-      border: 1px solid #ddd;
+      border: 1px solid var(--line);
       border-radius: 8px;
       font-size: 0.9rem;
     }
@@ -144,8 +144,8 @@
     .control-group select:focus,
     .control-group input:focus {
       outline: none;
-      border-color: #2a5298;
-      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+      border-color: var(--accent);
+      box-shadow: none;
     }
     
     .button-group {
@@ -156,7 +156,7 @@
     
     button {
       padding: 8px 16px;
-      background: #2a5298;
+      background: var(--accent);
       color: white;
       border: none;
       border-radius: 8px;
@@ -167,15 +167,15 @@
     }
     
     button:hover {
-      background: #1e3c72;
+      background: var(--surface2);
     }
     
     button.secondary {
-      background: #666;
+      background: var(--surface2);
     }
     
     button.secondary:hover {
-      background: #555;
+      background: var(--surface2);
     }
 
     .button-link {
@@ -183,7 +183,7 @@
       align-items: center;
       justify-content: center;
       padding: 8px 16px;
-      background: #27ae60;
+      background: var(--accent);
       color: white;
       border: none;
       border-radius: 8px;
@@ -194,8 +194,7 @@
     }
 
     .button-link:hover {
-      background: #1f8d4f;
-    }
+      background: var(--accent);color:var(--on-accent)}
     
     .status-badge {
       display: inline-block;
@@ -206,13 +205,13 @@
     }
     
     .status-badge.report {
-      background: #ffe6e6;
-      color: #c00;
+      background: var(--surface2);
+      color: var(--accent);
     }
     
     .status-badge.contact {
-      background: #e6f3ff;
-      color: #0066cc;
+      background: var(--surface2);
+      color: var(--accent);
     }
     
     .stats {
@@ -227,19 +226,19 @@
       padding: 15px;
       border-radius: 12px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: none;
     }
     
     .stat-card .number {
       font-size: 2rem;
       font-weight: 700;
-      color: #2a5298;
+      color: var(--accent);
       margin-bottom: 5px;
     }
     
     .stat-card .label {
       font-size: 0.85rem;
-      color: #666;
+      color: var(--muted);
     }
     
     .feedback-list {
@@ -251,12 +250,12 @@
       background: white;
       padding: 16px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      border-left: 4px solid #2a5298;
+      box-shadow: none;
+      border-left: 4px solid var(--accent);
     }
     
     .feedback-item.contact {
-      border-left-color: #0066cc;
+      border-left-color: var(--accent);
     }
     
     .feedback-header {
@@ -269,7 +268,7 @@
     
     .feedback-date {
       font-size: 0.85rem;
-      color: #999;
+      color: var(--muted);
     }
     
     .feedback-meta {
@@ -284,11 +283,11 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      color: #666;
+      color: var(--muted);
     }
     
     .meta-item strong {
-      color: #333;
+      color: var(--text);
     }
     
     .feedback-content {
@@ -296,13 +295,13 @@
     }
     
     .feedback-content h4 {
-      color: #333;
+      color: var(--text);
       margin-bottom: 8px;
       font-size: 0.95rem;
     }
     
     .feedback-content p {
-      color: #666;
+      color: var(--muted);
       line-height: 1.5;
       margin-bottom: 8px;
     }
@@ -326,22 +325,21 @@
     }
 
     .feedback-actions .btn-edit-question {
-      background: #f39c12;
-      color: #111;
+      background: var(--warn);
+      color: var(--on-accent);
     }
 
     .feedback-actions .btn-edit-question:hover {
-      background: #e08f0b;
-    }
+      background: var(--warn);color:var(--on-accent)}
     
     .feedback-description {
-      background: #f5f5f5;
+      background: var(--bg);
       padding: 10px;
       border-radius: 8px;
       font-style: italic;
-      color: #555;
+      color: var(--muted);
       font-size: 0.9rem;
-      border-left: 3px solid #ffa500;
+      border-left: 3px solid var(--warn);
     }
     
     .empty-state {
@@ -349,8 +347,8 @@
       padding: 40px;
       text-align: center;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      color: #999;
+      box-shadow: none;
+      color: var(--muted);
     }
     
     .loading {
@@ -361,12 +359,12 @@
     }
     
     .error {
-      background: #ffebee;
-      color: #c00;
+      background: var(--surface2);
+      color: var(--ko);
       padding: 15px;
       border-radius: 8px;
       margin-bottom: 20px;
-      border-left: 4px solid #c00;
+      border-left: 4px solid var(--ko);
     }
     
     .pagination {
@@ -383,16 +381,17 @@
     }
     
     .pagination button.active {
-      background: #1e3c72;
+      background: var(--surface2);
     }
   </style>
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
   <div class="container">
     <div class="header">
       <div class="header-top">
-        <h1>📊 Admin - Signalements QCM</h1>
-        <button class="header-link" type="button" onclick="goBackFromAdmin()">⬅ Retour</button>
+        <h1>Admin - Signalements QCM</h1>
+        <button class="header-link" type="button" onclick="goBackFromAdmin()">Retour</button>
       </div>
       <p>Consultez et gérez tous les signalements et messages de vos étudiants</p>
     </div>
@@ -404,8 +403,8 @@
         <label for="filter-type">Type</label>
         <select id="filter-type">
           <option value="">Tous</option>
-          <option value="report">Signalements (🚩)</option>
-          <option value="contact">Messages (💬)</option>
+          <option value="report">Signalements ()</option>
+          <option value="contact">Messages ()</option>
         </select>
       </div>
       
@@ -436,9 +435,9 @@
       </div>
       
       <div class="button-group">
-        <button onclick="loadFeedback()">🔄 Rafraîchir</button>
-        <button class="secondary" onclick="exportData()">📥 Exporter</button>
-        <a class="button-link" href="editor-questions.html" target="_blank" rel="noopener noreferrer">✏️ Éditeur questions</a>
+        <button onclick="loadFeedback()">Rafraîchir</button>
+        <button class="secondary" onclick="exportData()">Exporter</button>
+        <a class="button-link" href="editor-questions.html" target="_blank" rel="noopener noreferrer">Éditeur questions</a>
       </div>
     </div>
     
@@ -462,7 +461,7 @@
     </div>
     
     <div id="loading" class="loading" style="display:none">
-      ⏳ Chargement des données...
+      Chargement des données...
     </div>
     
     <div class="feedback-list" id="feedback-list">
@@ -531,7 +530,7 @@
       } catch (error) {
         const localFallback = loadLocalFeedbackFallback();
         allFeedback = localFallback;
-        errorZone.innerHTML = `<div class="error">⚠️ Erreur serveur: ${error.message}<br>Mode local activé (${localFallback.length} entrées de ce navigateur).</div>`;
+        errorZone.innerHTML = `<div class="error">Erreur serveur: ${error.message}<br>Mode local activé (${localFallback.length} entrées de ce navigateur).</div>`;
         updateStats();
         renderFeedback();
       } finally {
@@ -583,27 +582,27 @@
           <div class="feedback-item ${f.type}">
             <div class="feedback-header">
               <span class="status-badge ${f.type}">
-                ${f.type === 'report' ? '🚩 Signalement' : '💬 Message'}
+                ${f.type === 'report' ? 'Signalement' : 'Message'}
               </span>
               <span class="feedback-date">${new Date(f.date).toLocaleString('fr-FR')}</span>
             </div>
             
             <div class="feedback-meta">
               <div class="meta-item">
-                <strong>📚 Matière:</strong> ${escapeHtml(f.subject)}
+                <strong>Matière:</strong> ${escapeHtml(f.subject)}
               </div>
               <div class="meta-item">
-                <strong>👤 Utilisateur:</strong> ${escapeHtml(f.user)}
+                <strong>Utilisateur:</strong> ${escapeHtml(f.user)}
               </div>
-              ${f.chapter ? `<div class="meta-item"><strong>📖 Chapitre:</strong> ${escapeHtml(f.chapter)}</div>` : ''}
+              ${f.chapter ? `<div class="meta-item"><strong>Chapitre:</strong> ${escapeHtml(f.chapter)}</div>` : ''}
             </div>
             
             <div class="feedback-content">
               ${f.question ? `<h4>Question signalée:</h4><p>"${escapeHtml(f.question.substring(0, 150))}"</p>` : ''}
               ${f.description ? `<div class="feedback-description"><strong>Problème:</strong> ${escapeHtml(f.description)}</div>` : ''}
               ${f.message ? `<div class="feedback-description"><strong>Message:</strong> ${escapeHtml(f.message)}</div>` : ''}
-              ${f.type === 'report' ? `<div style="margin-top:8px;font-size:.78rem;color:${isResolvedReport(f) ? '#2ecc71' : '#f39c12'}">${isResolvedReport(f) ? '✅ Signalement traité (local)' : '🟡 Signalement non traité'}</div>` : ''}
-              ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">✏️ Modifier cette question</a></div>` : ''}
+              ${f.type === 'report' ? `<div style="margin-top:8px;font-size:.78rem;color:${isResolvedReport(f) ? 'var(--ok)' : 'var(--warn)'}">${isResolvedReport(f) ? 'Signalement traité (local)' : 'Signalement non traité'}</div>` : ''}
+              ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">Modifier cette question</a></div>` : ''}
             </div>
           </div>
         `).join('');
