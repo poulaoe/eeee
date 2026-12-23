@@ -165,7 +165,7 @@ const SUBJECT_BANK_FILES = {
   ethique: ['Ethique-bank.js'],
   proceduresiii: ['ProcedIII-bank.js'],
   investigationii: ['Investigation-bank.js'],
-  biomecf: ['BiomecF-bank.js'],
+  biomecf: ['Biomec-bank.js'],
   douleur: ['douleur-bank.js'],
   anatomie: ['anat-bank.js'],
   biomecanique: ['Biomec-bank.js'],
@@ -187,7 +187,6 @@ const ALL_BANK_FILES = [
   'Ethique-bank.js',
   'ProcedIII-bank.js',
   'Investigation-bank.js',
-  'BiomecF-bank.js',
   'douleur-bank.js',
   'anat-bank.js',
   'Biomec-bank.js',
@@ -277,7 +276,6 @@ function inferSourceFileFromVarName() {
   if (key === 'ETHIQUE_BANK') return 'Ethique-bank.js';
   if (key === 'PROCEDIII_BANK') return 'ProcedIII-bank.js';
   if (key === 'INVESTIGATION_BANK') return 'Investigation-bank.js';
-  if (key === 'BIOMECF_BANK') return 'BiomecF-bank.js';
   return 'banque_MODIFIEE.js';
 }
 
