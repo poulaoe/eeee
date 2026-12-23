@@ -324,7 +324,9 @@ function getCurrentGradingConfig() {
   if (gradingMode === "simple")
     return { good: 1, bad: 0, label: "Simple (+1 / 0)" };
   if (gradingMode === "patho")
-    return { good: 1, bad: 1 / 3, label: "Partiel patho (+1 / −1/3)" };
+    return { good: 1, bad: 1 / 3, label: "+1 / −1/3" };
+  if (gradingMode === "demi")
+    return { good: 1, bad: 1 / 2, label: "+1 / −1/2" };
   if (gradingMode === "custom") {
     const parseCustomValue = (value, fallback) => {
       const normalized = String(value ?? "")
@@ -901,7 +903,7 @@ function ensureQcControls() {
   if (!src.length) return;
   const anchor = document.getElementById("grading-box");
   if (!anchor) return;
-  const kinds = qcHasKinds();
+  const kinds = qcHasKinds() && src.some((x) => x.kind === "grande");
   const nC = src.filter((x) => x.kind !== "grande").length;
   const nG = src.filter((x) => x.kind === "grande").length;
   const saved = readQcSettings();
@@ -984,7 +986,7 @@ function initSandboxPage() {
   chapterCount.textContent = Array.from(
     new Set(questionBank.map((q) => q.ch)),
   ).length;
-  questionCount.textContent = IS_ANAT_SUBJECT() ? 50 : 25;
+  questionCount.textContent = IS_ANAT_SUBJECT() ? 50 : (window.EXAM_FORMAT && window.EXAM_FORMAT.questions) || 25;
   const statGrid = document.querySelector(".stat-grid");
   if (statGrid && !document.getElementById("bank-total-count")) {
     const stat = document.createElement("div");
@@ -1750,8 +1752,18 @@ function isAllOnOnePage() {
   try { return localStorage.getItem("qcm_display_all") === "1"; } catch (e) { return false; }
 }
 
+// Une matière avec un format de partiel (window.EXAM_FORMAT) garde son propre réglage.
+function nbOptsKey() {
+  return window.EXAM_FORMAT ? "qcm_nb_opts::" + (window.SUBJECT_NAME || "") : "qcm_nb_opts";
+}
+
 function getNbOptsSetting() {
-  try { const v = parseInt(localStorage.getItem("qcm_nb_opts") || "0", 10); return v >= 2 ? v : 0; } catch (e) { return 0; }
+  const fallback = (window.EXAM_FORMAT && window.EXAM_FORMAT.options) || 0;
+  try {
+    const raw = localStorage.getItem(nbOptsKey());
+    const v = raw === null ? fallback : parseInt(raw, 10);
+    return v >= 2 ? v : 0;
+  } catch (e) { return fallback; }
 }
 
 function ensureDisplayToggle() {
@@ -1769,7 +1781,7 @@ function ensureDisplayToggle() {
   box.innerHTML += `<label for="nb-opts" style="display:block;color:#ccd;margin:10px 0 6px;font-size:.84rem">Propositions par QCM</label>
     <select id="nb-opts" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff">
       <option value="0">Toutes</option>
-      <option value="4">4 propositions (comme au partiel)</option>
+      <option value="4">4 propositions</option>
       <option value="3">3 propositions</option>
       <option value="2">2 propositions</option>
     </select>`;
@@ -1777,7 +1789,7 @@ function ensureDisplayToggle() {
   const nbSel = box.querySelector("#nb-opts");
   nbSel.value = String(getNbOptsSetting());
   nbSel.addEventListener("change", () => {
-    try { localStorage.setItem("qcm_nb_opts", nbSel.value); } catch (e) {}
+    try { localStorage.setItem(nbOptsKey(), nbSel.value); } catch (e) {}
   });
   const sel = box.querySelector("#display-mode");
   sel.value = isAllOnOnePage() ? "all" : "one";
