@@ -53,37 +53,40 @@ body {
 .admin:hover { opacity: 1; }
 @media (max-width: 520px){ .hero h1{font-size:1.6rem} .grid{grid-template-columns:1fr} }
 </style>
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
       <h1>Banque QCM</h1>
-      <p>Choisis une matière pour lancer un partiel. Tes erreurs et tes scores sont gardés pour chaque matière. S'il y a une erreur dans une question, dis-le moi !</p>
+      <p>Choisis ton année, puis ta matière. Tes erreurs et tes scores sont gardés pour chaque matière. S'il y a une erreur dans une question, dis-le moi !</p>
       <button class="acct" id="acct-btn" type="button">Se connecter</button>
     </section>
-    <div class="section-title">Partiels de janvier</div>
+    <h2 class="section-title">1re année</h2>
     <section class="grid">
-      <a class="card" href="Trauma.html"><span class="ico"><i class="i i-bandage"></i></span><span><h2>Trauma théorique</h2><p>Rachis, membres, bandages</p><span class="badge">Partiel 12 janv</span></span></a>
-      <a class="card" href="Neuro.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Neuro théorique</h2><p>Thèmes 1 à 9</p><span class="badge">Partiel 13 janv</span></span></a>
-      <a class="card" href="Ethique.html"><span class="ico"><i class="i i-scale"></i></span><span><h2>Éthique</h2><p>QCM + questions courtes</p><span class="badge">Partiel 14 janv</span></span></a>
-      <a class="card" href="ProcedIII.html"><span class="ico"><i class="i i-wind"></i></span><span><h2>Procédures III</h2><p>Chapitres 1 à 6 + cas cliniques</p><span class="badge">Partiel 18 janv</span></span></a>
-      <a class="card" href="Investigation.html"><span class="ico"><i class="i i-chart-column"></i></span><span><h2>Investigation II</h2><p>Statistique et recherche</p><span class="badge">Partiel 18 janv</span></span></a>
-      <a class="card" href="BiomecF.html"><span class="ico"><i class="i i-person-walking"></i></span><span><h2>Biomec F</h2><p>Unités 1, 2 et 3</p><span class="badge">Partiel 19 janv</span></span></a>
+      <a class="card" href="anat.html"><span class="ico"><i class="i i-bone"></i></span><span><h2>Anatomie</h2><p>Banque d'anatomie</p></span></a>
     </section>
-    <div class="section-title">Autres matières</div>
+    <h2 class="section-title">2e année</h2>
     <section class="grid">
-      <a class="card" href="PathoIII.html"><span class="ico"><i class="i i-heart-pulse"></i></span><span><h2>Patho III</h2><p>Cardio : partiels blancs</p><span class="badge">Partiel 15 déc</span></span></a>
-      <a class="card" href="Patho1.html"><span class="ico"><i class="i i-stethoscope"></i></span><span><h2>Pathologie II</h2><p>Banque de questions</p><span class="badge">Partiel blanc</span></span></a>
-      <a class="card" href="douleur.html"><span class="ico"><i class="i i-zap"></i></span><span><h2>Douleur</h2><p>QCM douleur</p><span class="badge">Douleur</span></span></a>
-      <a class="card" href="anat.html"><span class="ico"><i class="i i-bone"></i></span><span><h2>Anatomie</h2><p>Banque d'anatomie</p><span class="badge">Anatomie</span></span></a>
+      <a class="card" href="Patho1.html"><span class="ico"><i class="i i-stethoscope"></i></span><span><h2>Pathologie II</h2><p>Banque de questions</p></span></a>
+      <a class="card" href="douleur.html"><span class="ico"><i class="i i-zap"></i></span><span><h2>Douleur</h2><p>QCM douleur</p></span></a>
+      <a class="card" href="proced.html"><span class="ico"><i class="i i-clipboard-list"></i></span><span><h2>Procédure</h2><p>QCM de procédure</p></span></a>
+      <a class="card" href="ProcedII.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Proced II</h2><p>2e semestre</p></span></a>
+      <a class="card" href="ValoI.html"><span class="ico"><i class="i i-scan"></i></span><span><h2>Valo I</h2><p>Imagerie</p></span></a>
+      <a class="card" href="ValoII.html"><span class="ico"><i class="i i-person-standing"></i></span><span><h2>Valo II</h2><p>Articulations</p></span></a>
+    </section>
+    <h2 class="section-title">3e année</h2>
+    <section class="grid">
+      <a class="card" href="Trauma.html"><span class="ico"><i class="i i-bandage"></i></span><span><h2>Trauma théorique</h2><p>Rachis, membres, bandages</p></span></a>
+      <a class="card" href="Neuro.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Neuro théorique</h2><p>Thèmes 1 à 9</p></span></a>
+      <a class="card" href="Ethique.html"><span class="ico"><i class="i i-scale"></i></span><span><h2>Éthique</h2><p>QCM + questions courtes</p></span></a>
+      <a class="card" href="ProcedIII.html"><span class="ico"><i class="i i-wind"></i></span><span><h2>Procédures III</h2><p>Chapitres 1 à 6 + cas cliniques</p></span></a>
+      <a class="card" href="Investigation.html"><span class="ico"><i class="i i-chart-column"></i></span><span><h2>Investigation II</h2><p>Statistique et recherche</p></span></a>
+      <a class="card" href="BiomecF.html"><span class="ico"><i class="i i-person-walking"></i></span><span><h2>Biomec F</h2><p>Unités 1, 2 et 3</p></span></a>
+      <a class="card" href="PathoIII.html"><span class="ico"><i class="i i-heart-pulse"></i></span><span><h2>Patho III</h2><p>Cardio</p></span></a>
       <a class="card" href="biomec.html"><span class="ico"><i class="i i-footprints"></i></span><span><h2>Biomec</h2><p>QCM + marche en vidéo</p><span class="badge">Vidéos dedans</span></span></a>
-      <a class="card" href="proced.html"><span class="ico"><i class="i i-clipboard-list"></i></span><span><h2>Procédure</h2><p>QCM de procédure</p><span class="badge">Procédure</span></span></a>
-      <a class="card" href="ProcedII.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Proced II</h2><p>2e année, 2e semestre</p><span class="badge">Procédure II</span></span></a>
-      <a class="card" href="ValoI.html"><span class="ico"><i class="i i-scan"></i></span><span><h2>Valo I</h2><p>Imagerie</p><span class="badge">Valorisation I</span></span></a>
-      <a class="card" href="ValoII.html"><span class="ico"><i class="i i-person-standing"></i></span><span><h2>Valo II</h2><p>Articulations</p><span class="badge">Valorisation II</span></span></a>
     </section>
-    <div class="section-title">Outils</div>
+    <h2 class="section-title">Outils</h2>
     <section class="grid">
       <a class="card" href="Erreur.html"><span class="ico"><i class="i i-circle-x"></i></span><span><h2>Mes erreurs</h2><p>Révise seulement les questions ratées, avec l'explication.</p><span class="badge">Révision ciblée</span></span></a>
       <a class="card" href="classement.html"><span class="ico"><i class="i i-trophy"></i></span><span><h2>Classement</h2><p>Les meilleurs scores, matière par matière.</p><span class="badge">Scores</span></span></a>

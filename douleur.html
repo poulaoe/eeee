@@ -103,7 +103,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
   .qnav{justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
 <div id="home">
@@ -114,12 +114,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     </div>
     <div style="font-size:2.5rem;margin-bottom:8px"><i class="i i-clipboard-list"></i></div>
     <h2>Banque Partiel — Douleur</h2>
-    <p>Banque locale au format Patho avec modules, partiel et chapitres.<br>
-    Les partiels tirent un sous-ensemble de questions et affichent un timer 45 min si activé.</p>
+    <p>Entraîne-toi sur les chapitres de ton choix, ou lance un partiel blanc sur toute la matière.</p>
     <div class="module-tabs">
-      <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">Bac à sable</button>
-      <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel</button>
-      <button class="module-tab" id="tab-chapitres" type="button" onclick="switchModule('chapitres')">Chapitres</button>
+      <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">S'entraîner</button>
+      <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel blanc</button>
       <button class="module-tab" id="tab-feedback" type="button" onclick="switchModule('feedback')">Feedback</button>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px">
@@ -149,7 +147,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <div style="font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px">Utilisé pour tous les modes</div>
     </div>
     <div class="module-panel active" id="module-sandbox">
-      <label for="exam-size">Nombre de QCM</label>
+      <label id="chapter-label">Chapitres</label>
+      <div id="chapter-quick-list" role="group" aria-labelledby="chapter-label"></div>
+      <select id="chapter-filter" multiple hidden></select>
+      <div class="module-hint">Clique un ou plusieurs chapitres. Si tu ne choisis rien, le quiz pioche partout.</div>
+      <label for="exam-size" style="margin-top:12px">Nombre de QCM</label>
       <select id="exam-size">
         <option value="10">10 QCM</option>
         <option value="15">15 QCM</option>
@@ -160,11 +162,6 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
         <option value="40">40 QCM</option>
         <option value="45">45 QCM</option>
       </select>
-      <label style="margin-top:10px">Chapitre</label>
-      <select id="chapter-filter">
-        <option value="all">Tous les chapitres</option>
-      </select>
-      <div class="module-hint">Choisis un chapitre pour filtrer le bac à sable.</div>
     </div>
     <div class="module-panel" id="module-partiel">
       <div class="module-grid">
@@ -189,11 +186,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
           <div class="toggle-row">Activé automatiquement</div>
         </div>
       </div>
-      <div class="module-hint">Partiel : tirage homogène sur tous les chapitres, différent à chaque essai.</div>
-    </div>
-    <div class="module-panel" id="module-chapitres">
-      <div id="chapter-quick-list"></div>
-      <div class="module-hint">Clique un chapitre pour filtrer puis lancer le quiz.</div>
+      <div class="module-hint">Comme le jour J : le tirage couvre tous les chapitres et change à chaque essai.</div>
     </div>
     <div class="module-panel" id="module-feedback">
       <!-- Feedback content loaded by renderFeedbackPanel() -->
@@ -652,29 +645,10 @@ function initHomeModules(){
   initPartielOptions();
   renderAccountPanel();
   ensureShuffleLaunchButton();
-  const quickList=document.getElementById('chapter-quick-list');
-  if(quickList){
-    quickList.innerHTML='';
-    getChapters().forEach(ch=>{
-      const chip=document.createElement('button');
-      chip.type='button';
-      chip.className='chapter-chip';
-      chip.textContent=ch;
-      chip.onclick=()=>{
-        const select=document.getElementById('chapter-filter');
-        if(select){
-          select.value=ch;
-          refreshExamSizeChoices();
-        }
-        switchModule('sandbox');
-      };
-      quickList.appendChild(chip);
-    });
-  }
 }
 function switchModule(moduleId){
  activeModule = moduleId;
-  ['sandbox','partiel','chapitres'].forEach(id => {
+  ['sandbox','partiel'].forEach(id => {
     const tab = document.getElementById(`tab-${id}`);
     const panel = document.getElementById(`module-${id}`);
     if(tab) tab.classList.toggle('active', id === moduleId);
@@ -872,7 +846,7 @@ function startExam(options){
     }
   }
 
-  if(activeModule === 'sandbox' || activeModule === 'chapitres'){
+  if(activeModule === 'sandbox'){
     const sizeEl=document.getElementById('exam-size');
     const chapterFilter=document.getElementById('chapter-filter');
     examSize=sizeEl ? parseInt(sizeEl.value, 10) : 20;
@@ -1200,7 +1174,7 @@ if (globalTimerDouleur && partielTimerDouleur) {
   <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
 <script src="chat-bubble.js?v=2"></script>
-<script src="home-stats.js?v=2"></script>
+<script src="home-stats.js?v=3"></script>
 <script src="report-btn.js?v=2"></script>
 </body>
 </html>
