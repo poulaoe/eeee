@@ -3,7 +3,7 @@
 <head><link rel="icon" type="image/png" href="icons/biomec.png"><link rel="apple-touch-icon" href="icons/biomec.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Banque Partiel — Biomec</title>
+<title>Banque Partiel — Biomécanique</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -81,9 +81,6 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .module-hint{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:8px}
 .chapter-chip{display:inline-block;margin:5px 6px 0 0;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;cursor:pointer;font-size:.78rem}
 .chapter-chip:hover{border-color:var(--accent);color:var(--text)}
-</style>
-<link rel="stylesheet" href="theme.css?v=4">
-<style>
 .bio-choice{margin:0 0 18px;text-align:left}
 .bio-choice-t{font-weight:800;color:var(--text);margin:0 0 8px;text-align:center}
 .bio-ch{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);border-radius:14px;padding:14px 14px;margin:0 0 10px;border:2px solid transparent}
@@ -98,6 +95,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .bio-ch:hover{filter:brightness(1.08)}
 @media(max-width:520px){.bio-ch{flex-wrap:wrap}.bio-go{width:100%;text-align:center}}
 </style>
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 <div id="home">
@@ -106,13 +104,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <button class="home-btn" type="button" onclick="window.history.length > 1 ? history.back() : window.location.href='index.html'">Retour</button>
       <button class="home-btn" type="button" onclick="window.location.href='index.html'">Accueil</button>
     </div>
-    <div style="font-size:2.5rem;margin-bottom:8px"><i class="i i-clipboard-list"></i></div>
-    <h2 id="home-title">Biomec</h2>
-    <p id="home-desc">Banque Biomécanique au même format que Pathologie et Douleur, avec tirage équilibré par chapitre.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
+    <div style="font-size:2.5rem;margin-bottom:8px"><i class="i i-person-walking"></i></div>
+    <h2 id="home-title">Biomécanique</h2>
+    <p id="home-desc">Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, tu peux les changer.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
     <div class="bio-choice">
       <div class="bio-choice-t">Que veux-tu faire ?</div>
       <a href="marche-video.html" class="bio-ch bio-vid"><span class="bio-ico"><i class="i i-video"></i></span><span class="bio-txt"><b>Marche patho en vidéo</b><small>Tu regardes un vrai patient marcher et tu réponds aux QCU, comme à l'examen.</small></span><span class="bio-go">Ouvrir ▶</span></a>
-      <a href="#bio-qcm" class="bio-ch bio-qcm" onclick="document.querySelector('.module-tabs').scrollIntoView({behavior:'smooth'});return false"><span class="bio-ico"><i class="i i-list-checks"></i></span><span class="bio-txt"><b>QCM Biomec sans vidéo</b><small>Banque de questions écrites : règle ci-dessous puis lance.</small></span><span class="bio-go">Ci-dessous ▼</span></a>
+      <a href="#bio-qcm" class="bio-ch bio-qcm" onclick="document.querySelector('.module-tabs').scrollIntoView({behavior:'smooth'});return false"><span class="bio-ico"><i class="i i-list-checks"></i></span><span class="bio-txt"><b>QCM du cours</b><small>Unités 1, 2 et 3 : règle ci-dessous puis lance.</small></span><span class="bio-go">Ci-dessous ▼</span></a>
     </div>
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">S'entraîner</button>
@@ -126,7 +124,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     <div id="grading-box" style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
       <label for="partiel-grading" style="display:block;color:var(--text);margin-bottom:8px;font-size:.84rem">Barème</label>
       <select id="partiel-grading" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
-        <option value="bac" selected>Bac (+0,25 / -0,083)</option>
+        <option value="patho" selected>3 fausses annulent 1 bonne (+1 / −1/3, blanc 0)</option>
+        <option value="demi">2 fausses annulent 1 bonne (+1 / −1/2, blanc 0)</option>
+        <option value="bac">Bac (+0,25 / -0,083)</option>
         <option value="simple">Simple (+1 / 0, sans points négatifs)</option>
         <option value="custom">Personnalisé</option>
       </select>
@@ -151,20 +151,24 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <div class="module-hint">Clique un ou plusieurs chapitres. Si tu ne choisis rien, le quiz pioche partout.</div>
       <label for="exam-size" style="margin-top:12px">Nombre de QCM</label>
       <select id="exam-size" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text)">
-        <option value="10">10 QCM</option>
-        <option value="15">15 QCM</option>
-        <option value="20" selected>20 QCM</option>
-        <option value="25">25 QCM</option>
-      </select>
+            <option value="10">10 QCM</option>
+            <option value="15">15 QCM</option>
+            <option value="20">20 QCM</option>
+            <option value="25">25 QCM</option>
+            <option value="30" selected>30 QCM</option>
+            <option value="40">40 QCM</option>
+          </select>
     </div>
     <div class="module-panel" id="module-partiel">
       <div class="module-grid">
         <div>
           <label for="partiel-size">Nombre de QCM</label>
           <select id="partiel-size">
-            <option value="20" selected>20 QCM (standard)</option>
+            <option value="10">10 QCM</option>
+            <option value="15">15 QCM</option>
+            <option value="20">20 QCM</option>
             <option value="25">25 QCM</option>
-            <option value="30">30 QCM</option>
+            <option value="30" selected>30 QCM</option>
             <option value="40">40 QCM</option>
           </select>
         </div>
@@ -179,7 +183,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
       <!-- Chat content loaded by renderChatPanel() -->
     </div>    <div class="stat-grid">
       <div class="stat"><span id="sc1">0</span>Chapitres</div>
-      <div class="stat"><span id="question-count">25</span>QCM / partiel</div>
+      <div class="stat"><span id="question-count">30</span>QCM / partiel</div>
       <div class="stat"><span>45'</span>Timer</div>
       <div class="stat"><span>∞</span>Partiels possibles</div>
     </div>
@@ -193,14 +197,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
   </div>
 </div>
 <div id="header" style="display:none">
-  <h1>PARTIEL BLANC — Biomec</h1>
+  <h1>PARTIEL BLANC — Biomécanique</h1>
 </div>
 <div id="progress-bar" style="display:none"><div id="progress-fill" style="width:0%"></div></div>
 <div id="nav-pills" style="display:none"></div>
 <div id="main" style="display:none">
   <div id="questions-zone"></div>
   <div id="submit-zone" style="display:none">
-    <p>Répondues : <span id="answered-count">0</span>/25 — Questions non répondues = 0 point</p>
+    <p>Répondues : <span id="answered-count">0</span>/30 — Questions non répondues = 0 point</p>
     <button class="btn btn-submit" onclick="submitExam()">Terminer l'examen</button>
   </div>
 </div>
@@ -217,23 +221,20 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     </div>
   </div>
 </div>
-<script src="Biomec-bank.js"></script>
+<script src="Biomec-bank.js?v=2"></script>
 <script>
-window.SUBJECT_NAME = 'Biomec';
-window.SUBJECT_DESC = 'Banque Biomécanique au même format que Pathologie et Douleur, avec tirage équilibré par chapitre.';
+window.SUBJECT_NAME = "Biomec";
+// Format du partiel appliqué par défaut (modifiable sur la page)
+window.EXAM_FORMAT = { questions: 30, options: 4 };
+window.SUBJECT_DESC = "Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, tu peux les changer.";
+window.HOME_TITLE = "Biomécanique";
 window.BANK = window.BIOMEC_BANK || [];
-
-
-if (!Array.isArray(window.BIOMEC_BANK) || window.BIOMEC_BANK.length === 0) {
-  const desc = document.getElementById('home-desc');
+window.CHAPTER_WEIGHTS = {"Unité 1": 3, "Unité 2": 1, "Unité 3": 1};
+window.QC_BANK = [];
+window.QCBANK = window.QC_BANK;
+if (!window.BANK.length) {
   const msg = document.getElementById('message-zone');
-  if (desc) {
-    desc.textContent = 'La banque Biomec ne se charge pas. Vérifie que le serveur local tourne puis recharge la page.';
-  }
-  if (msg) {
-    msg.style.color = 'var(--text)';
-    msg.textContent = 'Erreur de chargement: Biomec-bank.js indisponible ou vide.';
-  }
+  if (msg) { msg.style.color = 'var(--text)'; msg.textContent = 'Erreur de chargement: Biomec-bank.js indisponible ou vide.'; }
 }
 </script>
 <script src="remote-config.js"></script>
