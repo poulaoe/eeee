@@ -157,6 +157,12 @@ let EDIT_HISTORY = [];
 const SUBJECT_BANK_FILES = {
   pathologie: ['Patho-bank.js', 'Patho2-bank.js'],
   pathoiii: ['PathoIII-bank.js'],
+  trauma: ['Trauma-bank.js'],
+  neuro: ['Neuro-bank.js'],
+  ethique: ['Ethique-bank.js'],
+  proceduresiii: ['ProcedIII-bank.js'],
+  investigationii: ['Investigation-bank.js'],
+  biomecf: ['BiomecF-bank.js'],
   douleur: ['douleur-bank.js'],
   anatomie: ['anat-bank.js'],
   biomecanique: ['Biomec-bank.js'],
@@ -173,6 +179,12 @@ const SUBJECT_BANK_FILES = {
 const ALL_BANK_FILES = [
   'Patho-bank.js',
   'PathoIII-bank.js',
+  'Trauma-bank.js',
+  'Neuro-bank.js',
+  'Ethique-bank.js',
+  'ProcedIII-bank.js',
+  'Investigation-bank.js',
+  'BiomecF-bank.js',
   'douleur-bank.js',
   'anat-bank.js',
   'Biomec-bank.js',
@@ -257,6 +269,12 @@ function inferSourceFileFromVarName() {
   if (key === 'VALOII_BANK') return 'ValoII-Bank.js';
   if (key === 'PATHO_BANK') return 'Patho-bank.js';
   if (key === 'PATHOIII_BANK') return 'PathoIII-bank.js';
+  if (key === 'TRAUMA_BANK') return 'Trauma-bank.js';
+  if (key === 'NEURO_BANK') return 'Neuro-bank.js';
+  if (key === 'ETHIQUE_BANK') return 'Ethique-bank.js';
+  if (key === 'PROCEDIII_BANK') return 'ProcedIII-bank.js';
+  if (key === 'INVESTIGATION_BANK') return 'Investigation-bank.js';
+  if (key === 'BIOMECF_BANK') return 'BiomecF-bank.js';
   return 'banque_MODIFIEE.js';
 }
 
