@@ -14,7 +14,40 @@
       t.textContent = isFinite(m) && m > 0 ? m + "'" : "—";
     }
   }
+  // Boutons de chapitres du mode « S'entraîner » (rien de choisi = tous les chapitres).
+  function chapterChips() {
+    var list = $("chapter-quick-list"), select = $("chapter-filter");
+    if (!list || !select || select.options.length < 2) return;
+    var options = Array.prototype.slice.call(select.options);
+    var all = options[0];
+    function paint() {
+      Array.prototype.forEach.call(list.children, function (chip, i) {
+        chip.classList.toggle("active", options[i].selected);
+        chip.setAttribute("aria-pressed", String(options[i].selected));
+      });
+    }
+    options.forEach(function (option) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chapter-chip";
+      chip.textContent = option.textContent;
+      chip.onclick = function () {
+        if (option === all) options.forEach(function (o) { o.selected = o === all; });
+        else {
+          option.selected = !option.selected;
+          all.selected = !options.some(function (o) { return o !== all && o.selected; });
+        }
+        select.dispatchEvent(new Event("change"));
+        paint();
+        refresh();
+      };
+      list.appendChild(chip);
+    });
+    all.selected = true;
+    paint();
+  }
   function setup() {
+    chapterChips();
     var grid = document.querySelector(".stat-grid");
     if (!grid) return;
     Array.prototype.slice.call(grid.querySelectorAll(".stat")).forEach(function (stat) {

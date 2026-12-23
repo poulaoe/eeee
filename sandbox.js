@@ -1,5 +1,5 @@
 let SUBJECT_NAME = "Matière";
-let SUBJECT_DESC = "Utilise cette page pour réviser avec un bac à sable dédié.";
+let SUBJECT_DESC = "Utilise cette page pour réviser cette matière.";
 let BANK = [];
 let QC_BANK = [];
 
@@ -369,7 +369,6 @@ function styleOptionsPanel() {
     .account-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--surface2);color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:10px}
     .history-list{margin-top:10px;max-height:180px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
     .history-item{font-size:.78rem;color:var(--text);padding:7px 0;border-bottom:1px solid var(--line)}
-    .chapter-chip.active{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
   `;
   document.head.appendChild(style);
   const sandboxOptions =
@@ -380,12 +379,6 @@ function styleOptionsPanel() {
     document.getElementById("module-partiel");
   if (sandboxOptions) {
     sandboxOptions.classList.add("options-shell");
-    if (!sandboxOptions.querySelector(".option-heading")) {
-      const heading = document.createElement("div");
-      heading.className = "option-heading";
-      heading.textContent = "Filtres de questions";
-      sandboxOptions.prepend(heading);
-    }
   }
   if (commonOptions) {
     commonOptions.classList.add("options-shell");
@@ -795,10 +788,8 @@ function cleanupDuplicateHomeUI() {
   [
     "tab-sandbox",
     "tab-partiel",
-    "tab-chapitres",
     "module-sandbox",
     "module-partiel",
-    "module-chapitres",
     "chapter-filter",
     "exam-size",
     "partiel-size",
@@ -981,7 +972,7 @@ function initSandboxPage() {
   const prepared = prepareQuestionPool(BANK);
   const questionBank = prepared.questions;
   const customHomeTitle = window.HOME_TITLE || "";
-  homeTitle.textContent = customHomeTitle || `Bac à sable ${SUBJECT_NAME}`;
+  homeTitle.textContent = customHomeTitle || SUBJECT_NAME;
   homeDesc.innerHTML = `${SUBJECT_DESC}<br>Banque de <strong id="total-q-count">${questionBank.length}</strong> questions disponibles.`;
   chapterCount.textContent = Array.from(
     new Set(questionBank.map((q) => q.ch)),
@@ -1019,18 +1010,6 @@ function initSandboxPage() {
   examSize.addEventListener("change", function () {
     questionCount.textContent = this.value;
   });
-  const chapterFilter = document.getElementById("chapter-filter");
-  if (chapterFilter) {
-    chapterFilter.addEventListener("change", () => {
-      selectedChapterQuick = [];
-      refreshExamSizeFromFilters();
-      const quickList = document.getElementById("chapter-quick-list");
-      if (quickList)
-        quickList
-          .querySelectorAll(".chapter-chip")
-          .forEach((el) => el.classList.remove("active"));
-    });
-  }
   ensurePartielCustomQuestionInput();
   const gradingSelect = document.getElementById("partiel-grading");
   const gradingCustom = document.getElementById("partiel-custom-box");
@@ -1077,85 +1056,40 @@ function populateChapterOptions() {
     });
 }
 
+// Boutons de chapitres du mode « S'entraîner » (rien de choisi = tous les chapitres).
 function renderChapterList() {
-  const modulePanel = document.getElementById("module-chapitres");
   const quickList = document.getElementById("chapter-quick-list");
-  if (!modulePanel || !quickList) return;
-  const prepared = prepareQuestionPool(BANK);
-  const questionBank = prepared.questions;
+  if (!quickList) return;
+  const chapters = Array.from(
+    new Set(prepareQuestionPool(BANK).questions.map((q) => q.ch)),
+  ).sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   quickList.innerHTML = "";
-  let preview = document.getElementById("chapter-preview-list");
-  if (!preview) {
-    preview = document.createElement("div");
-    preview.id = "chapter-preview-list";
-    preview.style.marginTop = "12px";
-    modulePanel.insertBefore(
-      preview,
-      modulePanel.querySelector(".module-hint"),
-    );
-  }
-  preview.innerHTML = "";
-  const chapters = Array.from(new Set(questionBank.map((q) => q.ch))).sort(
-    (a, b) => a.localeCompare(b, "fr"),
-  );
-  if (chapters.length === 0) {
-    preview.innerHTML =
-      '<div style="color:var(--muted);font-size:.9rem">Pas de chapitres disponibles.</div>';
-    return;
-  }
-  chapters.forEach((ch) => {
+  const refresh = () => {
+    const selected = getSelectedQuickChapter();
+    quickList.querySelectorAll(".chapter-chip").forEach((el) => {
+      const on = el.dataset.ch ? selected.includes(el.dataset.ch) : selected.length === 0;
+      el.classList.toggle("active", on);
+      el.setAttribute("aria-pressed", String(on));
+    });
+  };
+  ["", ...chapters].forEach((ch) => {
     const chip = document.createElement("button");
     chip.className = "chapter-chip";
     chip.type = "button";
-    chip.textContent = ch;
+    chip.dataset.ch = ch;
+    chip.textContent = ch || "Tous les chapitres";
     chip.onclick = () => {
-      const current = new Set(getSelectedQuickChapter());
+      const current = new Set(ch ? getSelectedQuickChapter() : []);
       if (current.has(ch)) current.delete(ch);
-      else current.add(ch);
+      else if (ch) current.add(ch);
       selectedChapterQuick = Array.from(current);
-      syncChapterFilterSelection(getSelectedQuickChapter());
+      syncChapterFilterSelection(selectedChapterQuick);
       refreshExamSizeFromFilters();
-      quickList
-        .querySelectorAll(".chapter-chip")
-        .forEach((el) =>
-          el.classList.toggle(
-            "active",
-            getSelectedQuickChapter().includes(el.textContent),
-          ),
-        );
-      preview.querySelectorAll("[data-preview-chapter]").forEach((block) => {
-        const selected = getSelectedQuickChapter();
-        const chapter = block.getAttribute("data-preview-chapter");
-        block.style.display =
-          selected.length === 0 || selected.includes(chapter)
-            ? "block"
-            : "none";
-      });
+      refresh();
     };
     quickList.appendChild(chip);
-    const list = document.createElement("div");
-    list.setAttribute("data-preview-chapter", ch);
-    list.style.display = "block";
-    list.style.marginTop = "8px";
-    list.style.marginBottom = "12px";
-    list.style.borderTop = "1px solid var(--line)";
-    list.style.paddingTop = "8px";
-    list.innerHTML = `<div style="color:var(--text);font-weight:700;margin-bottom:8px">${escapeHtml(ch)}</div>`;
-    questionBank
-      .filter((q) => q.ch === ch)
-      .slice(0, 6)
-      .forEach((q) => {
-        const qi = document.createElement("div");
-        qi.style.padding = "8px";
-        qi.style.border = "1px solid var(--line)";
-        qi.style.borderRadius = "8px";
-        qi.style.marginBottom = "6px";
-        qi.style.background = "var(--surface2)";
-        qi.innerHTML = `<strong>Q</strong> ${q.q.length > 140 ? q.q.slice(0, 140) + "…" : q.q}`;
-        list.appendChild(qi);
-      });
-    preview.appendChild(list);
   });
+  refresh();
 }
 
 function ensurePartielCustomQuestionInput() {
@@ -1225,13 +1159,13 @@ function createSubjectTabs() {
   return;
 }
 function switchTab(id) {
-  switchModule(id === "tab-chap" ? "chapitres" : id.replace("tab-", ""));
+  switchModule(id.replace("tab-", ""));
 }
 
 function switchModule(moduleId) {
   activeModule = moduleId;
   setTimeout(() => { try { refreshHomeStats(); } catch (e) {} }, 0);
-  ["sandbox", "partiel", "chapitres", "feedback", "chat"].forEach((id) => {
+  ["sandbox", "partiel", "feedback", "chat"].forEach((id) => {
     const panel = document.getElementById(`module-${id}`);
     const tab = document.getElementById(`tab-${id}`);
     if (panel) panel.classList.toggle("active", id === moduleId);
@@ -1239,8 +1173,6 @@ function switchModule(moduleId) {
   });
   if (moduleId === "feedback") renderFeedbackPanel();
   if (moduleId === "chat") renderChatPanel();
-  if (moduleId !== "chapitres" && getSelectedQuickChapter().length)
-    syncChapterFilterSelection(getSelectedQuickChapter());
 }
 
 function defaultChapterFilter() {
@@ -1333,7 +1265,7 @@ function refreshExamSizeFromFilters() {
   syncExamSizeSelect(
     "exam-size",
     pool.length,
-    [10, 15, 20, 25, 30, 40, 50],
+    [5, 10, 15, 20, 25, 30, 40, 50],
     25,
   );
   const questionCount = document.getElementById("question-count");
@@ -1657,7 +1589,6 @@ function startExam(options) {
   const timerParsed = parseInt(String(timerValue || "").trim(), 10);
   timerMins = Number.isFinite(timerParsed) && timerParsed > 0 ? timerParsed : 0;
 
-  if (activeModule === "chapitres") pool = sandboxPool;
   if (!Number.isFinite(requestedCount) || requestedCount < 1)
     requestedCount = 25;
   // requestedCount libre pour anat
