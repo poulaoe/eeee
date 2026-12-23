@@ -3,55 +3,55 @@
 <head><link rel="icon" type="image/png" href="icons/Erreur.png"><link rel="apple-touch-icon" href="icons/Erreur.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>❌ Mes Erreurs</title>
+<title>Mes Erreurs</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#e8e8f0;min-height:100vh;padding:20px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
 .wrap{max-width:820px;margin:0 auto}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
-h1{color:#e74c3c;font-size:1.4rem}
-.home-btn{padding:7px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:#fff;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;text-decoration:none}
-.home-btn:hover{background:rgba(0,0,0,.4)}
+h1{color:var(--accent);font-size:1.4rem}
+.home-btn{padding:7px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;text-decoration:none}
+.home-btn:hover{background:var(--surface2)}
 .stats{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.stat{background:#0f3460;border-radius:8px;padding:10px 16px;font-size:.82rem;color:#aac}
-.stat span{display:block;font-size:1.4rem;font-weight:800;color:#e74c3c}
+.stat{background:var(--surface2);border-radius:8px;padding:10px 16px;font-size:.82rem;color:var(--muted)}
+.stat span{display:block;font-size:1.4rem;font-weight:800;color:var(--accent)}
 .controls{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
 .btn{padding:8px 16px;border:none;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700}
-.btn-primary{background:#c0392b;color:#fff}
-.btn-secondary{background:#2d2d50;color:#aaa}
-.btn-green{background:#27ae60;color:#fff}
-select{padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460;color:#fff;font-size:.82rem}
-.empty{text-align:center;padding:60px;color:#6b7280}
-.error-card{background:#16213e;border-radius:12px;padding:18px;margin-bottom:10px;border-left:4px solid #e74c3c}
-.error-ch{font-size:.68rem;color:#e74c3c;font-weight:700;text-transform:uppercase;margin-bottom:6px}
-.error-q{font-size:.9rem;font-weight:600;color:#dde;margin-bottom:12px;line-height:1.5}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--surface2);color:var(--muted)}
+.btn-green{background:var(--accent);color:var(--on-accent)}
+select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:.82rem}
+.empty{text-align:center;padding:60px;color:var(--muted)}
+.error-card{background:var(--surface);border-radius:12px;padding:18px;margin-bottom:10px;border-left:4px solid var(--ko)}
+.error-ch{font-size:.68rem;color:var(--ko);font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.error-q{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.5}
 .error-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.opt-btn{padding:10px 14px;border:2px solid #2d2d50;border-radius:8px;background:#0f3460;color:#ccd;cursor:pointer;font-size:.85rem;text-align:left;transition:all .2s}
-.opt-btn:hover:not(:disabled){border-color:#3498db}
-.opt-btn.correct{border-color:#27ae60;background:rgba(39,174,96,.15);color:#86efac}
-.opt-tag{font-size:.75rem;font-weight:800;margin-left:6px;white-space:nowrap}.opt-tag.ok{color:#86efac}.opt-tag.ko{color:#fca5a5}
-.opt-btn.wrong{border-color:#e74c3c;background:rgba(231,76,60,.15);color:#fca5a5}
+.opt-btn{padding:10px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);cursor:pointer;font-size:.85rem;text-align:left;transition:all .2s}
+.opt-btn:hover:not(:disabled){border-color:var(--accent)}
+.opt-btn.correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.opt-tag{font-size:.75rem;font-weight:800;margin-left:6px;white-space:nowrap}.opt-tag.ok{color:var(--ok)}.opt-tag.ko{color:var(--text)}
+.opt-btn.wrong{border-color:var(--ko);background:var(--ko-soft);color:var(--text)}
 .opt-btn:disabled{cursor:default}
-.error-expl{font-size:.78rem;color:#9fb0c8;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid #2d2d50;display:none}
-.error-count{font-size:.72rem;color:#6b7280;margin-top:8px}
-.show-expl-btn{background:transparent;border:1px solid #3498db;color:#3498db;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.72rem;margin-top:6px}
+.error-expl{font-size:.78rem;color:var(--muted);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:none}
+.error-count{font-size:.72rem;color:var(--muted);margin-top:8px}
+.show-expl-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.72rem;margin-top:6px}
 #quiz-zone{display:none}
-.quiz-card{background:#16213e;border-radius:12px;padding:22px;margin-bottom:14px}
+.quiz-card{background:var(--surface);border-radius:12px;padding:22px;margin-bottom:14px}
 .quiz-nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
-.score-card{background:linear-gradient(135deg,#0f3460,#16213e);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
-.score-num{font-size:3rem;font-weight:900;color:#2ecc71}
+.score-card{background:var(--surface2);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
+.score-num{font-size:3rem;font-weight:900;color:var(--ok)}
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
-<script src="report-btn.js" defer></script>
+<script src="report-btn.js?v=2" defer></script>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <h1>❌ Mes Erreurs</h1>
-    <a href="index.html" class="home-btn">🏠 Accueil</a>
+    <h1>Mes Erreurs</h1>
+    <a href="index.html" class="home-btn">Accueil</a>
   </div>
   <div class="stats">
     <div class="stat"><span id="total-errors">0</span>Questions ratées</div>
@@ -64,8 +64,8 @@ select{padding:8px;border-radius:8px;border:1px solid #2d2d50;background:#0f3460
     <select id="filter-ch">
       <option value="all">Tous les chapitres</option>
     </select>
-    <button class="btn btn-green" onclick="startQuiz()">🎯 Réviser</button>
-    <button class="btn btn-secondary" onclick="clearErrors()">🗑 Effacer tout</button>
+    <button class="btn btn-green" onclick="startQuiz()">Réviser</button>
+    <button class="btn btn-secondary" onclick="clearErrors()">Effacer tout</button>
   </div>
   <div id="error-list"></div>
   <div id="quiz-zone"></div>
@@ -191,7 +191,7 @@ function render() {
 
   var list = document.getElementById('error-list');
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="empty">🎉 Aucune erreur pour cette sélection !</div>';
+    list.innerHTML = '<div class="empty">Aucune erreur pour cette sélection !</div>';
     return;
   }
 
@@ -200,15 +200,15 @@ function render() {
     var optsHtml = opts.map(function(o, oi){
       var mine = Number.isFinite(err.ua) && oi === err.ua && oi !== err.a;
       var cls = oi === err.a ? 'opt-btn correct' : (mine ? 'opt-btn wrong' : 'opt-btn');
-      var tag = oi === err.a ? ' <span class="opt-tag ok">✅ bonne réponse</span>' : (mine ? ' <span class="opt-tag ko">❌ ta réponse</span>' : '');
+      var tag = oi === err.a ? ' <span class="opt-tag ok">bonne réponse</span>' : (mine ? ' <span class="opt-tag ko">ta réponse</span>' : '');
       return '<button class="'+cls+'" disabled>'+String.fromCharCode(65+oi)+'. '+escapeHtml(o)+tag+'</button>';
     }).join('');
     return '<div class="error-card">'+
       '<div class="error-ch">'+escapeHtml(getMatiere(err))+' — '+escapeHtml(err.ch)+'</div>'+
       '<div class="error-q">'+escapeHtml(err.q)+'</div>'+
       '<div class="error-opts">'+optsHtml+'</div>'+
-      '<div class="error-expl" style="display:block"><b>💡 Pourquoi ?</b> '+(err.e && String(err.e).trim() ? escapeHtml(err.e) : 'La bonne réponse est <b>'+escapeHtml(opts[err.a]||'')+'</b>. (Pas d\'explication écrite pour cette question dans la banque.)')+'</div>'+
-      '<div class="error-count">Raté '+(err.count||1)+' fois <button class="qr-btn" data-key="'+escapeHtml(err.key||'')+'" onclick="reportErr(this)">🚩 Signaler</button></div>'+
+      '<div class="error-expl" style="display:block"><b>Pourquoi ?</b> '+(err.e && String(err.e).trim() ? escapeHtml(err.e) : 'La bonne réponse est <b>'+escapeHtml(opts[err.a]||'')+'</b>. (Pas d\'explication écrite pour cette question dans la banque.)')+'</div>'+
+      '<div class="error-count">Raté '+(err.count||1)+' fois <button class="qr-btn" data-key="'+escapeHtml(err.key||'')+'" onclick="reportErr(this)">Signaler</button></div>'+
       '</div>';
   }).join('');
 }
@@ -219,7 +219,7 @@ function toggleExpl(btn) {
   var expl = btn.nextElementSibling;
   var hidden = expl.style.display === 'none' || expl.style.display === '';
   expl.style.display = hidden ? 'block' : 'none';
-  btn.textContent = hidden ? '💡 Masquer' : '💡 Voir l\'explication';
+  btn.textContent = hidden ? 'Masquer' : 'Voir l\'explication';
 }
 
 function startQuiz() {
@@ -253,7 +253,7 @@ function renderQuizQuestion() {
   var opts = quizShuffled[quizIdx];
   var zone = document.getElementById('quiz-zone');
   zone.innerHTML = '<div class="quiz-card">'+
-    '<div style="font-size:.75rem;color:#9ca3af;margin-bottom:8px">Question '+(quizIdx+1)+'/'+quizSession.length+' • '+escapeHtml(q.ch)+'</div>'+
+    '<div style="font-size:.75rem;color:var(--muted);margin-bottom:8px">Question '+(quizIdx+1)+'/'+quizSession.length+' • '+escapeHtml(q.ch)+'</div>'+
     '<div class="error-q">'+escapeHtml(q.q)+'</div>'+
     '<div class="error-opts" id="quiz-opts">'+
       opts.map(function(o,oi){
@@ -282,9 +282,9 @@ function quizSelect(oi) {
   });
   var fb = document.getElementById('quiz-feedback');
   if (oi === ca) {
-    fb.innerHTML = '<span style="color:#86efac">✅ Correct !</span>';
+    fb.innerHTML = '<span style="color:var(--accent)">Correct !</span>';
   } else {
-    fb.innerHTML = '<span style="color:#fca5a5">❌ Raté</span> — bonne réponse : <b>'+escapeHtml((quizSession[quizIdx].o||[])[quizSession[quizIdx].a]||'')+'</b><br><em style="color:#9fb0c8">💡 '+escapeHtml(quizSession[quizIdx].e||'')+'</em>';
+    fb.innerHTML = '<span style="color:var(--text)">Raté</span> — bonne réponse : <b>'+escapeHtml((quizSession[quizIdx].o||[])[quizSession[quizIdx].a]||'')+'</b><br><em style="color:var(--muted)">'+escapeHtml(quizSession[quizIdx].e||'')+'</em>';
   }
   document.getElementById('next-btn').style.display = 'inline-block';
 }
@@ -298,12 +298,12 @@ function showQuizResults() {
   var correct = quizAnswers.filter(function(a,i){return a===quizCorrects[i];}).length;
   var zone = document.getElementById('quiz-zone');
   zone.innerHTML = '<div class="score-card">'+
-    '<div style="font-size:2rem;margin-bottom:8px">'+(correct>=quizSession.length*0.7?'🏆':'💪')+'</div>'+
+    '<div style="font-size:2rem;margin-bottom:8px">'+(correct>=quizSession.length*0.7?'':'')+'</div>'+
     '<div class="score-num">'+correct+'/'+quizSession.length+'</div>'+
-    '<div style="color:#aaa;margin-top:8px">'+Math.round(correct/quizSession.length*100)+'% de bonnes réponses</div>'+
+    '<div style="color:var(--muted);margin-top:8px">'+Math.round(correct/quizSession.length*100)+'% de bonnes réponses</div>'+
     '</div>'+
     '<div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
-    '<button class="btn btn-green" onclick="startQuiz()">🔄 Recommencer</button>'+
+    '<button class="btn btn-green" onclick="startQuiz()">Recommencer</button>'+
     '<button class="btn btn-secondary" onclick="endQuiz()">← Retour</button>'+
     '</div>';
 }

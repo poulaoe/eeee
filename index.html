@@ -10,100 +10,86 @@ body {
   font-family: "Inter", "SF Pro Display", -apple-system, "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
   background:
-    radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,.28), transparent 60%),
-    radial-gradient(800px 500px at 110% 10%, rgba(0,200,170,.18), transparent 60%),
-    #0b1020;
-  color: #eef2ff;
+    var(--bg);
+  color: var(--text);
   padding: 32px 18px 48px;
 }
 .wrap { max-width: 1040px; margin: 0 auto; }
-.hero {
-  position: relative; overflow: hidden;
-  background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,200,170,.12));
-  border: 1px solid rgba(255,255,255,.10);
-  border-radius: 24px; padding: 30px 28px; margin-bottom: 26px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.35);
-}
-.hero h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em;
-  background: linear-gradient(90deg,#fff,#c7b8ff 60%,#7ef0d8); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
-.hero p { color: #c3cbe6; line-height: 1.55; max-width: 640px; }
+.hero { position: relative; border-bottom: 1px solid var(--line); padding: 8px 2px 26px; margin-bottom: 26px; }
+.hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); margin-bottom: 8px; }
+.hero p { color: var(--muted); line-height: 1.55; max-width: 640px; }
 .hero .quick { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
-.hero .quick a { text-decoration:none; color:#fff; font-weight:700; font-size:.9rem; padding:10px 16px; border-radius:999px;
-  background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); transition: background .15s, transform .15s; }
-.hero .quick a:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
-.hero .quick a.hot { background: linear-gradient(135deg,#7c5cff,#5b8cff); border-color: transparent; box-shadow:0 8px 24px rgba(124,92,255,.45); }
-.acct{position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;
-  padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .15s}
-.acct:hover{background:rgba(255,255,255,.16)}
-.acct.on{background:linear-gradient(135deg,#7c5cff,#5b8cff);border-color:transparent}
+.hero .quick a { text-decoration:none; color:var(--text); font-weight:700; font-size:.9rem; padding:10px 16px; border-radius:999px;
+  background: var(--surface2); border:1px solid var(--line); transition: background .15s, transform .15s; }
+.hero .quick a:hover { background: var(--surface2); transform: translateY(-1px); }
+.hero .quick a.hot { background: var(--accent); border-color: transparent; box-shadow:none;color:var(--on-accent)}
+.acct{position:absolute;top:8px;right:2px;font:inherit;font-weight:600;font-size:.9rem;color:var(--text);cursor:pointer;
+  padding:10px 16px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.acct:hover{background:var(--surface2)}
+.acct.on{background:var(--accent);border-color:transparent;color:var(--on-accent)}
 .hero p{padding-right:150px}
-#acct-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-#acct-modal .box{background:#141b33;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;width:100%;max-width:380px}
-#acct-modal h3{margin-bottom:4px}#acct-modal .sub{color:#aab5d8;font-size:.85rem;margin-bottom:14px}
-#acct-modal label{display:block;font-size:.82rem;color:#c3cbe6;margin:10px 0 4px}
-#acct-modal input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0b1020;color:#fff;font:inherit}
-#acct-modal .row{display:flex;gap:8px;margin-top:16px}#acct-modal .row button{flex:1;padding:11px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff}
-#acct-modal .row .pri{background:linear-gradient(135deg,#7c5cff,#5b8cff);border-color:transparent}
-#acct-modal .msg{min-height:18px;margin-top:10px;font-size:.85rem;color:#fca5a5}
+#acct-modal{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#acct-modal .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:380px}
+#acct-modal h3{margin-bottom:4px}#acct-modal .sub{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+#acct-modal label{display:block;font-size:.82rem;color:var(--text);margin:10px 0 4px}
+#acct-modal input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+#acct-modal .row{display:flex;gap:8px;margin-top:16px}#acct-modal .row button{flex:1;padding:11px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
+#acct-modal .row .pri{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+#acct-modal .msg{min-height:18px;margin-top:10px;font-size:.85rem;color:var(--text)}
 @media (max-width:620px){.acct{position:static;margin-top:16px}.hero p{padding-right:0}}
-.section-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: #8f9bc7; font-weight: 800; margin: 6px 4px 12px; }
+.section-title { font-size: 1rem; font-weight: 700; color: var(--text); margin: 6px 2px 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
 .card {
-  --c: #7c5cff;
-  position: relative; display: flex; gap: 14px; align-items: flex-start;
-  text-decoration: none; color: #eff4ff;
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 18px; padding: 18px 16px;
-  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  display: flex; gap: 14px; align-items: flex-start; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px;
+  transition: border-color .15s ease, background .15s ease;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--c); background: rgba(255,255,255,.07); box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 1px var(--c) inset; }
-.ico { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem;
-  background: color-mix(in srgb, var(--c) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
-.card h2 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
-.card p { color: #aab5d8; font-size: .88rem; line-height: 1.4; }
-.badge { display: inline-block; margin-top: 9px; font-size: .72rem; font-weight: 700; color: var(--c);
-  background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 999px; padding: 3px 9px; }
+.card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ico { flex: none; font-size: 1.6rem; line-height: 1; }
+.card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.card p { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.badge { display: inline-block; margin-top: 9px; font-size: .8rem; font-weight: 600; color: var(--accent); }
 .admin { opacity: .65; }
 .admin:hover { opacity: 1; }
 @media (max-width: 520px){ .hero h1{font-size:1.6rem} .grid{grid-template-columns:1fr} }
 </style>
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
       <h1>Banque QCM</h1>
       <p>Choisis une matière pour lancer un partiel. Tes erreurs et tes scores sont gardés pour chaque matière. S'il y a une erreur dans une question, dis-le moi !</p>
-      <button class="acct" id="acct-btn" type="button">👤 Se connecter</button>
+      <button class="acct" id="acct-btn" type="button">Se connecter</button>
     </section>
     <div class="section-title">Partiels de janvier</div>
     <section class="grid">
-      <a class="card" href="Trauma.html" style="--c:#fb7185"><span class="ico">🩹</span><span><h2>Trauma théorique</h2><p>Rachis, membres, bandages</p><span class="badge">Partiel 12 janv</span></span></a>
-      <a class="card" href="Neuro.html" style="--c:#c084fc"><span class="ico">🧠</span><span><h2>Neuro théorique</h2><p>Thèmes 1 à 9</p><span class="badge">Partiel 13 janv</span></span></a>
-      <a class="card" href="Ethique.html" style="--c:#facc15"><span class="ico">⚖️</span><span><h2>Éthique</h2><p>QCM + questions courtes</p><span class="badge">Partiel 14 janv</span></span></a>
-      <a class="card" href="ProcedIII.html" style="--c:#22d3ee"><span class="ico">🫁</span><span><h2>Procédures III</h2><p>Chapitres 1 à 6 + cas cliniques</p><span class="badge">Partiel 18 janv</span></span></a>
-      <a class="card" href="Investigation.html" style="--c:#4ade80"><span class="ico">📊</span><span><h2>Investigation II</h2><p>Statistique et recherche</p><span class="badge">Partiel 18 janv</span></span></a>
-      <a class="card" href="BiomecF.html" style="--c:#60a5fa"><span class="ico">🦿</span><span><h2>Biomec F</h2><p>Unités 1, 2 et 3</p><span class="badge">Partiel 19 janv</span></span></a>
+      <a class="card" href="Trauma.html"><span class="ico"><i class="i i-bandage"></i></span><span><h2>Trauma théorique</h2><p>Rachis, membres, bandages</p><span class="badge">Partiel 12 janv</span></span></a>
+      <a class="card" href="Neuro.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Neuro théorique</h2><p>Thèmes 1 à 9</p><span class="badge">Partiel 13 janv</span></span></a>
+      <a class="card" href="Ethique.html"><span class="ico"><i class="i i-scale"></i></span><span><h2>Éthique</h2><p>QCM + questions courtes</p><span class="badge">Partiel 14 janv</span></span></a>
+      <a class="card" href="ProcedIII.html"><span class="ico"><i class="i i-wind"></i></span><span><h2>Procédures III</h2><p>Chapitres 1 à 6 + cas cliniques</p><span class="badge">Partiel 18 janv</span></span></a>
+      <a class="card" href="Investigation.html"><span class="ico"><i class="i i-chart-column"></i></span><span><h2>Investigation II</h2><p>Statistique et recherche</p><span class="badge">Partiel 18 janv</span></span></a>
+      <a class="card" href="BiomecF.html"><span class="ico"><i class="i i-person-walking"></i></span><span><h2>Biomec F</h2><p>Unités 1, 2 et 3</p><span class="badge">Partiel 19 janv</span></span></a>
     </section>
     <div class="section-title">Autres matières</div>
     <section class="grid">
-      <a class="card" href="PathoIII.html" style="--c:#ff5d73"><span class="ico">🫀</span><span><h2>Patho III</h2><p>Cardio : partiels blancs</p><span class="badge">Partiel 15 déc</span></span></a>
-      <a class="card" href="Patho1.html" style="--c:#ff8a4c"><span class="ico">🩺</span><span><h2>Pathologie II</h2><p>Banque de questions</p><span class="badge">Partiel blanc</span></span></a>
-      <a class="card" href="douleur.html" style="--c:#ffc53d"><span class="ico">⚡</span><span><h2>Douleur</h2><p>QCM douleur</p><span class="badge">Douleur</span></span></a>
-      <a class="card" href="anat.html" style="--c:#e6e6e6"><span class="ico">🦴</span><span><h2>Anatomie</h2><p>Banque d'anatomie</p><span class="badge">Anatomie</span></span></a>
-      <a class="card" href="biomec.html" style="--c:#3fb8ff"><span class="ico">🚶</span><span><h2>Biomec</h2><p>QCM + 🎥 marche en vidéo</p><span class="badge">🎥 Vidéos dedans</span></span></a>
-      <a class="card" href="proced.html" style="--c:#7c5cff"><span class="ico">📋</span><span><h2>Procédure</h2><p>QCM de procédure</p><span class="badge">Procédure</span></span></a>
-      <a class="card" href="ProcedII.html" style="--c:#a78bfa"><span class="ico">🧠</span><span><h2>Proced II</h2><p>2e année, 2e semestre</p><span class="badge">Procédure II</span></span></a>
-      <a class="card" href="ValoI.html" style="--c:#2dd4bf"><span class="ico">🩻</span><span><h2>Valo I</h2><p>Imagerie</p><span class="badge">Valorisation I</span></span></a>
-      <a class="card" href="ValoII.html" style="--c:#34d399"><span class="ico">🦵</span><span><h2>Valo II</h2><p>Articulations</p><span class="badge">Valorisation II</span></span></a>
+      <a class="card" href="PathoIII.html"><span class="ico"><i class="i i-heart-pulse"></i></span><span><h2>Patho III</h2><p>Cardio : partiels blancs</p><span class="badge">Partiel 15 déc</span></span></a>
+      <a class="card" href="Patho1.html"><span class="ico"><i class="i i-stethoscope"></i></span><span><h2>Pathologie II</h2><p>Banque de questions</p><span class="badge">Partiel blanc</span></span></a>
+      <a class="card" href="douleur.html"><span class="ico"><i class="i i-zap"></i></span><span><h2>Douleur</h2><p>QCM douleur</p><span class="badge">Douleur</span></span></a>
+      <a class="card" href="anat.html"><span class="ico"><i class="i i-bone"></i></span><span><h2>Anatomie</h2><p>Banque d'anatomie</p><span class="badge">Anatomie</span></span></a>
+      <a class="card" href="biomec.html"><span class="ico"><i class="i i-footprints"></i></span><span><h2>Biomec</h2><p>QCM + marche en vidéo</p><span class="badge">Vidéos dedans</span></span></a>
+      <a class="card" href="proced.html"><span class="ico"><i class="i i-clipboard-list"></i></span><span><h2>Procédure</h2><p>QCM de procédure</p><span class="badge">Procédure</span></span></a>
+      <a class="card" href="ProcedII.html"><span class="ico"><i class="i i-brain"></i></span><span><h2>Proced II</h2><p>2e année, 2e semestre</p><span class="badge">Procédure II</span></span></a>
+      <a class="card" href="ValoI.html"><span class="ico"><i class="i i-scan"></i></span><span><h2>Valo I</h2><p>Imagerie</p><span class="badge">Valorisation I</span></span></a>
+      <a class="card" href="ValoII.html"><span class="ico"><i class="i i-person-standing"></i></span><span><h2>Valo II</h2><p>Articulations</p><span class="badge">Valorisation II</span></span></a>
     </section>
     <div class="section-title">Outils</div>
     <section class="grid">
-      <a class="card" href="Erreur.html" style="--c:#f87171"><span class="ico">❌</span><span><h2>Mes erreurs</h2><p>Révise seulement les questions ratées, avec l'explication.</p><span class="badge">Révision ciblée</span></span></a>
-      <a class="card" href="classement.html" style="--c:#fbbf24"><span class="ico">🏆</span><span><h2>Classement</h2><p>Les meilleurs scores, matière par matière.</p><span class="badge">Scores</span></span></a>
-      <a class="card" href="chat.html" style="--c:#22c55e"><span class="ico">💬</span><span><h2>Chat</h2><p>Discute avec les autres étudiants en direct.</p><span class="badge">Live</span></span></a>
-      <a class="card" href="battaile.html" style="--c:#f472b6"><span class="ico">⚔️</span><span><h2>Bataille Royale</h2><p>Affronte un adversaire : plus tu réponds vite, plus tu marques.</p><span class="badge">Multijoueur</span></span></a>
-      <a class="card admin" href="#" onclick="return openAdminWithCode(event)" style="--c:#94a3b8"><span class="ico">🔒</span><span><h2>Admin</h2><p>Pour modifier les réponses, accès restreint.</p><span class="badge">Protégé</span></span></a>
+      <a class="card" href="Erreur.html"><span class="ico"><i class="i i-circle-x"></i></span><span><h2>Mes erreurs</h2><p>Révise seulement les questions ratées, avec l'explication.</p><span class="badge">Révision ciblée</span></span></a>
+      <a class="card" href="classement.html"><span class="ico"><i class="i i-trophy"></i></span><span><h2>Classement</h2><p>Les meilleurs scores, matière par matière.</p><span class="badge">Scores</span></span></a>
+      <a class="card" href="chat.html"><span class="ico"><i class="i i-message-circle"></i></span><span><h2>Chat</h2><p>Discute avec les autres étudiants en direct.</p><span class="badge">Live</span></span></a>
+      <a class="card" href="battaile.html"><span class="ico"><i class="i i-swords"></i></span><span><h2>Bataille Royale</h2><p>Affronte un adversaire : plus tu réponds vite, plus tu marques.</p><span class="badge">Multijoueur</span></span></a>
+      <a class="card admin" href="#" onclick="return openAdminWithCode(event)"><span class="ico"><i class="i i-lock"></i></span><span><h2>Admin</h2><p>Pour modifier les réponses, accès restreint.</p><span class="badge">Protégé</span></span></a>
     </section>
 </main>
 <div id="acct-modal"><div class="box" id="acct-box"></div></div>
@@ -113,10 +99,10 @@ body {
   function accs(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
   function me(){var u=(localStorage.getItem(S)||'').trim();return u&&accs()[u]?u:''}
   var btn=document.getElementById('acct-btn'),m=document.getElementById('acct-modal'),box=document.getElementById('acct-box');
-  function paint(){var u=me();btn.textContent=u?'👤 '+u:'👤 Se connecter';btn.classList.toggle('on',!!u)}
+  function paint(){var u=me();btn.textContent=u||'Se connecter';btn.classList.toggle('on',!!u)}
   function open(){var u=me();
     if(u){var h=(accs()[u].history||[]).slice(0,5);
-      box.innerHTML='<h3>👤 '+u.replace(/</g,'&lt;')+'</h3><div class="sub">Connecté sur cet appareil.</div>'+
+      box.innerHTML='<h3>'+u.replace(/</g,'&lt;')+'</h3><div class="sub">Connecté sur cet appareil.</div>'+
         (h.length?'<div class="sub">Derniers résultats :<br>'+h.map(function(r){return '• '+String(r.subject||'')+' : '+r.score+'/'+r.max+' ('+r.pct+' %)'}).join('<br>')+'</div>':'')+
         '<div class="row"><button id="a-x">Fermer</button><button class="pri" id="a-out">Se déconnecter</button></div>';
       document.getElementById('a-out').onclick=function(){localStorage.removeItem(S);m.style.display='none';paint()};

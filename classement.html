@@ -7,53 +7,51 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:
-  radial-gradient(circle at top left, rgba(231,76,60,.18), transparent 30%),
-  radial-gradient(circle at top right, rgba(15,52,96,.35), transparent 28%),
-  linear-gradient(180deg,#0f1726,#111829 55%,#0d1320);color:#e8e8f0;min-height:100vh}
+  var(--surface2);color:var(--text);min-height:100vh}
 .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
-.hero{background:linear-gradient(135deg,#16213e,#0f3460);border:1px solid #2d2d50;border-radius:24px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:none}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#8eb7ff;margin-bottom:10px}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin-bottom:10px;color:#fff}
-.lead{color:#b7c7e6;max-width:720px;line-height:1.7}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin-bottom:10px;color:var(--text)}
+.lead{color:var(--text);max-width:720px;line-height:1.7}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:12px;padding:11px 16px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s,background .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff}
-.btn-secondary{background:#20304f;color:#dbe8ff;border:1px solid #33517b}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
-.stat{background:rgba(15,52,96,.55);border:1px solid #2d2d50;border-radius:18px;padding:16px}
-.stat span{display:block;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:4px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat span{display:block;font-size:1.6rem;font-weight:900;color:var(--text);margin-bottom:4px}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
-.panel{background:#16213e;border:1px solid #2d2d50;border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.16)}
-.panel h2{font-size:1.05rem;color:#ffd8d4;margin-bottom:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:none}
+.panel h2{font-size:1.05rem;color:var(--text);margin-bottom:14px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-select{background:#0f3460;color:#fff;border:1px solid #2d2d50;border-radius:10px;padding:9px 12px;min-width:180px}
-.filters .clear-btn{background:transparent;color:#dbe8ff;border:1px solid #33517b;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
-.filters .clear-btn:hover{background:#20304f}
+select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:180px}
+.filters .clear-btn{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
+.filters .clear-btn:hover{background:var(--surface2)}
 .list{display:flex;flex-direction:column;gap:10px}
-.entry{background:linear-gradient(180deg,#0f3460,#10284b);border:1px solid #2d2d50;border-radius:16px;padding:14px 15px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.rank{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900;background:rgba(231,76,60,.18);color:#ffb4ac;border:1px solid rgba(231,76,60,.35)}
-.subject{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#8eb7ff;margin-bottom:4px}
-.name{font-size:1rem;font-weight:800;color:#fff}
-.meta{font-size:.86rem;color:#c7d5ef;line-height:1.45}
-.score{font-size:1.2rem;font-weight:900;color:#fff;text-align:right}
-.empty{padding:24px;border:1px dashed #3c5479;border-radius:16px;color:#b9c8e2;background:rgba(15,52,96,.2);line-height:1.6}
+.entry{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.rank{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900;background:var(--accent-soft);color:var(--text);border:1px solid var(--accent)}
+.subject{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.name{font-size:1rem;font-weight:800;color:var(--text)}
+.meta{font-size:.86rem;color:var(--text);line-height:1.45}
+.score{font-size:1.2rem;font-weight:900;color:var(--text);text-align:right}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:16px;color:var(--text);background:var(--surface2);line-height:1.6}
 .side-list{display:flex;flex-direction:column;gap:10px}
-.mini{background:#0f3460;border:1px solid #2d2d50;border-radius:16px;padding:14px}
-.mini h3{font-size:.92rem;color:#fff;margin-bottom:6px}
-.mini p{font-size:.84rem;color:#b7c7e6;line-height:1.5}
+.mini{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mini h3{font-size:.92rem;color:var(--text);margin-bottom:6px}
+.mini p{font-size:.84rem;color:var(--text);line-height:1.5}
 .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-size:.74rem;color:#dbe8ff}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;background:var(--surface2);border:1px solid var(--line);font-size:.74rem;color:var(--text)}
 .name .tag{margin-left:6px;padding:2px 8px;font-size:.68rem;vertical-align:middle}
-.guest-tag{background:rgba(148,163,184,.18)!important;color:#cbd5e1!important}
-.account-tag{background:rgba(46,204,113,.18)!important;color:#a7f3c4!important;border-color:rgba(46,204,113,.35)!important}
-.status{margin-top:10px;font-size:.82rem;color:#9fb0c8}
-.status.loading{color:#ffd8d4}
-.status.error{color:#ffb3a8}
+.guest-tag{background:var(--surface2)!important;color:var(--text)!important}
+.account-tag{background:var(--accent-soft)!important;color:var(--text)!important;border-color:var(--accent)!important}
+.status{margin-top:10px;font-size:.82rem;color:var(--muted)}
+.status.loading{color:var(--text)}
+.status.error{color:var(--text)}
 @media (max-width: 860px){.grid{grid-template-columns:1fr}.entry{grid-template-columns:auto 1fr}.score{text-align:left}}
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -365,7 +363,7 @@ function renderBoard() {
     const mine = (window.QCM_REMOTE && window.QCM_REMOTE.getMyResults) ? window.QCM_REMOTE.getMyResults() : [];
     if (mine.length) {
       const m = normalizeEntry(mine[0]);
-      lastBox = `<div class="entry" style="border:2px solid #3fb8ff;background:rgba(63,184,255,.12)"><div class="rank">📌</div><div><div class="subject">Ton dernier résultat · ${escapeHtml(m.subject || '')}</div><div class="name">${userLabel(m.user)}</div><div class="meta">${escapeHtml(formatDateLabel(m.date))}</div></div><div class="score">${formatNote(m.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${m.pct || 0} % de bonnes réponses</span></div></div>`;
+      lastBox = `<div class="entry" style="border:2px solid var(--accent);background:var(--accent-soft)"><div class="rank"><i class="i i-pin"></i></div><div><div class="subject">Ton dernier résultat · ${escapeHtml(m.subject || '')}</div><div class="name">${userLabel(m.user)}</div><div class="meta">${escapeHtml(formatDateLabel(m.date))}</div></div><div class="score">${formatNote(m.note)}/10<br><span style="font-size:.9rem;color:var(--text)">${m.pct || 0} % de bonnes réponses</span></div></div>`;
     }
   } catch (e) {}
   list.innerHTML = lastBox + shown.map((item, index) => {
@@ -376,7 +374,7 @@ function renderBoard() {
         <div class="name">${userLabel(item.user)}</div>
         <div class="meta">${escapeHtml(formatDateLabel(item.date))}</div>
       </div>
-      <div class="score">${formatNote(item.note)}/10<br><span style="font-size:.9rem;color:#b7c7e6">${item.pct || 0} % de bonnes réponses</span></div>
+      <div class="score">${formatNote(item.note)}/10<br><span style="font-size:.9rem;color:var(--text)">${item.pct || 0} % de bonnes réponses</span></div>
     </div>`;
   }).join('') +
   (filtered.length > shown.length ? `<button class="btn btn-primary" type="button" style="width:100%;margin-top:10px" onclick="showLimit+=50;renderBoard()">Voir plus (${filtered.length - shown.length} de plus)</button>` : '') +

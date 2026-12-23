@@ -3,98 +3,98 @@
 <head><link rel="icon" type="image/png" href="icons/battaile.png"><link rel="apple-touch-icon" href="icons/battaile.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚔️ Bataille Royale — QCM</title>
+<title>Bataille Royale — QCM</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at top,#1a0a2e,#0d0d1a);color:#e8e8f0;min-height:100vh;padding:20px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
 .wrap{max-width:700px;margin:0 auto}
-.home-btn{padding:7px 12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:#fff;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;text-decoration:none;display:inline-block}
-.card{background:rgba(20,10,40,.8);border:1px solid #3a1a6e;border-radius:16px;padding:24px;margin-bottom:16px}
-h1{font-size:1.8rem;color:#c084fc;margin-bottom:6px;text-align:center}
-h2{font-size:1.1rem;color:#a78bfa;margin-bottom:14px}
-input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a1e8e;background:#0f0820;color:#fff;font-size:.9rem;margin-bottom:10px}
+.home-btn{padding:7px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;text-decoration:none;display:inline-block}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+h1{font-size:1.8rem;color:var(--accent);margin-bottom:6px;text-align:center}
+h2{font-size:1.1rem;color:var(--accent);margin-bottom:14px}
+input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.9rem;margin-bottom:10px}
 .btn{display:block;width:100%;padding:13px;border:none;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;transition:all .2s;margin-bottom:8px}
-.btn-primary{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
-.btn-secondary{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff}
-.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--accent);color:var(--on-accent)}
+.btn-danger{background:var(--ko);color:var(--on-accent)}
 .btn-sm{padding:7px 14px;width:auto;display:inline-block;font-size:.82rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.room-code{font-size:2.5rem;font-weight:900;color:#c084fc;letter-spacing:.3em;text-align:center;padding:16px;background:rgba(124,58,237,.1);border:2px dashed #7c3aed;border-radius:12px;margin:12px 0}
+.room-code{font-size:2.5rem;font-weight:900;color:var(--accent);letter-spacing:.3em;text-align:center;padding:16px;background:var(--accent-soft);border:2px dashed var(--accent);border-radius:12px;margin:12px 0}
 .players-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
-.player-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:rgba(124,58,237,.1);border:1px solid #4a1e8e}
+.player-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--line)}
 .player-row .name{font-weight:700}
-.player-row .score{font-size:1.2rem;font-weight:900;color:#c084fc}
-.player-row .status{font-size:.72rem;color:#9ca3af}
-.player-row.me{border-color:#a855f7;background:rgba(168,85,247,.15)}
-.player-row.answered{border-color:#22c55e}
+.player-row .score{font-size:1.2rem;font-weight:900;color:var(--accent)}
+.player-row .status{font-size:.72rem;color:var(--muted)}
+.player-row.me{border-color:var(--accent);background:var(--accent-soft)}
+.player-row.answered{border-color:var(--accent)}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800}
-.badge-waiting{background:rgba(251,191,36,.2);color:#fbbf24}
-.badge-ready{background:rgba(34,197,94,.2);color:#86efac}
-.badge-done{background:rgba(168,85,247,.2);color:#c084fc}
-.waiting-dot{display:inline-block;width:8px;height:8px;background:#fbbf24;border-radius:50%;animation:blink 1s infinite;margin-right:4px}
+.badge-waiting{background:var(--warn-soft);color:var(--warn)}
+.badge-ready{background:var(--ok-soft);color:var(--ok)}
+.badge-done{background:var(--accent-soft);color:var(--accent)}
+.waiting-dot{display:inline-block;width:8px;height:8px;background:var(--warn);border-radius:50%;animation:blink 1s infinite;margin-right:4px;color:var(--on-accent)}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.q-card{background:rgba(15,8,32,.9);border:1px solid #4a1e8e;border-radius:14px;padding:22px}
-.q-text{font-size:1.05rem;line-height:1.6;font-weight:500;margin-bottom:20px;color:#e2d9f3}
+.q-card{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.q-text{font-size:1.05rem;line-height:1.6;font-weight:500;margin-bottom:20px;color:var(--text)}
 .opts-grid{display:flex;flex-direction:column;gap:10px}
-.opt-btn{padding:13px 16px;border:2px solid #3a1a6e;border-radius:10px;background:rgba(30,15,60,.8);color:#d4c5f0;cursor:pointer;font-size:.9rem;text-align:left;transition:all .2s;font-weight:500}
-.opt-btn:hover:not(:disabled){border-color:#a855f7;background:rgba(168,85,247,.15);color:#fff}
-.opt-btn.correct{border-color:#22c55e!important;background:rgba(34,197,94,.15)!important;color:#86efac!important}
-.opt-btn.wrong{border-color:#ef4444!important;background:rgba(239,68,68,.15)!important;color:#fca5a5!important}
-.opt-btn.reveal{border-color:#22c55e;background:rgba(34,197,94,.1);color:#86efac}
+.opt-btn{padding:13px 16px;border:2px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);cursor:pointer;font-size:.9rem;text-align:left;transition:all .2s;font-weight:500}
+.opt-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+.opt-btn.correct{border-color:var(--ok)!important;background:var(--ok-soft)!important;color:var(--ok)!important}
+.opt-btn.wrong{border-color:var(--ko)!important;background:var(--ko-soft)!important;color:var(--text)!important}
+.opt-btn.reveal{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .opt-btn:disabled{cursor:default}
-.timer-bar-wrap{height:6px;background:#1a0a2e;border-radius:3px;margin-bottom:16px;overflow:hidden}
-.timer-bar{height:100%;background:linear-gradient(90deg,#a855f7,#c084fc);border-radius:3px;transition:width .1s linear}
-.timer-bar.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
-.timer-bar.danger{background:linear-gradient(90deg,#ef4444,#f87171)}
+.timer-bar-wrap{height:6px;background:var(--surface);border-radius:3px;margin-bottom:16px;overflow:hidden}
+.timer-bar{height:100%;background:var(--accent);border-radius:3px;transition:width .1s linear;color:var(--on-accent)}
+.timer-bar.warn{background:var(--warn);color:var(--on-accent)}
+.timer-bar.danger{background:var(--ko);color:var(--on-accent)}
 .subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.subject-chip{padding:5px 12px;border:1px solid #4a1e8e;border-radius:999px;cursor:pointer;font-size:.78rem;color:#a78bfa;transition:all .2s}
-.subject-chip.active{background:#7c3aed;color:#fff;border-color:#7c3aed}
-.copy-btn{background:transparent;border:1px solid #7c3aed;color:#a78bfa;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.72rem;margin-left:8px}
+.subject-chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:.78rem;color:var(--accent);transition:all .2s}
+.subject-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.copy-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.72rem;margin-left:8px}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:20px 0}
 .podium-item{text-align:center;border-radius:12px 12px 0 0;padding:12px 8px 8px;min-width:80px}
-.podium-item.p1{background:rgba(251,191,36,.15);border:2px solid #fbbf24;height:110px}
-.podium-item.p2{background:rgba(156,163,175,.1);border:2px solid #9ca3af;height:85px}
-.podium-item.p3{background:rgba(180,83,9,.1);border:2px solid #b45309;height:65px}
+.podium-item.p1{background:var(--warn-soft);border:2px solid var(--warn);height:110px}
+.podium-item.p2{background:var(--surface2);border:2px solid var(--line);height:85px}
+.podium-item.p3{background:var(--warn-soft);border:2px solid var(--warn);height:65px}
 .podium-name{font-weight:800;font-size:.82rem;margin-bottom:4px}
 .podium-score{font-size:1.4rem;font-weight:900}
 .podium-rank{font-size:1.2rem;margin-bottom:4px}
 .full-ranking{margin-top:8px}
-.rank-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;margin-bottom:4px;background:rgba(124,58,237,.08);border:1px solid #2a1050}
-.rank-row.me{border-color:#a855f7;background:rgba(168,85,247,.12)}
+.rank-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;margin-bottom:4px;background:var(--accent-soft);border:1px solid var(--line)}
+.rank-row.me{border-color:var(--accent);background:var(--accent-soft)}
 #screen-lobby,#screen-waiting,#screen-game,#screen-result{display:none}
 #screen-lobby{display:block}
 </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-    <a href="index.html" class="home-btn">🏠 Accueil</a>
-    <div id="user-display" style="font-size:.82rem;color:#9ca3af"></div>
+    <a href="index.html" class="home-btn">Accueil</a>
+    <div id="user-display" style="font-size:.82rem;color:var(--muted)"></div>
   </div>
 
   <!-- LOBBY -->
   <div id="screen-lobby">
     <div class="card" style="text-align:center">
-      <div style="font-size:3rem;margin-bottom:8px">⚔️</div>
+      <div style="font-size:3rem;margin-bottom:8px"><i class="i i-swords"></i></div>
       <h1>Bataille Royale</h1>
-      <p style="color:#9ca3af;font-size:.9rem;margin-bottom:0">Jusqu'à 8 joueurs simultanément.<br>Plus tu réponds vite, plus tu marques !</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:0">Jusqu'à 8 joueurs simultanément.<br>Plus tu réponds vite, plus tu marques !</p>
     </div>
     <div class="card">
       <h2>Ton pseudo</h2>
       <input id="pseudo-input" type="text" placeholder="ex: Paul" maxlength="20">
       <h2>Matière</h2>
       <div class="subject-chips" id="subject-chips">
-        <div class="subject-chip active" data-val="General">💬 Général</div>
-        <div class="subject-chip" data-val="Douleur">😣 Douleur</div>
-        <div class="subject-chip" data-val="Anat">🦴 Anatomie</div>
-        <div class="subject-chip" data-val="Biomec">⚙️ Biomec</div>
-        <div class="subject-chip" data-val="Proced">🛠️ Procédure</div>
-        <div class="subject-chip" data-val="ProcedII">📋 Proced II</div>
-        <div class="subject-chip" data-val="Patho">🏥 Patho</div>
-        <div class="subject-chip" data-val="Valo I">🧪 Valo I</div>
-        <div class="subject-chip" data-val="Valo II">🧬 Valo II</div>
+        <div class="subject-chip active" data-val="General">Général</div>
+        <div class="subject-chip" data-val="Douleur">Douleur</div>
+        <div class="subject-chip" data-val="Anat">Anatomie</div>
+        <div class="subject-chip" data-val="Biomec">Biomec</div>
+        <div class="subject-chip" data-val="Proced">Procédure</div>
+        <div class="subject-chip" data-val="ProcedII">Proced II</div>
+        <div class="subject-chip" data-val="Patho">Patho</div>
+        <div class="subject-chip" data-val="Valo I">Valo I</div>
+        <div class="subject-chip" data-val="Valo II">Valo II</div>
         
       </div>
       <h2>Nombre de questions</h2>
@@ -104,26 +104,26 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
         <option value="15">15 questions</option>
         <option value="20">20 questions</option>
       </select>
-      <button class="btn btn-primary" onclick="createRoom()">⚔️ Créer une partie</button>
-      <div style="text-align:center;color:#6b7280;margin:8px 0;font-size:.85rem">— ou rejoindre —</div>
+      <button class="btn btn-primary" onclick="createRoom()">Créer une partie</button>
+      <div style="text-align:center;color:var(--muted);margin:8px 0;font-size:.85rem">— ou rejoindre —</div>
       <input id="join-code-input" type="text" placeholder="Code (ex: AB12)" maxlength="4" style="text-transform:uppercase;text-align:center;font-size:1.2rem;letter-spacing:.2em">
-      <button class="btn btn-secondary" onclick="joinRoom()">🎮 Rejoindre</button>
-      <div style="text-align:center;color:#6b7280;margin:8px 0;font-size:.85rem">— ou —</div>
-      <button class="btn" style="background:linear-gradient(135deg,#065f46,#059669);color:#fff" onclick="playVsAI()">🤖 Jouer contre l'IA</button>
+      <button class="btn btn-secondary" onclick="joinRoom()">Rejoindre</button>
+      <div style="text-align:center;color:var(--muted);margin:8px 0;font-size:.85rem">— ou —</div>
+      <button class="btn" style="background:var(--surface2);color:var(--text)" onclick="playVsAI()">Jouer contre l'IA</button>
     </div>
   </div>
 
   <!-- WAITING ROOM -->
   <div id="screen-waiting">
     <div class="card" style="text-align:center">
-      <div style="font-size:2rem;margin-bottom:6px">⏳</div>
+      <div style="font-size:2rem;margin-bottom:6px"><i class="i i-hourglass"></i></div>
       <h1 style="font-size:1.3rem">Salle d'attente</h1>
-      <p style="color:#9ca3af;font-size:.82rem;margin:6px 0">Partage ce code pour inviter des joueurs</p>
-      <div class="room-code" id="display-room-code">----<button class="copy-btn" onclick="copyCode()">📋 Copier</button></div>
+      <p style="color:var(--muted);font-size:.82rem;margin:6px 0">Partage ce code pour inviter des joueurs</p>
+      <div class="room-code" id="display-room-code">----<button class="copy-btn" onclick="copyCode()">Copier</button></div>
       <div id="waiting-players" class="players-list"></div>
-      <div style="margin-top:8px;color:#9ca3af;font-size:.78rem" id="waiting-hint">En attente de joueurs... (min 2 pour démarrer)</div>
+      <div style="margin-top:8px;color:var(--muted);font-size:.78rem" id="waiting-hint">En attente de joueurs... (min 2 pour démarrer)</div>
       <div style="display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-primary btn-sm" id="start-btn" onclick="startGame()" disabled>🚀 Lancer la partie</button>
+        <button class="btn btn-primary btn-sm" id="start-btn" onclick="startGame()" disabled>Lancer la partie</button>
         <button class="btn btn-danger btn-sm" onclick="cancelRoom()">Annuler</button>
       </div>
     </div>
@@ -133,12 +133,12 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
   <div id="screen-game">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <div id="game-subject-badge" class="badge badge-ready"></div>
-      <div id="game-q-counter" style="color:#9ca3af;font-size:.82rem"></div>
+      <div id="game-q-counter" style="color:var(--muted);font-size:.82rem"></div>
     </div>
     <div id="game-players-list" class="players-list" style="margin-bottom:12px"></div>
     <div class="q-card">
       <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar" style="width:100%"></div></div>
-      <div style="font-size:.75rem;color:#9ca3af;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em" id="q-num-label">Question 1</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em" id="q-num-label">Question 1</div>
       <div class="q-text" id="q-text">Chargement...</div>
       <div class="opts-grid" id="opts-zone"></div>
       <div id="answer-feedback" style="margin-top:12px;font-size:.85rem;min-height:24px"></div>
@@ -148,12 +148,12 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
   <!-- RESULT -->
   <div id="screen-result">
     <div class="card" style="text-align:center">
-      <div style="font-size:3rem;margin-bottom:8px" id="result-emoji">🏆</div>
+      <div style="font-size:3rem;margin-bottom:8px" id="result-emoji"><i class="i i-trophy"></i></div>
       <h1 id="result-title">Résultats</h1>
       <div class="podium" id="podium"></div>
       <div class="full-ranking" id="full-ranking"></div>
-      <button class="btn btn-primary" onclick="backToLobby()" style="margin-top:16px">🔄 Rejouer</button>
-      <a href="index.html" class="btn btn-secondary" style="margin-top:8px;display:block;text-decoration:none;text-align:center;padding:13px;border-radius:10px">🏠 Accueil</a>
+      <button class="btn btn-primary" onclick="backToLobby()" style="margin-top:16px">Rejouer</button>
+      <a href="index.html" class="btn btn-secondary" style="margin-top:8px;display:block;text-decoration:none;text-align:center;padding:13px;border-radius:10px">Accueil</a>
     </div>
   </div>
 </div>
@@ -164,7 +164,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4a
 <script src="ProcedII-bank.js"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=2"></script>
-<script src="chat-bubble.js"></script>
+<script src="chat-bubble.js?v=2"></script>
 <script src="ValoII-Bank.js"></script>
 <script src="ValoI-Bank.js"></script>
 <script src="Patho-bank.js"></script>
@@ -196,7 +196,7 @@ window.addEventListener('load', function() {
   var saved = localStorage.getItem('qcm_signed_user');
   if (saved) {
     document.getElementById('pseudo-input').value = saved;
-    document.getElementById('user-display').textContent = '👤 ' + saved;
+    document.getElementById('user-display').textContent = '' + saved;
   }
   document.querySelectorAll('.subject-chip').forEach(function(chip) {
     chip.addEventListener('click', function() {
@@ -284,7 +284,7 @@ function generateCode() {
 function copyCode() {
   navigator.clipboard.writeText(roomCode).then(function(){
     var btn = document.querySelector('.copy-btn');
-    if (btn) { btn.textContent = '✓ Copié !'; setTimeout(function(){btn.textContent='📋 Copier';},2000); }
+    if (btn) { btn.textContent = '✓ Copié !'; setTimeout(function(){btn.textContent='Copier';},2000); }
   });
 }
 
@@ -317,7 +317,7 @@ async function createRoom() {
     });
     roomId = data && data[0] ? data[0].id : null;
     showScreen('waiting');
-    document.getElementById('display-room-code').innerHTML = roomCode + '<button class="copy-btn" onclick="copyCode()">📋 Copier</button>';
+    document.getElementById('display-room-code').innerHTML = roomCode + '<button class="copy-btn" onclick="copyCode()">Copier</button>';
     startWaitingPoll();
   } catch(e) {
     alert('Erreur: ' + e.message);
@@ -350,7 +350,7 @@ async function joinRoom() {
     await updateRoom(roomId, {scores: JSON.stringify(players)});
 
     showScreen('waiting');
-    document.getElementById('display-room-code').innerHTML = roomCode + '<button class="copy-btn" onclick="copyCode()">📋 Copier</button>';
+    document.getElementById('display-room-code').innerHTML = roomCode + '<button class="copy-btn" onclick="copyCode()">Copier</button>';
     startWaitingPoll();
   } catch(e) {
     alert('Erreur: ' + e.message);
@@ -415,7 +415,7 @@ function startGameSession() {
   myScore = 0;
   answered = false;
   gameStarted = true;
-  document.getElementById('game-subject-badge').textContent = '⚔️ ' + selectedSubject;
+  document.getElementById('game-subject-badge').textContent = '' + selectedSubject;
   showScreen('game');
   loadQuestion();
   startGamePoll();
@@ -484,8 +484,8 @@ function selectAnswer(idx) {
 
   var fb = document.getElementById('answer-feedback');
   fb.innerHTML = isCorrect
-    ? '✅ Correct ! <span style="color:#86efac;font-weight:700">+'+points+' pts</span>'
-    : '❌ Raté. — ' + escapeHtml(q.e || '');
+    ? 'Correct ! <span style="color:var(--accent);font-weight:700">+'+points+' pts</span>'
+    : 'Raté. — ' + escapeHtml(q.e || '');
 
   saveScore();
   setTimeout(function(){ currentQIdx++; loadQuestion(); }, 2200);
@@ -498,7 +498,7 @@ function timeOut() {
     b.disabled = true;
     if (i===q.a) b.classList.add('reveal');
   });
-  document.getElementById('answer-feedback').innerHTML = '⏱ Temps écoulé !';
+  document.getElementById('answer-feedback').innerHTML = 'Temps écoulé !';
   saveScore();
   setTimeout(function(){ currentQIdx++; loadQuestion(); }, 2200);
 }
@@ -541,7 +541,7 @@ function renderGamePlayers(players) {
     var isMe = name === myPseudo;
     var score = isMe ? myScore : (data.score||0);
     return '<div class="player-row' + (isMe?' me':'') + '">' +
-      '<span style="color:#9ca3af;font-size:.8rem;margin-right:8px">#'+(rank+1)+'</span>' +
+      '<span style="color:var(--muted);font-size:.8rem;margin-right:8px">#'+(rank+1)+'</span>' +
       '<span class="name" style="flex:1">' + escapeHtml(name) + (isMe?' (toi)':'') + '</span>' +
       '<span class="score">' + score + '</span>' +
       '</div>';
@@ -556,7 +556,7 @@ async function endGame() {
     setTimeout(function() {
       var players = {};
       players[myPseudo] = {score: myScore};
-      players['🤖 IA'] = {score: aiScore};
+      players['IA'] = {score: aiScore};
       showResults(players);
     }, 1500);
     return;
@@ -575,11 +575,10 @@ function showResults(players) {
 
   var winner = sorted[0] && sorted[0][0];
   var iWon = winner === myPseudo;
-  document.getElementById('result-emoji').textContent = iWon ? '🏆' : '💪';
   document.getElementById('result-title').textContent = iWon ? 'Victoire !' : ('Gagnant : ' + escapeHtml(winner));
 
   // Podium top 3
-  var podiumColors = [{cls:'p1',rank:'🥇',color:'#fbbf24'},{cls:'p2',rank:'🥈',color:'#9ca3af'},{cls:'p3',rank:'🥉',color:'#b45309'}];
+  var podiumColors = [{cls:'p1',rank:'1',color:'var(--warn)'},{cls:'p2',rank:'2',color:'var(--muted)'},{cls:'p3',rank:'3',color:'var(--warn)'}];
   var podiumHTML = '';
   sorted.slice(0,3).forEach(function(entry,i){
     var pc = podiumColors[i];
@@ -596,9 +595,9 @@ function showResults(players) {
   sorted.forEach(function(entry,i){
     var isMe = entry[0]===myPseudo;
     rankHTML += '<div class="rank-row'+(isMe?' me':'')+'">'+
-      '<span style="color:#9ca3af;width:28px">#'+(i+1)+'</span>'+
+      '<span style="color:var(--muted);width:28px">#'+(i+1)+'</span>'+
       '<span style="flex:1">'+(isMe?'<b>':'')+escapeHtml(entry[0])+(isMe?' (toi)</b>':'')+'</span>'+
-      '<span style="font-weight:800;color:#c084fc">'+(entry[1].score||0)+' pts</span>'+
+      '<span style="font-weight:800;color:var(--accent)">'+(entry[1].score||0)+' pts</span>'+
       '</div>';
   });
   document.getElementById('full-ranking').innerHTML = rankHTML;
@@ -625,7 +624,7 @@ function playVsAI() {
   currentQIdx = 0;
   myScore = 0;
   aiScore = 0;
-  document.getElementById('game-subject-badge').textContent = '⚔️ ' + selectedSubject + ' vs 🤖 IA';
+  document.getElementById('game-subject-badge').textContent = '' + selectedSubject + ' vs IA';
   showScreen('game');
   loadQuestion();
   startAIPoll();
@@ -638,7 +637,7 @@ function startAIPoll() {
   if (aiInterval) clearInterval(aiInterval);
   renderGamePlayers({
     [myPseudo]: {score: myScore},
-    '🤖 IA': {score: aiScore}
+    'IA': {score: aiScore}
   });
 }
 
@@ -660,7 +659,7 @@ function aiAnswer() {
     aiScore += correct ? (100 + speedBonus) : 0;
     renderGamePlayers({
       [myPseudo]: {score: myScore},
-      '🤖 IA': {score: aiScore}
+      'IA': {score: aiScore}
     });
   }, delay);
 }

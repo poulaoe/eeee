@@ -3,7 +3,7 @@
 <head><link rel="icon" type="image/png" href="icons/chat.png"><link rel="apple-touch-icon" href="icons/chat.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💬 Chat - QCM Quiz</title>
+  <title>Chat - QCM Quiz</title>
   <style>
     * {
       margin: 0;
@@ -12,9 +12,9 @@
     }
 
     body {
-      background: linear-gradient(135deg, #0f1729 0%, #1a2a4a 100%);
+      background: var(--bg);
       font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
-      color: #e6f0ff;
+      color: var(--text);
       min-height: 100vh;
       padding: 16px;
     }
@@ -22,10 +22,10 @@
     .chat-container {
       max-width: 900px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #0f3460 0%, #0d2847 100%);
-      border: 1px solid #29507a;
+      background: var(--surface2);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: none;
       display: flex;
       flex-direction: column;
       height: calc(100vh - 32px);
@@ -34,22 +34,22 @@
 
     .chat-header {
       padding: 16px;
-      border-bottom: 1px solid #29507a;
-      background: linear-gradient(180deg, #1a4d7a 0%, #0f3460 100%);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface2);
       border-radius: 14px 14px 0 0;
     }
 
     .chat-header h1 {
       font-size: 1.2rem;
       margin-bottom: 8px;
-      color: #a8d8ff;
+      color: var(--text);
     }
 
     .chat-stats {
       display: flex;
       gap: 20px;
       font-size: 0.8rem;
-      color: #7fa8c8;
+      color: var(--muted);
     }
 
     .chat-stats-item {
@@ -59,8 +59,8 @@
     }
 
     .stat-badge {
-      background: rgba(255, 107, 107, 0.2);
-      color: #ff6b6b;
+      background: var(--accent-soft);
+      color: var(--accent);
       padding: 2px 8px;
       border-radius: 12px;
       font-weight: 700;
@@ -76,8 +76,8 @@
     }
 
     .chat-message {
-      background: rgba(255, 255, 255, 0.06);
-      border-left: 3px solid #27ae60;
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
       border-radius: 8px;
       padding: 12px;
       animation: slideIn 0.3s ease-out;
@@ -95,8 +95,8 @@
     }
 
     .chat-message.own {
-      border-left-color: #3498db;
-      background: rgba(52, 152, 219, 0.1);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
       margin-left: 30px;
     }
 
@@ -105,35 +105,35 @@
       justify-content: space-between;
       margin-bottom: 6px;
       font-size: 0.75rem;
-      color: #7fa8c8;
+      color: var(--muted);
     }
 
     .chat-message-user {
       font-weight: 700;
-      color: #a8d8ff;
+      color: var(--text);
     }
 
     .chat-message-time {
-      color: #5a7a98;
+      color: var(--accent);
     }
 
     .chat-message-text {
-      color: #d4e4f7;
+      color: var(--text);
       font-size: 0.9rem;
       word-wrap: break-word;
     }
 
     .chat-empty {
       text-align: center;
-      color: #5a7a98;
+      color: var(--accent);
       padding: 40px 16px;
       font-size: 0.9rem;
     }
 
     .chat-input-zone {
       padding: 16px;
-      border-top: 1px solid #29507a;
-      background: linear-gradient(180deg, #0c2847 0%, #0f3460 100%);
+      border-top: 1px solid var(--line);
+      background: var(--surface2);
       border-radius: 0 0 14px 14px;
     }
 
@@ -146,10 +146,10 @@
     .chat-input-wrapper textarea {
       flex: 1;
       padding: 10px 12px;
-      border: 1px solid #29507a;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #0a1e38;
-      color: #ecf4ff;
+      background: var(--surface2);
+      color: var(--text);
       font-family: inherit;
       font-size: 0.9rem;
       resize: vertical;
@@ -159,14 +159,14 @@
     }
 
     .chat-input-wrapper textarea:focus {
-      border-color: #3498db;
-      box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+      border-color: var(--accent);
+      box-shadow: none;
     }
 
     .chat-send-btn {
       padding: 10px 16px;
-      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
-      color: #fff;
+      background: var(--accent);
+      color: var(--on-accent);
       border: none;
       border-radius: 8px;
       font-weight: 700;
@@ -191,34 +191,34 @@
     .subject-selector select {
       width: 100%;
       padding: 8px;
-      border: 1px solid #29507a;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #0a1e38;
-      color: #ecf4ff;
+      background: var(--surface2);
+      color: var(--text);
       font-weight: 700;
     }
 
     .loading-indicator {
       text-align: center;
       padding: 20px;
-      color: #7fa8c8;
+      color: var(--muted);
       font-size: 0.85rem;
     }
 
     .error-zone {
-      background: rgba(231, 76, 60, 0.1);
-      border: 1px solid #e74c3c;
+      background: var(--ko-soft);
+      border: 1px solid var(--ko);
       border-radius: 8px;
       padding: 12px;
-      color: #ff9999;
+      color: var(--ko);
       margin-bottom: 12px;
       font-size: 0.85rem;
     }
 
     .user-badge {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.2);
-      color: #6bb6ff;
+      background: var(--accent-soft);
+      color: var(--accent);
       padding: 2px 8px;
       border-radius: 4px;
       font-size: 0.8rem;
@@ -246,16 +246,16 @@
       }
     }
   </style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
   <div class="chat-container">
     <div class="chat-header">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <h1 style="margin:0">💬 Chat public QCM</h1>
+      <h1 style="margin:0">Chat public QCM</h1>
       <div style="display:flex;gap:8px">
-        <button onclick="window.history.length>1?history.back():window.location.href='index.html'" style="padding:6px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:#fff;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700">← Retour</button>
-        <button onclick="window.location.href='index.html'" style="padding:6px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:#fff;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700">🏠 Accueil</button>
+        <button onclick="window.history.length>1?history.back():window.location.href='index.html'" style="padding:6px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700">← Retour</button>
+        <button onclick="window.location.href='index.html'" style="padding:6px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700">Accueil</button>
       </div>
     </div>
       <div class="chat-stats">
@@ -270,25 +270,25 @@
         <div class="chat-stats-item">
           <span>Auto-refresh:</span>
           <span id="refresh-status">✓ Actif</span>
-        <span id="new-msg-badge" style="display:none;background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-weight:700;font-size:.75rem;animation:pulse 1s infinite">🔔 <span id="new-msg-count">0</span> nouveau(x)</span>
+        <span id="new-msg-badge" style="display:none;background:var(--accent);color:var(--on-accent);padding:2px 8px;border-radius:12px;font-weight:700;font-size:.75rem;animation:pulse 1s infinite"><span id="new-msg-count">0</span> nouveau(x)</span>
         </div>
       </div>
     </div>
 
     <div class="chat-messages" id="chat-messages">
-      <div class="chat-empty">⏳ Chargement des messages...</div>
+      <div class="chat-empty">Chargement des messages...</div>
     </div>
 
     <div class="chat-input-zone">
       <div id="error-zone"></div>
       <div class="subject-selector">
-        <label>Mati\u00e8re :</label>
+        <label>Matière :</label>
         <select id="chat-subject">
-          <option value="General">💬 Général</option>
-          <option value="Pathologie">🏥 Pathologie</option>
-          <option value="Douleur">😣 Douleur</option>
-          <option value="Anat">🦴 Anatomie</option>
-          <option value="Proced">🔬 Procédures</option>
+          <option value="General">Général</option>
+          <option value="Pathologie">Pathologie</option>
+          <option value="Douleur">Douleur</option>
+          <option value="Anat">Anatomie</option>
+          <option value="Proced">Procédures</option>
         </select>
       </div>
       <div class="chat-input-wrapper">
@@ -328,9 +328,9 @@
     function updateNotificationBadge(count) {
       // Favicon avec bulle
       if (count > 0) {
-        document.title = '(' + count + ') 💬 Chat - QCM Quiz';
+        document.title = '(' + count + ') Chat - QCM Quiz';
       } else {
-        document.title = '💬 Chat - QCM Quiz';
+        document.title = 'Chat - QCM Quiz';
       }
       // Bulle sur le bouton refresh
       const badge = document.getElementById('new-msg-badge');
@@ -349,7 +349,7 @@
       userCount.textContent = getUniqueUsers();
 
       if (allMessages.length === 0) {
-        container.innerHTML = '<div class="chat-empty">Aucun message pour le moment. Sois le premier à écrire ! 📝</div>';
+        container.innerHTML = '<div class="chat-empty">Aucun message pour le moment. Sois le premier à écrire !</div>';
         return;
       }
 
@@ -359,7 +359,7 @@
           <div class="chat-message ${isOwn ? 'own' : ''}">
             <div class="chat-message-meta">
               <span class="chat-message-user">
-                ${isOwn ? '👤 Toi' : '<span class="user-badge">' + escapeHtml(msg.user) + '</span>'}
+                ${isOwn ? 'Toi' : '<span class="user-badge">' + escapeHtml(msg.user) + '</span>'}
               </span>
               <span class="chat-message-time">${formatTime(msg.created_at)}</span>
             </div>
@@ -403,7 +403,7 @@
       } catch (error) {
         console.error('Erreur chargement:', error);
         const errorZone = document.getElementById('error-zone');
-        errorZone.innerHTML = `<div class="error-zone">⚠️ Erreur: ${error.message}</div>`;
+        errorZone.innerHTML = `<div class="error-zone">Erreur: ${error.message}</div>`;
       }
     }
 
@@ -439,7 +439,7 @@
       } catch (error) {
         console.error('Erreur envoi:', error);
         const errorZone = document.getElementById('error-zone');
-        errorZone.innerHTML = `<div class="error-zone">⚠️ Envoi impossible: ${error.message}</div>`;
+        errorZone.innerHTML = `<div class="error-zone">Envoi impossible: ${error.message}</div>`;
       } finally {
         const btn = document.getElementById('chat-send-btn');
         btn.disabled = false;
