@@ -285,24 +285,12 @@
       });
   }
 
-  function pushFeedback(report) {
-    if (!hasRemote())
-      return Promise.resolve({ ok: false, reason: "missing-config" });
-
-    var cfg = getConfig();
-    var payload = {
-      date: toIsoDate(report.date),
-      subject: String(report.subject || "Inconnu").slice(0, 120),
-      user: String(report.user || "Invité").slice(0, 120),
-      type: String(report.type || "report").slice(0, 50),
-      chapter: String(report.chapter || "").slice(0, 120),
-      question: String(report.question || "").slice(0, 500),
-      description: String(report.description || "").slice(0, 2000),
-      message: String(report.message || "").slice(0, 2000),
-    };
-
+  // Envoi d'un signalement ou d'un message. Si ça ne part pas, il est gardé et renvoyé plus tard.
+  var PENDING_FB_KEY = "qcm_pending_feedback_v1";
+  function sendFeedback(payload) {
     return request("/rest/v1/feedback", {
       method: "POST",
+      keepalive: true,
       headers: {
         "Content-Type": "application/json",
         Prefer: "return=minimal",
@@ -319,11 +307,112 @@
         return { ok: false, reason: "network-error" };
       });
   }
+  function pushFeedback(report) {
+    if (!hasRemote())
+      return Promise.resolve({ ok: false, reason: "missing-config" });
+
+    var payload = {
+      date: toIsoDate(report.date),
+      subject: String(report.subject || "Inconnu").slice(0, 120),
+      user: String(report.user || "Invité").slice(0, 120),
+      type: String(report.type || "report").slice(0, 50),
+      chapter: String(report.chapter || "").slice(0, 120),
+      question: String(report.question || "").slice(0, 500),
+      description: String(report.description || "").slice(0, 2000),
+      message: String(report.message || "").slice(0, 2000),
+    };
+    return sendFeedback(payload).then(function (res) {
+      if (!res.ok) {
+        var list = readList(PENDING_FB_KEY);
+        list.push({ p: payload, tries: 0 });
+        writeList(PENDING_FB_KEY, list.slice(-50));
+      }
+      return res;
+    });
+  }
+  var flushingFb = false;
+  function flushPendingFeedback() {
+    var list = readList(PENDING_FB_KEY);
+    if (flushingFb || !hasRemote() || !list.length) return Promise.resolve();
+    flushingFb = true;
+    // La file est vidée d'abord : un envoi fait pendant ce temps peut s'y ajouter sans être perdu.
+    writeList(PENDING_FB_KEY, []);
+    return list
+      .reduce(function (chain, item) {
+        return chain.then(function () {
+          return sendFeedback(item.p).then(function (res) {
+            var tries = (item.tries || 0) + 1;
+            if (!res.ok && tries < 10)
+              writeList(PENDING_FB_KEY, readList(PENDING_FB_KEY).concat([{ p: item.p, tries: tries }]));
+          });
+        });
+      }, Promise.resolve())
+      .then(function () { flushingFb = false; });
+  }
+  function isFeedbackPending(date) {
+    return readList(PENDING_FB_KEY).some(function (x) { return x.p.date === toIsoDate(date); });
+  }
+
+  // Questions signalées. « Traité » est une ligne de plus dans la même table (type contact,
+  // déjà utilisé par le site) : tous les appareils voient ainsi que la question est réglée.
+  var RESOLVED_MARK = "[signalement traité]";
+  function cleanText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  // Un signalement contient « énoncé | Réponse du site : … » : seul l'énoncé identifie la question.
+  // Marche vidéo pose le même énoncé pour plusieurs patients : on ajoute le patient.
+  function flagKey(subject, chapter, question) {
+    var q = String(question || "").split(/\s*\|\s*R[ée]ponse du site\s*:/i)[0].replace(/\s*\(vidéo : .*\)\s*$/, "");
+    var key = cleanText(q).slice(0, 200);
+    if (key && subject === "Marche vidéo")
+      key += " # " + cleanText(String(chapter || "").replace(/\s*\[[^\]]*\]\s*$/, "")).slice(0, 80);
+    return key;
+  }
+  function isResolvedRow(row) {
+    return !!row && row.message === RESOLVED_MARK;
+  }
+  // rows : lignes de la table feedback. Renvoie { clé: true } pour les questions encore signalées.
+  function openFlags(rows) {
+    var reported = {}, resolved = {}, open = {};
+    rows.forEach(function (r) {
+      var isDone = isResolvedRow(r);
+      if (!isDone && r.type !== "report") return;
+      var k = flagKey(r.subject, r.chapter, r.question), t = new Date(r.date).getTime() || 0;
+      if (!k) return;
+      var target = isDone ? resolved : reported;
+      target[k] = Math.max(target[k] || 0, t);
+    });
+    Object.keys(reported).forEach(function (k) {
+      if (!(resolved[k] >= reported[k])) open[k] = true;
+    });
+    return open;
+  }
+  function fetchFlags() {
+    if (!hasRemote()) return Promise.reject(new Error("missing-config"));
+    return request("/rest/v1/feedback?select=date,type,subject,chapter,question,message&question=neq.&order=date.desc&limit=1000", { method: "GET" })
+      .then(function (response) {
+        if (!response || !response.ok) throw new Error("fetchFlags failed");
+        return response.json();
+      })
+      .then(function (rows) { return openFlags(Array.isArray(rows) ? rows : []); });
+  }
+  function resolveFeedback(report, date) {
+    return pushFeedback({
+      date: date || new Date().toISOString(),
+      subject: report.subject,
+      user: "Admin",
+      type: "contact",
+      chapter: report.chapter,
+      question: report.question,
+      message: RESOLVED_MARK,
+    });
+  }
 
   function fetchFeedback() {
     if (!hasRemote()) return Promise.resolve([]);
 
-    return request("/rest/v1/feedback?order=date.desc&limit=500", {
+    return request("/rest/v1/feedback?order=date.desc&limit=1000", {
       method: "GET",
       headers: { Accept: "application/json" },
     })
@@ -424,10 +513,16 @@
     normalizeEntry: normalizeEntry,
     pushFeedback: pushFeedback,
     fetchFeedback: fetchFeedback,
+    isFeedbackPending: isFeedbackPending,
+    flagKey: flagKey,
+    isResolvedRow: isResolvedRow,
+    openFlags: openFlags,
+    fetchFlags: fetchFlags,
+    resolveFeedback: resolveFeedback,
     pushChatMessage: pushChatMessage,
     fetchChatMessages: fetchChatMessages,
   };
 
-  setTimeout(function () { flushPending(); }, 1500);
-  try { window.addEventListener("online", function () { flushPending(); }); } catch (e) {}
+  setTimeout(function () { flushPending(); flushPendingFeedback(); }, 1500);
+  try { window.addEventListener("online", function () { flushPending(); flushPendingFeedback(); }); } catch (e) {}
 })();

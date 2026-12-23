@@ -611,37 +611,6 @@ function submitReport() {
   alert("Signalement enregistré. Merci !");
 }
 
-function renderFeedbackPanel() {
-  const panel = document.getElementById("module-feedback");
-  if (!panel) return;
-  const reports = loadFeedbackReports();
-  let html = `<div class="feedback-section"><h3>Signalements de questions</h3><p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Questions signalées comme potentiellement erronées</p>`;
-  if (reports.length === 0) {
-    html +=
-      '<div style="color:var(--muted);font-size:.85rem">Aucun signalement pour le moment.</div>';
-  } else {
-    reports.slice(0, 20).forEach((r) => {
-      html += `<div style="background:var(--surface2);border-radius:8px;padding:10px;margin-bottom:8px;border-left:3px solid var(--accent)">
-        <div style="font-size:.78rem;color:var(--muted)">${r.date ? new Date(r.date).toLocaleString("fr-FR") : "N/A"} • ${r.chapter} • ${r.subject}</div>
-        <div style="font-size:.82rem;color:var(--text);margin:6px 0">${r.question}</div>
-        <div style="font-size:.78rem;color:var(--muted);font-style:italic">"${r.description}"</div>
-        <div style="font-size:.76rem;color:var(--muted);margin-top:4px">Par: ${r.user}</div>
-      </div>`;
-    });
-  }
-  html += `</div>
-    <div class="feedback-section" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
-      <h3>Formulaire de contact</h3>
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Envoie un message direct</p>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <textarea id="contact-message" placeholder="Écris ton message..." style="background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-height:80px;font-family:inherit;font-size:.85rem;resize:vertical"></textarea>
-        <button onclick="sendContactMessage()" style="background:var(--accent);color:var(--on-accent);border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem">Envoyer</button>
-      </div>
-      <div id="contact-status" style="margin-top:8px;font-size:.78rem;color:var(--muted)"></div>
-    </div>`;
-  panel.innerHTML = html;
-}
-
 function renderChatPanel() {
   const panel = document.getElementById("module-chat");
   if (!panel) return;
@@ -746,32 +715,6 @@ async function sendQuizChatMessage() {
     document.getElementById("quiz-chat-status").textContent =
       "✗ " + (error && error.message ? error.message : "Erreur");
   }
-}
-
-function sendContactMessage() {
-  const msg = document.getElementById("contact-message")?.value.trim();
-  if (!msg) {
-    alert("Veuillez entrer un message.");
-    return;
-  }
-  const contact = {
-    date: buildResultTimestamp(),
-    subject: SUBJECT_NAME,
-    user: currentUser || "Invité",
-    message: msg,
-    type: "contact",
-  };
-  const reports = loadFeedbackReports();
-  reports.unshift({ ...contact });
-  saveFeedbackReports(reports.slice(0, 200));
-  if (window.QCM_REMOTE && typeof window.QCM_REMOTE.pushFeedback === "function")
-    window.QCM_REMOTE.pushFeedback(contact).catch(() => {});
-  document.getElementById("contact-message").value = "";
-  document.getElementById("contact-status").textContent =
-    "✓ Message enregistré";
-  setTimeout(() => {
-    document.getElementById("contact-status").textContent = "";
-  }, 2000);
 }
 
 function removeDuplicateIds(scope, id) {
@@ -1032,7 +975,6 @@ function initSandboxPage() {
       globalTimer.value = e.target.value;
     });
   }
-  renderFeedbackPanel();
   renderChatPanel();
   switchModule("sandbox");
 }
@@ -1165,13 +1107,12 @@ function switchTab(id) {
 function switchModule(moduleId) {
   activeModule = moduleId;
   setTimeout(() => { try { refreshHomeStats(); } catch (e) {} }, 0);
-  ["sandbox", "partiel", "feedback", "chat"].forEach((id) => {
+  ["sandbox", "partiel", "chat"].forEach((id) => {
     const panel = document.getElementById(`module-${id}`);
     const tab = document.getElementById(`tab-${id}`);
     if (panel) panel.classList.toggle("active", id === moduleId);
     if (tab) tab.classList.toggle("active", id === moduleId);
   });
-  if (moduleId === "feedback") renderFeedbackPanel();
   if (moduleId === "chat") renderChatPanel();
 }
 
@@ -1764,6 +1705,7 @@ function buildUI() {
     card.innerHTML = `
       ${q.type === "fausse" || q.type === "vraie" ? `<div class="qtag ${tc}">${tt}</div>` : ""}
       <div class="qtext">Q${i + 1}. ${escapeHtml(q.q)}</div>${q.ecg && window.ecgSVG ? window.ecgSVG(q.ecg) : ""}
+      ${activeModule !== "partiel" && window.qcmFlag ? window.qcmFlag(SUBJECT_NAME, q.ch, q.q) : ""}
       <div class="opts" id="opts-${i}">
         ${shuffledOpts[i].map((o, oi) => `<button class="opt" id="opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join("")}
       </div>
@@ -1945,6 +1887,7 @@ function showResults() {
     corrHTML += `<div class="corr-item ${cls || "good"}" data-kind="${cls || "good"}">
         <div class="ch-badge">${escapeHtml(item.ch || "Chapitre")}</div>
         <div class="corr-q">${escapeHtml(item.q || "Question")}</div>${item.ecg && window.ecgSVG ? window.ecgSVG(item.ecg) : ""}
+        ${window.qcmFlag ? window.qcmFlag(SUBJECT_NAME, item.ch, item.q) : ""}
         <div class="corr-ans">Ta réponse : <span class="${ua === ca ? "corr-ok" : "corr-ko"}">${escapeHtml(ut)}</span></div>
         <div class="corr-ans">Bonne réponse : <span class="corr-ok">${escapeHtml(ct)}</span></div>
         <div class="corr-expl">${escapeHtml(item.e || "Explication indisponible")}</div>

@@ -172,6 +172,7 @@
     
     button.secondary {
       background: var(--surface2);
+      color: var(--text);
     }
     
     button.secondary:hover {
@@ -332,6 +333,8 @@
     .feedback-actions .btn-edit-question:hover {
       background: var(--warn);color:var(--on-accent)}
     
+    .btn-done { font: inherit; font-size: .85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+
     .feedback-description {
       background: var(--bg);
       padding: 10px;
@@ -384,7 +387,7 @@
       background: var(--surface2);
     }
   </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
   <div class="container">
@@ -470,10 +473,12 @@
   </div>
   
   <script src="remote-config.js"></script>
-  <script src="remote-sync.js?v=2"></script>
+  <script src="remote-sync.js?v=3"></script>
   
   <script>
     let allFeedback = [];
+    let shownFeedback = [];
+    let openFlags = null; // questions encore signalées, d'après le serveur (null = mode local)
     const RESOLVED_REPORTS_KEY = 'qcm_reports_resolved_v1';
 
     function loadLocalFeedbackFallback() {
@@ -519,7 +524,10 @@
         }
         
         const result = await window.QCM_REMOTE.fetchFeedback();
-        allFeedback = Array.isArray(result) ? result.map(normalizeFeedbackEntry) : [];
+        const rows = Array.isArray(result) ? result : [];
+        openFlags = window.QCM_REMOTE.openFlags(rows);
+        allFeedback = rows.filter(r => !window.QCM_REMOTE.isResolvedRow(r)).map(normalizeFeedbackEntry);
+        shareLocalResolved();
         if (!allFeedback.length) {
           list.innerHTML = '<div class="empty-state">Aucune donnée distante pour le moment.</div>';
         }
@@ -575,10 +583,11 @@
         return;
       }
       
-      list.innerHTML = filtered
+      shownFeedback = filtered
         .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .slice(0, 50)
-        .map(f => `
+        .slice(0, 50);
+      list.innerHTML = shownFeedback
+        .map((f, i) => `
           <div class="feedback-item ${f.type}">
             <div class="feedback-header">
               <span class="status-badge ${f.type}">
@@ -601,8 +610,8 @@
               ${f.question ? `<h4>Question signalée:</h4><p>"${escapeHtml(f.question.substring(0, 150))}"</p>` : ''}
               ${f.description ? `<div class="feedback-description"><strong>Problème:</strong> ${escapeHtml(f.description)}</div>` : ''}
               ${f.message ? `<div class="feedback-description"><strong>Message:</strong> ${escapeHtml(f.message)}</div>` : ''}
-              ${f.type === 'report' ? `<div style="margin-top:8px;font-size:.78rem;color:${isResolvedReport(f) ? 'var(--ok)' : 'var(--warn)'}">${isResolvedReport(f) ? 'Signalement traité (local)' : 'Signalement non traité'}</div>` : ''}
-              ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">Modifier cette question</a></div>` : ''}
+              ${f.type === 'report' ? `<div style="margin-top:8px;font-size:.78rem;color:${isResolvedReport(f) ? 'var(--ok)' : 'var(--warn)'}">${isResolvedReport(f) ? 'Signalement traité' : 'Signalement non traité'}</div>` : ''}
+              ${f.type === 'report' && f.question ? `<div class="feedback-actions"><a class="btn-edit-question" href="${buildEditorLink(f)}" target="_blank" rel="noopener noreferrer">Modifier cette question</a>${isResolvedReport(f) ? '' : ` <button type="button" class="btn-done" data-i="${i}" onclick="markResolved(this)">Marquer comme traité</button>`}</div>` : ''}
             </div>
           </div>
         `).join('');
@@ -641,8 +650,42 @@
     }
 
     function isResolvedReport(feedback) {
-      const set = getResolvedSet();
-      return set.has(reportSignature(feedback));
+      if (getResolvedSet().has(reportSignature(feedback))) return true;
+      return !!openFlags && !!feedback.question && !openFlags[flagKeyOf(feedback)];
+    }
+
+    function flagKeyOf(f) {
+      return window.QCM_REMOTE.flagKey(f.subject, f.chapter, f.question);
+    }
+
+    // Avant, « traité » restait sur cet appareil : on le partage pour que le repère disparaisse chez tout le monde.
+    // La date du signalement est gardée, donc un signalement plus récent de la même question reste ouvert.
+    const alreadyShared = new Set();
+    function shareLocalResolved() {
+      const latest = {};
+      allFeedback.filter(f => f.type === 'report' && f.question && getResolvedSet().has(reportSignature(f)))
+        .forEach(f => { const k = flagKeyOf(f); if (openFlags[k] && (!latest[k] || latest[k].date < f.date)) latest[k] = f; });
+      Object.keys(latest).forEach(k => {
+        const newer = allFeedback.some(f => f.type === 'report' && flagKeyOf(f) === k && f.date > latest[k].date);
+        if (newer) return;
+        delete openFlags[k];
+        if (alreadyShared.has(k)) return;
+        alreadyShared.add(k);
+        window.QCM_REMOTE.resolveFeedback(latest[k], latest[k].date);
+      });
+    }
+
+    async function markResolved(btn) {
+      const f = shownFeedback[Number(btn.dataset.i)];
+      if (!f) return;
+      btn.disabled = true;
+      const res = await window.QCM_REMOTE.resolveFeedback(f);
+      if (!res.ok) {
+        btn.textContent = 'Pas encore parti, je réessaierai';
+        return;
+      }
+      if (openFlags) delete openFlags[flagKeyOf(f)];
+      renderFeedback();
     }
     
     function escapeHtml(text) {

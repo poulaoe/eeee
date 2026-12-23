@@ -81,7 +81,7 @@
   .toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: var(--on-accent); padding: 10px 20px; border-radius: 8px; font-size: .85rem; font-weight: 700; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999; }
   .toast.show { opacity: 1; }
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 
@@ -144,6 +144,8 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="remote-config.js"></script>
+<script src="remote-sync.js?v=3"></script>
 <script>
 let BANK = [];
 let flagged = new Set();
@@ -323,6 +325,7 @@ function renderHistory() {
 
 function markReportAsResolved(sig) {
   if (!sig) return;
+  if (window.QCM_REMOTE && REPORT_CONTEXT) window.QCM_REMOTE.resolveFeedback(REPORT_CONTEXT);
   try {
     const raw = localStorage.getItem(RESOLVED_REPORTS_KEY);
     const list = JSON.parse(raw || '[]');

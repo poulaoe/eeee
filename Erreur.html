@@ -42,10 +42,10 @@ select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var
 .score-card{background:var(--surface2);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
 .score-num{font-size:3rem;font-weight:900;color:var(--ok)}
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 <script src="remote-config.js"></script>
-<script src="remote-sync.js?v=2"></script>
-<script src="report-btn.js?v=2" defer></script>
+<script src="remote-sync.js?v=3"></script>
+<script src="report-btn.js?v=3"></script>
 </head>
 <body>
 <div class="wrap">
@@ -205,7 +205,7 @@ function render() {
     }).join('');
     return '<div class="error-card">'+
       '<div class="error-ch">'+escapeHtml(getMatiere(err))+' — '+escapeHtml(err.ch)+'</div>'+
-      '<div class="error-q">'+escapeHtml(err.q)+'</div>'+
+      '<div class="error-q">'+escapeHtml(err.q)+'</div>'+(window.qcmFlag?qcmFlag(getMatiere(err),err.ch,err.q):'')+
       '<div class="error-opts">'+optsHtml+'</div>'+
       '<div class="error-expl" style="display:block"><b>Pourquoi ?</b> '+(err.e && String(err.e).trim() ? escapeHtml(err.e) : 'La bonne réponse est <b>'+escapeHtml(opts[err.a]||'')+'</b>. (Pas d\'explication écrite pour cette question dans la banque.)')+'</div>'+
       '<div class="error-count">Raté '+(err.count||1)+' fois <button class="qr-btn" data-key="'+escapeHtml(err.key||'')+'" onclick="reportErr(this)">Signaler</button></div>'+
@@ -254,7 +254,7 @@ function renderQuizQuestion() {
   var zone = document.getElementById('quiz-zone');
   zone.innerHTML = '<div class="quiz-card">'+
     '<div style="font-size:.75rem;color:var(--muted);margin-bottom:8px">Question '+(quizIdx+1)+'/'+quizSession.length+' • '+escapeHtml(q.ch)+'</div>'+
-    '<div class="error-q">'+escapeHtml(q.q)+'</div>'+
+    '<div class="error-q">'+escapeHtml(q.q)+'</div>'+(window.qcmFlag?qcmFlag(getMatiere(q),q.ch,q.q):'')+
     '<div class="error-opts" id="quiz-opts">'+
       opts.map(function(o,oi){
         return '<button class="opt-btn" onclick="quizSelect('+oi+')">'+String.fromCharCode(65+oi)+'. '+escapeHtml(o)+'</button>';
