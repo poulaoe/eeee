@@ -409,6 +409,37 @@
     });
   }
 
+  // « Supprimer » dans Admin : une ligne de plus dans la table, avec les clés à cacher sur tous
+  // les appareils. Le signalement d'origine reste dans la base.
+  var DELETED_MARK = "[signalements supprimés]";
+  function feedbackKey(row) {
+    var text = [row.user, row.question, row.description, row.message].join("|"), h = 0;
+    for (var i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+    return (new Date(row.date).getTime() || 0) + "-" + h.toString(36);
+  }
+  function isDeletedRow(row) {
+    return !!row && row.type === "contact" && String(row.message || "").indexOf(DELETED_MARK) === 0;
+  }
+  function deletedKeys(rows) {
+    var keys = {};
+    rows.filter(isDeletedRow).forEach(function (r) {
+      r.message.slice(DELETED_MARK.length).split(/\s+/).forEach(function (k) { if (k) keys[k] = true; });
+    });
+    return keys;
+  }
+  function deleteFeedback(rows) {
+    var keys = rows.map(feedbackKey), sends = [];
+    // 60 clés par ligne : le message est limité à 2000 caractères.
+    for (var i = 0; i < keys.length; i += 60)
+      sends.push(pushFeedback({
+        date: new Date().toISOString(), subject: "General", user: "Admin", type: "contact",
+        message: DELETED_MARK + " " + keys.slice(i, i + 60).join(" "),
+      }));
+    return Promise.all(sends).then(function (all) {
+      return { ok: all.every(function (x) { return x.ok; }) };
+    });
+  }
+
   function fetchFeedback() {
     if (!hasRemote()) return Promise.resolve([]);
 
@@ -519,6 +550,10 @@
     openFlags: openFlags,
     fetchFlags: fetchFlags,
     resolveFeedback: resolveFeedback,
+    feedbackKey: feedbackKey,
+    isDeletedRow: isDeletedRow,
+    deletedKeys: deletedKeys,
+    deleteFeedback: deleteFeedback,
     pushChatMessage: pushChatMessage,
     fetchChatMessages: fetchChatMessages,
   };
