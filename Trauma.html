@@ -93,7 +93,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     </div>
     <div style="font-size:2.5rem;margin-bottom:8px"><i class="i i-bandage"></i></div>
     <h2 id="home-title">Trauma théorique</h2>
-    <p id="home-desc">Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, change-les si la prof en donne d'autres.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
+    <p id="home-desc">Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, change-les si la prof en donne d'autres. Torticolis, plagiocéphalie et cicatrices sont au partiel pratique : ils restent dans l'entraînement, pas dans le partiel blanc.<br>Banque de <strong id="total-q-count">0</strong> questions disponibles.</p>
     <div class="module-tabs">
       <button class="module-tab active" id="tab-sandbox" type="button" onclick="switchModule('sandbox')">S'entraîner</button>
       <button class="module-tab" id="tab-partiel" type="button" onclick="switchModule('partiel')">Partiel blanc</button>
@@ -203,12 +203,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
     </div>
   </div>
 </div>
-<script src="Trauma-bank.js?v=2"></script>
+<script src="Trauma-bank.js?v=3"></script>
 <script>
 window.SUBJECT_NAME = "Trauma";
 // Format du partiel appliqué par défaut (modifiable sur la page)
 window.EXAM_FORMAT = { questions: 30, options: 4 };
-window.SUBJECT_DESC = "Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, change-les si la prof en donne d'autres.";
+// Chapitres du partiel pratique : en entraînement, pas dans le partiel blanc théorique
+window.EXAM_SKIP = ["6 ·", "7 ·", "Cicatrices"];
+window.SUBJECT_DESC = "Format du partiel : QCM avec points négatifs. Réglé sur 30 QCM, 4 propositions, −1/3 et 45 min : ces chiffres sont supposés, change-les si la prof en donne d'autres. Torticolis, plagiocéphalie et cicatrices sont au partiel pratique : ils restent dans l'entraînement, pas dans le partiel blanc.";
 window.HOME_TITLE = "Trauma théorique";
 window.BANK = window.TRAUMA_BANK || [];
 window.QC_BANK = [];
@@ -221,6 +223,6 @@ if (!window.BANK.length) {
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=3"></script>
 <script src="report-btn.js?v=3"></script>
-<script src="sandbox.js?v=14"></script>
+<script src="sandbox.js?v=15"></script>
 </body>
 </html>
