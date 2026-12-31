@@ -161,7 +161,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 <script src="PathoIII-bank.js?v=9"></script>
 <script src="ProcedIII-bank.js?v=1"></script>
 <script src="Investigation-bank.js?v=2"></script>
-<script src="draw.js?v=2"></script>
+<script src="draw.js?v=3"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=3"></script>
 <script src="chat-bubble.js?v=2"></script>
@@ -184,10 +184,10 @@ var timerInterval = null;
 var timerLeft = Q_TIME;
 var pollInterval = null;
 var questionStartTime = null;
-// Mêmes matières que l'accueil : [nom affiché, banque]
+// Mêmes matières que l'accueil : [nom affiché, banque, nom dans l'historique si différent]
 const YEARS = [
-  ['1re année', [['Anatomie', 'ANAT_BANK'], ['Valo I', 'VALOI_BANK'], ['Valo II', 'VALOII_BANK']]],
-  ['2e année', [['Biomécanique', 'BIOMEC_BANK'], ['Éthique', 'ETHIQUE_BANK'], ['Douleur', 'DOULEUR_BANK'], ['Pathologie II', 'PATHO_BANK'], ['Proced II', 'ProcedII_BANK']]],
+  ['1re année', [['Anatomie', 'ANAT_BANK', 'Anat'], ['Valo I', 'VALOI_BANK'], ['Valo II', 'VALOII_BANK']]],
+  ['2e année', [['Biomécanique', 'BIOMEC_BANK', 'Biomec'], ['Éthique', 'ETHIQUE_BANK'], ['Douleur', 'DOULEUR_BANK'], ['Pathologie II', 'PATHO_BANK', 'Patho'], ['Proced II', 'ProcedII_BANK', 'Procédure II']]],
   ['3e année', [['Trauma', 'TRAUMA_BANK'], ['Neuro', 'NEURO_BANK'], ['Patho III', 'PATHOIII_BANK'], ['Procédures III', 'PROCEDIII_BANK'], ['Investigation II', 'INVESTIGATION_BANK']]]
 ];
 const ALL_SUBJECTS = 'Toutes les matières';
@@ -259,7 +259,7 @@ function subjectPool(bankName) {
 }
 
 function getQuestions(subject, count) {
-  var pool = [];
+  var pool = [], history = 'Bataille';
   YEARS.forEach(function(y) {
     y[1].forEach(function(s) {
       if (subject === ALL_SUBJECTS) {
@@ -267,10 +267,11 @@ function getQuestions(subject, count) {
         subjectPool(s[1]).forEach(function(q) { pool.push(Object.assign({}, q, { ch: s[0] })); });
       } else if (subject === s[0]) {
         pool = subjectPool(s[1]);
+        history = s[2] || s[0];
       }
     });
   });
-  var picked = window.QcmDraw.pick(pool, count, 'Bataille', { key: function(q) { return q.q; } });
+  var picked = window.QcmDraw.pick(pool, count, history, { key: window.QcmDraw.questionKey });
   return picked.map(function(q) {
     var opts = q.opts || q.o;
     var order = window.QcmDraw.mix(opts.map(function(o, i) { return i; }));
