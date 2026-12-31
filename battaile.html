@@ -66,7 +66,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 #screen-lobby,#screen-waiting,#screen-game,#screen-result{display:none}
 #screen-lobby{display:block}
 </style>
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -201,6 +201,9 @@ window.addEventListener('load', function() {
     document.getElementById('pseudo-input').value = saved;
     document.getElementById('user-display').textContent = '' + saved;
   }
+  // Lien « Bataille sur cette matière » : battaile.html?matiere=Trauma
+  var wanted = new URLSearchParams(location.search).get('matiere');
+  if (YEARS.some(function(y) { return y[1].some(function(s) { return s[0] === wanted; }); })) selectedSubject = wanted;
   renderSubjectChips();
   document.querySelectorAll('.subject-chip').forEach(function(chip) {
     chip.addEventListener('click', function() {
