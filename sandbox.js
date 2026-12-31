@@ -1522,6 +1522,10 @@ function startExam(options) {
     requestedCount = Number.isFinite(customCount) ? customCount : presetCount;
     requestedCount = Math.max(5, requestedCount || 25);
     pool = questionBank;
+    // Chapitres hors partiel théorique (window.EXAM_SKIP) : gardés en entraînement
+    // seulement.
+    const skip = window.EXAM_SKIP || [];
+    pool = pool.filter((q) => !skip.some((p) => String(q.ch).startsWith(p)));
   }
 
   const timerValue =
@@ -1543,7 +1547,21 @@ function startExam(options) {
   }
 
   const selectedCount = Math.min(requestedCount, pool.length);
-  currentSession = pickSessionWithHistory(pool, selectedCount, config);
+  // Part de cas cliniques imposée par le format du partiel (EXAM_FORMAT.cases = 0.75)
+  const caseShare =
+    activeModule === "partiel" && window.EXAM_FORMAT && window.EXAM_FORMAT.cases;
+  if (caseShare) {
+    const casePool = pool.filter((q) => q.type === "cas");
+    const otherPool = pool.filter((q) => q.type !== "cas");
+    const nCases = Math.min(Math.round(selectedCount * caseShare), casePool.length);
+    const cases = pickSessionWithHistory(casePool, nCases, config);
+    const casesKeys = lastDrawQuestionKeys;
+    const others = pickSessionWithHistory(otherPool, selectedCount - nCases, config);
+    lastDrawQuestionKeys = casesKeys.concat(lastDrawQuestionKeys);
+    currentSession = shuffle(cases.concat(others));
+  } else {
+    currentSession = pickSessionWithHistory(pool, selectedCount, config);
+  }
   if (!currentSession.length) {
     alert(
       "Impossible de générer un questionnaire. Réessaie avec d'autres options.",
