@@ -34,6 +34,14 @@ h2{font-size:1.1rem;margin-bottom:4px}
 .txt{line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
 .note{color:var(--muted);font-size:.9rem;margin-top:4px;line-height:1.4}
 .state{font-size:.82rem;font-weight:600;margin-top:5px;color:var(--ok)}.state.wait{color:var(--warn)}
+#recent-box{margin-top:18px}
+.recent{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.recent label{display:flex;gap:10px;align-items:flex-start;padding:12px;cursor:pointer;line-height:1.4;font-size:.92rem}
+.recent label+label{border-top:1px solid var(--line)}
+.recent label:has(input:checked){background:var(--accent-soft)}
+.recent label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.recent input{flex:none;margin-top:3px;accent-color:var(--accent)}
+.recent small{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
 #mine{margin-top:14px}
 @media(max-width:480px){.kinds{grid-template-columns:1fr}h1{font-size:1.35rem}}
 </style>
@@ -53,7 +61,7 @@ h2{font-size:1.1rem;margin-bottom:4px}
       <label><input type="radio" name="kind" value="Bug">Un bug</label>
       <label><input type="radio" name="kind" value="Idée">Une idée</label>
     </fieldset>
-    <p class="tip" id="tip">Le plus rapide : à la fin d'un quiz, clique sur « Je pense que la correction est fausse » sous la question. Les autres verront alors qu'elle est signalée.</p>
+    <p class="tip" id="tip">Choisis la matière, puis clique sur la question dans la liste. Les autres verront qu'elle est signalée.</p>
     <label class="lab" for="subject">Quelle matière ?</label>
     <select id="subject">
       <option value="General">Tout le site</option>
@@ -61,7 +69,12 @@ h2{font-size:1.1rem;margin-bottom:4px}
       <optgroup label="2e année"><option value="Biomec">Biomécanique</option><option>Marche vidéo</option><option>Éthique</option><option>Douleur</option><option value="Patho">Pathologie II</option><option value="Procédure II">Proced II</option></optgroup>
       <optgroup label="3e année"><option value="Trauma">Trauma théorique</option><option value="Neuro">Neuro théorique</option><option>Patho III</option><option>Procédures III</option><option>Investigation II</option></optgroup>
     </select>
-    <label class="lab" for="text">Ton message</label>
+    <div id="recent-box" hidden>
+      <span class="lab" id="recent-lab">Laquelle ?</span>
+      <p class="note" id="recent-note"></p>
+      <div class="recent" id="recent" role="radiogroup" aria-labelledby="recent-lab" hidden></div>
+    </div>
+    <label class="lab" for="text" id="text-lab">Ton message</label>
     <textarea id="text" maxlength="1900" placeholder="Explique en une ou deux phrases."></textarea>
     <button class="send" id="send" type="submit">Envoyer</button>
     <div id="status" role="status"></div>
@@ -75,6 +88,7 @@ h2{font-size:1.1rem;margin-bottom:4px}
 </main>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=3"></script>
+<script src="draw.js?v=3"></script>
 <script>
 (function(){
   var KEY='qcm_feedback_reports_v1',$=function(id){return document.getElementById(id)};
@@ -97,25 +111,73 @@ h2{font-size:1.1rem;margin-bottom:4px}
     });
   }
 
-  document.querySelectorAll('input[name=kind]').forEach(function(i){i.onchange=function(){$('tip').hidden=kind()!=='Erreur dans une question'}});
+  // Questions posées récemment sur cet appareil, dans la matière choisie : [fichier, banque]
+  var WRONG='Erreur dans une question',MAX=60,recent=[];
+  var BANKS={'Anat':['anat-bank.js','ANAT_BANK'],'Valo I':['ValoI-Bank.js','VALOI_BANK'],'Valo II':['ValoII-Bank.js','VALOII_BANK'],
+    'Biomec':['Biomec-bank.js','BIOMEC_BANK'],'Éthique':['Ethique-bank.js','ETHIQUE_BANK'],'Douleur':['douleur-bank.js','DOULEUR_BANK'],
+    'Patho':['Patho-bank.js','PATHO_BANK'],'Procédure II':['ProcedII-bank.js','ProcedII_BANK'],'Trauma':['Trauma-bank.js','TRAUMA_BANK'],
+    'Neuro':['Neuro-bank.js','NEURO_BANK'],'Patho III':['PathoIII-bank.js','PATHOIII_BANK'],'Procédures III':['ProcedIII-bank.js','PROCEDIII_BANK'],
+    'Investigation II':['Investigation-bank.js','INVESTIGATION_BANK']};
+  function loadBank(b){
+    if(window[b[1]])return Promise.resolve(window[b[1]]);
+    return new Promise(function(ok,ko){var s=document.createElement('script');s.src=b[0];s.onload=function(){ok(window[b[1]]||[])};s.onerror=ko;document.head.appendChild(s)});
+  }
+  function picked(){var i=document.querySelector('input[name=recent]:checked');return i&&!$('recent-box').hidden?recent[+i.value]:null}
+  function syncText(){
+    var on=!!picked();
+    $('text-lab').textContent=on?'Qu\'est-ce qui ne va pas ? (facultatif)':'Ton message';
+  }
+  function showRecent(){
+    var subject=$('subject').value,b=BANKS[subject],keys=b?window.QcmDraw.load(subject):[];
+    recent=[];$('recent').textContent='';$('recent').hidden=true;
+    $('recent-box').hidden=kind()!==WRONG||!b;
+    syncText();
+    if($('recent-box').hidden)return;
+    if(!keys.length){$('recent-note').textContent='Tu n\'as pas encore fait de quiz dans cette matière sur cet appareil. Décris la question dans ton message.';return}
+    $('recent-note').textContent='Chargement…';
+    loadBank(b).then(function(bank){
+      if($('subject').value!==subject||kind()!==WRONG)return;
+      var map={};bank.forEach(function(q){map[window.QcmDraw.questionKey(q)]=q});
+      recent=keys.map(function(k){return map[k]}).filter(Boolean).slice(0,MAX);
+      if(!recent.length){$('recent-note').textContent='Décris la question dans ton message.';return}
+      $('recent-note').textContent='Tes dernières questions dans cette matière. Clique sur celle qui est fausse. Si elle n\'y est pas, décris-la dans ton message.';
+      var box=$('recent');box.textContent='';
+      recent.forEach(function(q,i){
+        var l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span'),s=document.createElement('small');
+        r.type='radio';r.name='recent';r.value=i;
+        // Un deuxième clic sur la question choisie la désélectionne.
+        r.onclick=function(){if(r.dataset.on){r.checked=false;delete r.dataset.on}else{box.querySelectorAll('input').forEach(function(x){delete x.dataset.on});r.dataset.on='1'}syncText()};
+        r.onchange=syncText;
+        t.textContent=q.q;s.textContent='Réponse du site : '+(q.opts||[])[q.a];t.appendChild(s);l.appendChild(r);l.appendChild(t);box.appendChild(l);
+      });
+      box.hidden=false;box.scrollTop=0;
+    }).catch(function(){$('recent-note').textContent='La liste ne charge pas. Décris la question dans ton message.'});
+  }
+  document.querySelectorAll('input[name=kind]').forEach(function(i){i.onchange=function(){$('tip').hidden=kind()!==WRONG;showRecent()}});
+  $('subject').onchange=showRecent;
 
   $('form').onsubmit=function(e){
     e.preventDefault();
-    var text=$('text').value.trim();
-    if(!text){status('ko','Écris d\'abord ton message.');$('text').focus();return}
-    var r={date:new Date().toISOString(),subject:$('subject').value,user:(localStorage.getItem('qcm_signed_user')||'').trim()||'Invité',type:'contact',message:kind()+' : '+text};
+    var text=$('text').value.trim(),q=picked();
+    if(!text&&!q){status('ko','Écris d\'abord ton message.');$('text').focus();return}
+    var r={date:new Date().toISOString(),subject:$('subject').value,user:(localStorage.getItem('qcm_signed_user')||'').trim()||'Invité'};
+    // Question choisie dans la liste : vrai signalement, comme le bouton sous la correction.
+    if(q){r.type='report';r.chapter=q.ch||'';r.question=(q.q+' | Réponse du site : '+(q.opts||[])[q.a]).slice(0,500);r.description=text||'Signalée depuis le formulaire (1 clic)'}
+    else{r.type='contact';r.message=kind()+' : '+text}
     $('send').disabled=true;status('','Envoi…');
     window.QCM_REMOTE.pushFeedback(r).then(function(res){
       $('send').disabled=false;
       if(res.reason==='missing-config'){status('ko','L\'envoi ne marche pas pour le moment. Ton message est resté dans la case.');return}
       try{localStorage.setItem(KEY,JSON.stringify([r].concat(mine()).slice(0,200)))}catch(_){}
       $('text').value='';
+      showRecent();
       if(res.ok)status('ok','C\'est envoyé, merci !');
       else status('wait','Pas encore parti. Ton message est gardé et repartira tout seul à ta prochaine visite.');
       render();
     });
   };
   render();
+  showRecent();
 })();
 </script>
 </body>

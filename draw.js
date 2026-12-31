@@ -32,6 +32,10 @@
     } catch (e) {}
   }
 
+  // Même clé partout, pour que l'historique serve à toutes les pages.
+  const clean = (v) => String(v || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const questionKey = (q) => `${clean(q.ch)}::${clean(q.q)}`;
+
   const chapterOf = (q) => q.ch || "Sans chapitre";
 
   // Mélange final : on garde l'ordre au hasard qui met le moins de voisins du même chapitre.
@@ -112,9 +116,10 @@
       const score = (b) => (b.fresh || b.size / 1000) / (b.n + 1);
       take((under.length ? under : open).reduce((m, b) => (score(b) > score(m) ? b : m)));
     }
-    remember(subject, out.map(key));
-    return spread(out);
+    const order = spread(out);
+    remember(subject, order.map(key));
+    return order;
   }
 
-  window.QcmDraw = { pick, spread, mix };
+  window.QcmDraw = { pick, spread, mix, load, questionKey };
 })();
