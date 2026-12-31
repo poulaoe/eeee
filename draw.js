@@ -116,5 +116,5 @@
     return spread(out);
   }
 
-  window.QcmDraw = { pick, spread };
+  window.QcmDraw = { pick, spread, mix };
 })();

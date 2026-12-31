@@ -48,6 +48,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 .timer-bar.warn{background:var(--warn);color:var(--on-accent)}
 .timer-bar.danger{background:var(--ko);color:var(--on-accent)}
 .subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.year-label{font-size:.78rem;color:var(--muted);margin-bottom:6px}
 .subject-chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:.78rem;color:var(--accent);transition:all .2s}
 .subject-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .copy-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.72rem;margin-left:8px}
@@ -85,18 +86,7 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
       <h2>Ton pseudo</h2>
       <input id="pseudo-input" type="text" placeholder="ex: Paul" maxlength="20">
       <h2>Matière</h2>
-      <div class="subject-chips" id="subject-chips">
-        <div class="subject-chip active" data-val="General">Général</div>
-        <div class="subject-chip" data-val="Douleur">Douleur</div>
-        <div class="subject-chip" data-val="Anat">Anatomie</div>
-        <div class="subject-chip" data-val="Biomec">Biomec</div>
-        <div class="subject-chip" data-val="Proced">Procédure</div>
-        <div class="subject-chip" data-val="ProcedII">Proced II</div>
-        <div class="subject-chip" data-val="Patho">Patho</div>
-        <div class="subject-chip" data-val="Valo I">Valo I</div>
-        <div class="subject-chip" data-val="Valo II">Valo II</div>
-        
-      </div>
+      <div id="subject-chips"></div>
       <h2>Nombre de questions</h2>
       <select id="q-count-select">
         <option value="5">5 questions</option>
@@ -159,16 +149,22 @@ input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 </div>
 
 <script src="anat-bank.js"></script>
+<script src="ValoI-Bank.js"></script>
+<script src="ValoII-Bank.js"></script>
+<script src="Biomec-bank.js?v=2"></script>
+<script src="Ethique-bank.js?v=2"></script>
 <script src="douleur-bank.js"></script>
-<script src="Proced-bank.js"></script>
+<script src="Patho-bank.js"></script>
 <script src="ProcedII-bank.js"></script>
+<script src="Trauma-bank.js?v=3"></script>
+<script src="Neuro-bank.js?v=2"></script>
+<script src="PathoIII-bank.js?v=9"></script>
+<script src="ProcedIII-bank.js?v=1"></script>
+<script src="Investigation-bank.js?v=2"></script>
+<script src="draw.js?v=2"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=3"></script>
 <script src="chat-bubble.js?v=2"></script>
-<script src="ValoII-Bank.js"></script>
-<script src="ValoI-Bank.js"></script>
-<script src="Patho-bank.js"></script>
-<script src="Biomec-bank.js?v=2"></script>
 
 <script>
 const SUPABASE_URL = window.QCM_SUPABASE.url;
@@ -188,7 +184,14 @@ var timerInterval = null;
 var timerLeft = Q_TIME;
 var pollInterval = null;
 var questionStartTime = null;
-var selectedSubject = 'General';
+// Mêmes matières que l'accueil : [nom affiché, banque]
+const YEARS = [
+  ['1re année', [['Anatomie', 'ANAT_BANK'], ['Valo I', 'VALOI_BANK'], ['Valo II', 'VALOII_BANK']]],
+  ['2e année', [['Biomécanique', 'BIOMEC_BANK'], ['Éthique', 'ETHIQUE_BANK'], ['Douleur', 'DOULEUR_BANK'], ['Pathologie II', 'PATHO_BANK'], ['Proced II', 'ProcedII_BANK']]],
+  ['3e année', [['Trauma', 'TRAUMA_BANK'], ['Neuro', 'NEURO_BANK'], ['Patho III', 'PATHOIII_BANK'], ['Procédures III', 'PROCEDIII_BANK'], ['Investigation II', 'INVESTIGATION_BANK']]]
+];
+const ALL_SUBJECTS = 'Toutes les matières';
+var selectedSubject = ALL_SUBJECTS;
 var qCount = 10;
 var gameStarted = false;
 
@@ -198,6 +201,7 @@ window.addEventListener('load', function() {
     document.getElementById('pseudo-input').value = saved;
     document.getElementById('user-display').textContent = '' + saved;
   }
+  renderSubjectChips();
   document.querySelectorAll('.subject-chip').forEach(function(chip) {
     chip.addEventListener('click', function() {
       document.querySelectorAll('.subject-chip').forEach(function(c){c.classList.remove('active');});
@@ -236,41 +240,41 @@ async function updateRoom(id, patch) {
 }
 
 // ===== QUESTIONS =====
+function renderSubjectChips() {
+  var chip = function(name) {
+    return '<div class="subject-chip' + (name === selectedSubject ? ' active' : '') + '" data-val="' + name + '">' + name + '</div>';
+  };
+  document.getElementById('subject-chips').innerHTML =
+    '<div class="subject-chips">' + chip(ALL_SUBJECTS) + '</div>' +
+    YEARS.map(function(y) {
+      return '<div class="year-label">' + y[0] + '</div><div class="subject-chips">' + y[1].map(function(s) { return chip(s[0]); }).join('') + '</div>';
+    }).join('');
+}
+
+function subjectPool(bankName) {
+  return (window[bankName] || []).filter(function(q) {
+    var opts = q && (q.opts || q.o);
+    return q && q.q && Array.isArray(opts) && opts.length > 1 && opts[q.a] !== undefined;
+  });
+}
+
 function getQuestions(subject, count) {
-  var bank = [];
-  if (subject === 'Douleur' && window.DOULEUR_BANK) bank = window.DOULEUR_BANK;
-  else if ((subject === 'Anat' || subject === 'Anatomie') && window.ANAT_BANK) bank = window.ANAT_BANK;
-  else if ((subject === 'Biomec' || subject === 'Biomécanique') && window.BIOMEC_BANK) bank = window.BIOMEC_BANK;
-  else if ((subject === 'Proced' || subject === 'Procédure' || subject === 'Procedure') && window.PROCED_BANK) bank = window.PROCED_BANK;
-  else if (subject === 'ProcedII' && window.ProcedII_BANK) bank = window.ProcedII_BANK;
-  else if (subject === 'Patho' && window.PATHO_BANK) bank = window.PATHO_BANK;
-   else if (subject === 'Valo I' && window.VALOI_BANK) bank = window.VALOI_BANK;
-   else if (subject === 'Valo II' && window.VALOII_BANK) bank = window.VALOII_BANK;
-
-  if (!bank.length) bank = [
-    {q:"La douleur chronique dure plus de :",o:["3 mois","1 mois","6 semaines"],a:0,e:"3 mois est le seuil de chronicité."},
-    {q:"Le SNC comprend :",o:["Cerveau + moelle","Nerfs périphériques","Les deux"],a:0,e:"SNC = cerveau + moelle."},
-    {q:"L'articulation du genou est de type :",o:["Ginglyme","Énarthrose","Arthrodie"],a:0,e:"Ginglyme = charnière."},
-    {q:"Combien de vertèbres lombaires ?",o:["5","4","6"],a:0,e:"5 vertèbres lombaires L1-L5."},
-    {q:"Le diaphragme est innervé par :",o:["Nerf phrénique C3-C5","Nerf vague","Nerf intercostal"],a:0,e:"C3-C5 via nerf phrénique."},
-  ];
-
-  var shuffled = bank.slice();
-  for (var i = shuffled.length-1; i > 0; i--) {
-    var j = Math.floor(Math.random()*(i+1));
-    var t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
-  }
-  // Éviter les questions récentes
-  var lastKeys = JSON.parse(localStorage.getItem('battle_last_questions') || '[]');
-  var fresh = shuffled.filter(function(q){ return lastKeys.indexOf(q.q.slice(0,40)) === -1; });
-  if (fresh.length >= count) shuffled = fresh;
-  var picked = shuffled.slice(0, Math.min(count, shuffled.length));
-  localStorage.setItem('battle_last_questions', JSON.stringify(picked.map(function(q){return q.q.slice(0,40);})));
+  var pool = [];
+  YEARS.forEach(function(y) {
+    y[1].forEach(function(s) {
+      if (subject === ALL_SUBJECTS) {
+        // Toutes les matières : chaque matière compte comme un chapitre du tirage
+        subjectPool(s[1]).forEach(function(q) { pool.push(Object.assign({}, q, { ch: s[0] })); });
+      } else if (subject === s[0]) {
+        pool = subjectPool(s[1]);
+      }
+    });
+  });
+  var picked = window.QcmDraw.pick(pool, count, 'Bataille', { key: function(q) { return q.q; } });
   return picked.map(function(q) {
-    var opts = q.opts || q.o || [];
-    var correct = opts[q.a];
-    var sh = opts.slice().sort(function(){return Math.random()-.5;});
-    return {q: q.q, opts: sh, a: sh.indexOf(correct), e: q.e || ''};
+    var opts = q.opts || q.o;
+    var order = window.QcmDraw.mix(opts.map(function(o, i) { return i; }));
+    return {q: q.q, opts: order.map(function(i) { return opts[i]; }), a: order.indexOf(q.a), e: q.e || ''};
   });
 }
 
@@ -340,7 +344,7 @@ async function joinRoom() {
 
     roomId = room.id;
     battleQuestions = JSON.parse(room.questions || '[]');
-    selectedSubject = room.subject || 'General';
+    selectedSubject = room.subject || ALL_SUBJECTS;
 
     var players = JSON.parse(room.scores || '{}');
     if (Object.keys(players).length >= MAX_PLAYERS) { alert('Partie pleine (8 joueurs max) !'); return; }
