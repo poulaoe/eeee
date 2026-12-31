@@ -233,6 +233,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
   </div>
 </div>
 <script src="ProcedII-bank.js"></script>
+<script src="draw.js?v=1"></script>
 <script src="remote-config.js"></script>
 <script src="remote-sync.js?v=3"></script>
 <script>
@@ -345,8 +346,6 @@ var examDurationMinutes = 45;
 var timerEnabled = true;
 var gradingMode = 'bac';
 var gradingConfig = { good: 0.25, bad: 0.083, label: 'Bac (+0,25 / -0,083)' };
-var lastPartielSignature = '';
-var lastDrawQuestionKeys = [];
 const LEADERBOARD_STORAGE_KEY = 'qcm_leaderboard_v1';
 const ACCOUNTS_STORAGE_KEY = 'qcm_local_accounts_v1';
 let currentUser = null;
@@ -696,91 +695,9 @@ function refreshExamSizeChoices(){
   syncExamSizeSelect('partiel-size', partielMax, [15, 20, 25, 30], 25);
 }
 
-function getBalancedDraw(pool, totalCount){
-  const source = Array.isArray(pool) ? pool : [];
-  const wanted = Math.min(totalCount, source.length);
-  if (wanted <= 0) return [];
-  if (wanted >= source.length) return shuffle(source).slice(0, wanted);
-
-  const byChapter = new Map();
-  source.forEach(q => {
-    if(!byChapter.has(q.ch)) byChapter.set(q.ch, []);
-    byChapter.get(q.ch).push(q);
-  });
-  const chapters = shuffle(Array.from(byChapter.keys())).map((ch) => ({
-    chapter: ch,
-    questions: shuffle(byChapter.get(ch))
-  }));
-
-  const chosen = [];
-  while (chosen.length < wanted) {
-    let added = false;
-    for (const bucket of chapters) {
-      if (chosen.length >= wanted) break;
-      if (bucket.questions.length > 0) {
-        chosen.push(bucket.questions.pop());
-        added = true;
-      }
-    }
-    if (!added) break;
-  }
-
-  return shuffle(chosen).slice(0, wanted);
-}
-
-function examSignature(draw){
-  return draw.map(questionKey).sort().join('||');
-}
-
-function overlapWithLastDraw(draw){
-  if(!lastPartielSignature) return 0;
-  const previous = new Set(lastPartielSignature.split('||').filter(Boolean));
-  let overlap = 0;
-  draw.forEach(q => {
-    if(previous.has(questionKey(q))) overlap += 1;
-  });
-  return overlap;
-}
-
-function getVariedBalancedDraw(pool, examSize, options){
-  const source = Array.isArray(pool) ? pool : [];
-  const uniqueCount = Math.min(examSize, source.length);
-  const config = options || {};
-  let candidatePool = source;
-
-  if(config.forceDifferent && lastDrawQuestionKeys.length && source.length > uniqueCount){
-    const previousSet = new Set(lastDrawQuestionKeys);
-    const fresh = source.filter(q => !previousSet.has(questionKey(q)));
-    if(fresh.length >= uniqueCount) candidatePool = fresh;
-  }
-
-  const tries = 12;
-  let bestDraw = [];
-  let bestSignature = '';
-  let bestOverlap = Number.POSITIVE_INFINITY;
-
-  for(let i = 0; i < tries; i++){
-    const draw = getBalancedDraw(candidatePool, uniqueCount);
-    const sig = examSignature(draw);
-    const overlap = overlapWithLastDraw(draw);
-
-    if(overlap < bestOverlap){
-      bestDraw = draw;
-      bestSignature = sig;
-      bestOverlap = overlap;
-    }
-
-    if(sig !== lastPartielSignature || candidatePool.length <= examSize){
-      lastPartielSignature = sig;
-      lastDrawQuestionKeys = draw.map(questionKey);
-      return draw;
-    }
-  }
-
-  lastPartielSignature = bestSignature || examSignature(bestDraw);
-  const fallback = bestDraw.length ? bestDraw : getBalancedDraw(candidatePool, uniqueCount);
-  lastDrawQuestionKeys = fallback.map(questionKey);
-  return fallback;
+// Tirage commun à toutes les matières : voir draw.js
+function getVariedBalancedDraw(pool, examSize){
+  return window.QcmDraw.pick(Array.isArray(pool) ? pool : [], examSize, 'Procédure II', { key: questionKey });
 }
 
 function ensureShuffleLaunchButton(){
@@ -803,7 +720,6 @@ function ensureShuffleLaunchButton(){
   shuffleBtn.textContent = 'Nouveau tirage';
   shuffleBtn.style.background = 'var(--accent)';
   shuffleBtn.onclick = () => {
-    lastPartielSignature = '';
     startExam({ forceDifferent: true });
   };
   wrap.appendChild(shuffleBtn);
@@ -849,7 +765,7 @@ function startExam(options){
     timerEnabled = true;
     examDurationMinutes = globalTimer ? parseInt(globalTimer.value, 10) : (partielTimer ? parseInt(partielTimer.value, 10) : 45);
     if(!Number.isFinite(examDurationMinutes) || examDurationMinutes < 1) examDurationMinutes = 45;
-    currentSession = getVariedBalancedDraw(questionBank, examSize, config);
+    currentSession = getVariedBalancedDraw(questionBank, examSize);
   }
 
   if(activeModule !== 'partiel' && pool.length === 0){
@@ -860,7 +776,7 @@ function startExam(options){
     alert(`Seulement ${pool.length} question(s) unique(s) disponible(s) pour cette sélection. Le quiz utilisera toutes les questions disponibles.`);
   }
   if(activeModule !== 'partiel'){
-    currentSession = getVariedBalancedDraw(pool, examSize, config);
+    currentSession = getVariedBalancedDraw(pool, examSize);
   }
 
   const shuffledQC = shuffle([...Array(QC_BANK.length).keys()]);

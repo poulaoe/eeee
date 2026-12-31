@@ -17,11 +17,8 @@ let remainingSeconds = 0;
 let correctPoints = 0.25;
 let wrongPoints = 0.083;
 let currentUser = null;
-let lastSessionSignature = "";
-let lastDrawQuestionKeys = [];
 let activeModule = "sandbox";
 let selectedChapterQuick = [];
-const RECENT_QUESTIONS_STORAGE_PREFIX = "qcm_recent_questions_v1::";
 const IS_ANAT_SUBJECT = () =>
   String(SUBJECT_NAME || "").toLowerCase() === "anat";
 
@@ -787,8 +784,6 @@ function currentQcSettings() {
 function drawWrittenQuestions() {
   const src = qcSourceList();
   const { courtes, grandes } = currentQcSettings();
-  const pick = (list, n) => shuffle(list.slice()).slice(0, Math.max(0, n));
-  if (!qcHasKinds()) return pick(src, courtes);
   const grandesList = src.filter((x) => x.kind === "grande");
   const courtesList = src.filter((x) => x.kind !== "grande");
   // questions courtes réparties sur des chapitres différents
@@ -1214,13 +1209,6 @@ function refreshExamSizeFromFilters() {
   if (questionCount && examSize) questionCount.textContent = examSize.value;
 }
 
-function examSignature(questions) {
-  return questions
-    .map((q) => `${q.ch}::${q.q}`)
-    .sort()
-    .join("||");
-}
-
 function questionKey(item) {
   const q = item || {};
   const chapter = normalizeQuestionText(q.ch).toLowerCase();
@@ -1228,167 +1216,16 @@ function questionKey(item) {
   return chapter || question ? `${chapter}::${question}` : "";
 }
 
-function loadRecentQuestionKeys(subjectName) {
-  const key =
-    RECENT_QUESTIONS_STORAGE_PREFIX +
-    String(subjectName || SUBJECT_NAME || "General");
-  try {
-    const raw = safeGetItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveRecentQuestionKeys(subjectName, keys) {
-  const key =
-    RECENT_QUESTIONS_STORAGE_PREFIX +
-    String(subjectName || SUBJECT_NAME || "General");
-  const unique = [],
-    seen = new Set();
-  (Array.isArray(keys) ? keys : []).forEach((k) => {
-    const value = String(k || "").trim();
-    if (!value || seen.has(value)) return;
-    seen.add(value);
-    unique.push(value);
+// Tirage commun à toutes les matières : voir draw.js
+function pickSessionWithHistory(pool, totalCount, already) {
+  return window.QcmDraw.pick(pool, totalCount, String(SUBJECT_NAME || "General"), {
+    key: questionKey,
+    weights: window.CHAPTER_WEIGHTS,
+    already,
   });
-  safeSetItem(key, JSON.stringify(unique.slice(0, 500)));
-}
-
-function pickSessionWithHistory(pool, totalCount, options) {
-  // Chaque tirage couvre tous les chapitres (tour à tour), en privilégiant
-  // dans chaque chapitre les questions pas vues récemment.
-  const wanted = Math.min(totalCount, pool.length);
-  if (wanted <= 0) return [];
-  const config = options || {};
-  const recent = loadRecentQuestionKeys(SUBJECT_NAME);
-  const recentWindow = Math.max(wanted * 3, 60);
-  const recentSet = new Set(recent.slice(0, recentWindow));
-  const previousSet = new Set(config.forceDifferent ? lastDrawQuestionKeys : []);
-  const staleness = (q) => {
-    const k = questionKey(q);
-    return (previousSet.has(k) ? 2 : 0) + (recentSet.has(k) ? 1 : 0);
-  };
-  const byChapter = new Map();
-  pool.forEach((q) => {
-    const ch = q.ch || "Sans chapitre";
-    if (!byChapter.has(ch)) byChapter.set(ch, []);
-    byChapter.get(ch).push(q);
-  });
-  const buckets = shuffle(Array.from(byChapter.values())).map((list) =>
-    shuffle(list).sort((a, b) => staleness(a) - staleness(b)),
-  );
-  const draw = [];
-  // Poids par chapitre (window.CHAPTER_WEIGHTS = {"T10": 2, ...}) : les chapitres
-  // importants reçoivent plus de questions, proportionnellement au poids.
-  const W = window.CHAPTER_WEIGHTS;
-  if (W && buckets.length > 1) {
-    const wOf = (b) => {
-      const ch = (b[0] && b[0].ch) || "";
-      const k = Object.keys(W).find((p) => ch.startsWith(p));
-      return k ? W[k] : 1;
-    };
-    const items = buckets.map((b) => ({ b, w: wOf(b) }));
-    const sumW = items.reduce((a, x) => a + x.w, 0) || 1;
-    items.forEach((x) => {
-      const exact = (wanted * x.w) / sumW;
-      x.q = Math.min(Math.floor(exact), x.b.length);
-      x.r = exact - Math.floor(exact);
-    });
-    let left = wanted - items.reduce((a, x) => a + x.q, 0);
-    shuffle(items)
-      .sort((a, b) => b.r - a.r)
-      .forEach((x) => {
-        if (left > 0 && x.q < x.b.length) { x.q++; left--; }
-      });
-    items.forEach((x) => { draw.push(...x.b.splice(0, x.q)); });
-  }
-  while (draw.length < wanted) {
-    let progressed = false;
-    for (const bucket of buckets) {
-      if (draw.length >= wanted) break;
-      if (bucket.length) {
-        draw.push(bucket.shift());
-        progressed = true;
-      }
-    }
-    if (!progressed) break;
-  }
-  const finalDraw = shuffle(draw);
-  saveRecentQuestionKeys(SUBJECT_NAME, finalDraw.map(questionKey).concat(recent));
-  lastDrawQuestionKeys = finalDraw.map(questionKey);
-  lastSessionSignature = examSignature(finalDraw);
-  return finalDraw;
-}
-
-function getBalancedDraw(pool, totalCount) {
-  const wanted = Math.min(totalCount, pool.length);
-  if (wanted <= 0) return [];
-  if (wanted >= pool.length) return shuffle(pool).slice(0, wanted);
-
-  const byChapter = new Map();
-
-  pool.forEach((q) => {
-    const chapter = q.ch || "Sans chapitre";
-    if (!byChapter.has(chapter)) byChapter.set(chapter, []);
-    byChapter.get(chapter).push(q);
-  });
-
-  const chapters = Array.from(byChapter.entries()).map(
-    ([chapter, questions]) => ({
-      chapter,
-      questions: shuffle(questions),
-      total: questions.length,
-      quota: Math.floor((questions.length / pool.length) * wanted),
-      remainder: ((questions.length / pool.length) * wanted) % 1,
-    }),
-  );
-
-  let picked = [];
-
-  chapters.forEach((bucket) => {
-    const take = Math.min(bucket.quota, bucket.questions.length);
-    picked = picked.concat(bucket.questions.splice(0, take));
-  });
-
-  chapters
-    .sort((a, b) => b.remainder - a.remainder)
-    .forEach((bucket) => {
-      if (picked.length < wanted && bucket.questions.length > 0) {
-        picked.push(bucket.questions.shift());
-      }
-    });
-
-  while (picked.length < wanted) {
-    const available = chapters.filter((bucket) => bucket.questions.length > 0);
-    if (!available.length) break;
-    const bucket = available[Math.floor(Math.random() * available.length)];
-    picked.push(bucket.questions.shift());
-  }
-
-  return shuffle(picked).slice(0, wanted);
-}
-
-function getVariedBalancedDraw(pool, totalCount) {
-  const wanted = Math.min(totalCount, pool.length);
-  if (wanted <= 0) return [];
-  for (let i = 0; i < 8; i++) {
-    const draw = getBalancedDraw(pool, wanted);
-    const sig = examSignature(draw);
-    if (sig !== lastSessionSignature || pool.length <= wanted) {
-      lastSessionSignature = sig;
-      return draw;
-    }
-  }
-  const fallback = getBalancedDraw(pool, wanted);
-  lastSessionSignature = examSignature(fallback);
-  return fallback;
 }
 
 function startFreshShuffleExam() {
-  lastSessionSignature = "";
   startExam({ forceDifferent: true });
 }
 
@@ -1554,13 +1391,11 @@ function startExam(options) {
     const casePool = pool.filter((q) => q.type === "cas");
     const otherPool = pool.filter((q) => q.type !== "cas");
     const nCases = Math.min(Math.round(selectedCount * caseShare), casePool.length);
-    const cases = pickSessionWithHistory(casePool, nCases, config);
-    const casesKeys = lastDrawQuestionKeys;
-    const others = pickSessionWithHistory(otherPool, selectedCount - nCases, config);
-    lastDrawQuestionKeys = casesKeys.concat(lastDrawQuestionKeys);
-    currentSession = shuffle(cases.concat(others));
+    const cases = pickSessionWithHistory(casePool, nCases);
+    const others = pickSessionWithHistory(otherPool, selectedCount - nCases, cases);
+    currentSession = window.QcmDraw.spread(cases.concat(others));
   } else {
-    currentSession = pickSessionWithHistory(pool, selectedCount, config);
+    currentSession = pickSessionWithHistory(pool, selectedCount);
   }
   if (!currentSession.length) {
     alert(
