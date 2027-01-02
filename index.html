@@ -111,7 +111,7 @@ body {
       box.innerHTML='<h3>'+u.replace(/</g,'&lt;')+'</h3><div class="sub">Connecté sur cet appareil.</div>'+
         (h.length?'<div class="sub">Derniers résultats :<br>'+h.map(function(r){return '• '+String(r.subject||'')+' : '+r.score+'/'+r.max+' ('+r.pct+' %)'}).join('<br>')+'</div>':'')+
         '<div class="row"><button id="a-x">Fermer</button><button class="pri" id="a-out">Se déconnecter</button></div>';
-      document.getElementById('a-out').onclick=function(){localStorage.removeItem(S);m.style.display='none';paint()};
+      document.getElementById('a-out').onclick=function(){localStorage.removeItem(S);location.reload()};
     }else{
       box.innerHTML='<h3>Mon compte</h3><div class="sub">Pour garder tes scores et apparaître dans le classement.</div>'+
         '<label>Nom d\'utilisateur</label><input id="a-u" maxlength="30" placeholder="ex : paul" autocomplete="username">'+
@@ -167,5 +167,8 @@ function openAdminWithCode(e) {
   return false;
 }
 </script>
+<script src="remote-config.js"></script>
+<script src="remote-sync.js?v=4"></script>
+<script src="compte.js?v=1"></script>
 </body>
 </html>
