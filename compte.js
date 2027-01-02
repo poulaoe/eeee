@@ -1,7 +1,7 @@
 // Compte obligatoire : sans compte connecté sur cet appareil, un écran demande d'en créer un.
 // Les comptes sont gardés dans le navigateur (nom + code PIN), comme avant.
 (function () {
-  var ACCOUNTS = "qcm_local_accounts_v1", SIGNED = "qcm_signed_user";
+  var ACCOUNTS = "qcm_local_accounts_v1", SIGNED = "qcm_signed_user", CLAIM = "qcm_claim_guest";
 
   // Navigateur qui refuse d'enregistrer : on ne peut pas garder de compte, donc on ne bloque pas.
   function canStore() {
@@ -50,7 +50,7 @@
     function paint() {
       $("acc-title").textContent = create ? "Crée ton compte" : "Connecte-toi";
       $("acc-sub").textContent = create
-        ? "Il faut un compte pour utiliser le site. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement. Ton compte marche sur cet appareil."
+        ? "Il faut un compte pour utiliser le site. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement, y compris ceux déjà faits en invité ici. Ton compte marche sur cet appareil."
         : "Entre ton pseudo et ton code PIN.";
       go.textContent = create ? "Créer mon compte" : "Me connecter";
       alt.textContent = create ? "J'ai déjà un compte sur cet appareil" : "Créer un nouveau compte";
@@ -60,6 +60,7 @@
     }
     function enter(name) {
       localStorage.setItem(SIGNED, name);
+      localStorage.setItem(CLAIM, name); // ses scores d'invité passent à son nom après le rechargement
       location.reload(); // les pages lisent le pseudo à l'ouverture
     }
     alt.onclick = function () { create = !create; paint(); $("acc-user").focus(); };
@@ -102,7 +103,17 @@
     $("acc-user").focus();
   }
 
-  function check() { if (canStore() && !me()) show(); }
+  function claim(name) {
+    var remote = window.QCM_REMOTE;
+    if (localStorage.getItem(CLAIM) !== name || !remote || !remote.claimGuestScores) return;
+    remote.claimGuestScores(name).then(function (done) { if (done) localStorage.removeItem(CLAIM); });
+  }
+  function check() {
+    if (!canStore()) return;
+    var name = me();
+    if (name) claim(name);
+    else show();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);
   else check();
 })();

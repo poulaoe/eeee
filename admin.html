@@ -488,7 +488,7 @@
   </div>
   
   <script src="remote-config.js"></script>
-  <script src="remote-sync.js?v=4"></script>
+  <script src="remote-sync.js?v=5"></script>
   
   <script>
     let allFeedback = [];
@@ -543,7 +543,7 @@
         openFlags = window.QCM_REMOTE.openFlags(rows);
         const deleted = window.QCM_REMOTE.deletedKeys(rows);
         allFeedback = rows
-          .filter(r => !window.QCM_REMOTE.isResolvedRow(r) && !window.QCM_REMOTE.isDeletedRow(r))
+          .filter(r => !window.QCM_REMOTE.isResolvedRow(r) && !window.QCM_REMOTE.isDeletedRow(r) && !window.QCM_REMOTE.isAccountRow(r))
           .map(normalizeFeedbackEntry)
           .filter(f => !deleted[window.QCM_REMOTE.feedbackKey(f)] && !justDeleted[window.QCM_REMOTE.feedbackKey(f)]);
         shareLocalResolved();

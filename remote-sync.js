@@ -149,6 +149,60 @@
     return code ? "Invité #" + code : "Invité";
   }
 
+  // Un invité qui crée son compte récupère ses scores : une ligne de plus dans la table feedback,
+  // « [compte] 1234 léa », et le classement affiche ce nom pour « Invité #1234 ».
+  var ACCOUNT_MARK = "[compte]";
+  function isAccountRow(row) {
+    return !!row && row.type === "contact" && String(row.message || "").indexOf(ACCOUNT_MARK + " ") === 0;
+  }
+  function claimGuestScores(name) {
+    var code = "";
+    try { code = localStorage.getItem("qcm_guest_code") || ""; } catch (e) {}
+    if (!hasRemote()) return Promise.resolve(false);
+    var guest = "Invité #" + code;
+    // Sur cet appareil : ses résultats passent à son nom, puis le numéro d'invité est oublié.
+    [MINE_KEY, PENDING_KEY, "qcm_leaderboard_v1"].forEach(function (key) {
+      var list = readList(key);
+      if (!list.length) return;
+      list.forEach(function (x) {
+        var entry = x && x.p ? x.p : x;
+        if (entry && (entry.user === guest || isGuestName(entry.user))) entry.user = name;
+      });
+      writeList(key, list);
+    });
+    if (!/^\d{4}$/.test(code)) return Promise.resolve(true);
+    try { localStorage.removeItem("qcm_guest_code"); } catch (e) {}
+    // Si l'envoi échoue, pushFeedback garde la ligne et la renvoie plus tard.
+    return pushFeedback({
+      date: new Date().toISOString(), subject: "General", user: name, type: "contact",
+      message: ACCOUNT_MARK + " " + code + " " + name,
+    }).then(function () { return true; });
+  }
+  // rows : lignes « [compte] ». Renvoie une fonction qui donne le nom à afficher pour un résultat.
+  function accountNamer(rows) {
+    var owners = {};
+    rows.filter(isAccountRow).forEach(function (row) {
+      var m = String(row.message).match(/^\[compte\] (\d{4}) (.+)$/), at = new Date(row.date).getTime();
+      if (!m || !at) return;
+      (owners["Invité #" + m[1]] = owners["Invité #" + m[1]] || []).push({ at: at, name: m[2] });
+    });
+    return function (entry) {
+      // Le premier compte créé après ce score ; un score plus récent vient d'un autre invité.
+      var at = new Date(entry.date).getTime(), best = null;
+      (owners[entry.user] || []).forEach(function (o) {
+        if (o.at >= at && (!best || o.at < best.at)) best = o;
+      });
+      return best ? best.name : entry.user;
+    };
+  }
+  function fetchAccountRows() {
+    return request("/rest/v1/feedback?select=date,type,message&type=eq.contact&message=like." +
+      encodeURIComponent(ACCOUNT_MARK + " *") + "&order=date.desc&limit=1000", { method: "GET" })
+      .then(function (response) { return response && response.ok ? response.json() : []; })
+      .then(function (rows) { return Array.isArray(rows) ? rows : []; })
+      .catch(function () { return []; });
+  }
+
   function pushResult(entry) {
     if (!hasRemote())
       return Promise.resolve({ ok: false, reason: "missing-config" });
@@ -269,16 +323,21 @@
       "&limit=" +
       limit;
 
-    return request(query, { method: "GET" })
+    var results = request(query, { method: "GET" })
       .then(function (response) {
         if (!response || !response.ok) return [];
         return response.json().catch(function () {
           return [];
         });
-      })
-      .then(function (rows) {
-        if (!Array.isArray(rows)) return [];
-        return rows.map(normalizeEntry);
+      });
+    return Promise.all([results, fetchAccountRows()])
+      .then(function (both) {
+        if (!Array.isArray(both[0])) return [];
+        var nameOf = accountNamer(both[1]);
+        return both[0].map(normalizeEntry).map(function (entry) {
+          entry.user = nameOf(entry);
+          return entry;
+        });
       })
       .catch(function () {
         return [];
@@ -552,6 +611,8 @@
     resolveFeedback: resolveFeedback,
     feedbackKey: feedbackKey,
     isDeletedRow: isDeletedRow,
+    isAccountRow: isAccountRow,
+    claimGuestScores: claimGuestScores,
     deletedKeys: deletedKeys,
     deleteFeedback: deleteFeedback,
     pushChatMessage: pushChatMessage,
