@@ -1,4 +1,5 @@
-// Compte obligatoire : sans compte connecté sur cet appareil, un écran demande d'en créer un.
+// Tout le monde peut visiter le site. Le compte est demandé au moment de lancer des questions,
+// une bataille ou un message (voir GUARDED).
 // Les comptes sont gardés dans le navigateur (nom + code PIN), comme avant.
 (function () {
   var ACCOUNTS = "qcm_local_accounts_v1", SIGNED = "qcm_signed_user", CLAIM = "qcm_claim_guest";
@@ -18,6 +19,11 @@
     } catch (e) { return ""; }
   }
 
+  // Boutons qui demandent un compte
+  var GUARDED = '.btn-start, #startTrain, #startExam, #acct-btn, #create-account-btn, #login-account-btn, #chat-send-btn, #chat-mini-send,' +
+    '[onclick^="startQuiz"], [onclick^="createRoom"], [onclick^="joinRoom"], [onclick^="playVsAI"], [onclick^="sendQuizChatMessage"]';
+  var GUARDED_INPUTS = "#chat-input, #chat-mini-input, #quiz-chat-input";
+
   var css =
     "#acc-gate{position:fixed;inset:0;z-index:99999;overflow:auto;display:flex;padding:20px;background:var(--bg);color:var(--text)}" +
     "#acc-gate form{margin:auto;width:100%;max-width:400px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left}" +
@@ -31,9 +37,14 @@
     "#acc-gate .msg{min-height:20px;margin-top:12px;color:var(--ko);font-weight:600}";
 
   function show() {
-    var style = document.createElement("style");
-    style.textContent = css;
-    document.head.appendChild(style);
+    if (document.getElementById("acc-gate")) return;
+    if (!document.getElementById("acc-css")) {
+      var style = document.createElement("style");
+      style.id = "acc-css";
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
+    var before = document.activeElement;
     var gate = document.createElement("div");
     gate.id = "acc-gate";
     gate.innerHTML =
@@ -41,18 +52,27 @@
       '<p class="keep"><b>Tes scores sont conservés.</b> Ceux que tu as déjà faits sur cet appareil passent à ton nom.</p>' +
       '<label for="acc-user">Ton prénom ou ton pseudo</label><input id="acc-user" maxlength="20" autocomplete="username" autocapitalize="none">' +
       '<label for="acc-pin">Ton code PIN (4 à 8 chiffres)</label><input id="acc-pin" type="password" inputmode="numeric" maxlength="8">' +
-      '<div class="msg" id="acc-msg" role="alert"></div><button class="go" type="submit"></button><button class="alt" type="button"></button></form>';
+      '<div class="msg" id="acc-msg" role="alert"></div><button class="go" type="submit"></button><button class="alt" type="button"></button><button class="alt" id="acc-close" type="button">Continuer à visiter</button></form>';
     document.body.appendChild(gate);
-    Array.prototype.forEach.call(document.body.children, function (el) { if (el !== gate) el.inert = true; });
+    var hidden = Array.prototype.filter.call(document.body.children, function (el) { return el !== gate && !el.inert; });
+    hidden.forEach(function (el) { el.inert = true; });
     document.documentElement.style.overflow = "hidden";
+    function close() {
+      gate.remove();
+      hidden.forEach(function (el) { el.inert = false; });
+      document.documentElement.style.overflow = "";
+      if (before && before.focus) before.focus();
+    }
+    gate.onkeydown = function (e) { if (e.key === "Escape") close(); };
 
     var $ = function (id) { return document.getElementById(id); };
+    $("acc-close").onclick = close;
     var go = gate.querySelector(".go"), alt = gate.querySelector(".alt");
     var create = !Object.keys(accounts()).length, confirmed = "";
     function paint() {
       $("acc-title").textContent = create ? "Crée ton compte" : "Connecte-toi";
       $("acc-sub").textContent = create
-        ? "Il faut un compte pour utiliser le site. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement."
+        ? "Il faut un compte pour t'entraîner. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement."
         : "Entre ton pseudo et ton code PIN.";
       go.textContent = create ? "Créer mon compte" : "Me connecter";
       alt.textContent = create ? "J'ai déjà un compte sur cet appareil" : "Créer un nouveau compte";
@@ -114,8 +134,19 @@
     if (!canStore()) return;
     var name = me();
     if (name) claim(name);
-    else show();
   }
+  // Écoute avant les boutons de la page : sans compte, l'action est remplacée par l'écran de compte.
+  function guard(e, selector) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest(selector) || me() || !canStore()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    show();
+  }
+  window.addEventListener("click", function (e) { guard(e, GUARDED); }, true);
+  ["keydown", "keypress"].forEach(function (type) {
+    window.addEventListener(type, function (e) { if (e.key === "Enter" && !e.shiftKey) guard(e, GUARDED_INPUTS); }, true);
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);
   else check();
 })();
