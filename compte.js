@@ -23,6 +23,7 @@
     "#acc-gate form{margin:auto;width:100%;max-width:400px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left}" +
     "#acc-gate h2{font-size:1.35rem;margin:0 0 6px;color:var(--text)}" +
     "#acc-gate p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}" +
+    "#acc-gate .keep{margin-top:14px;padding:12px;border-radius:8px;background:var(--ok-soft);color:var(--text)}" +
     "#acc-gate label{display:block;margin:16px 0 6px;font-weight:700;font-size:.92rem;color:var(--text)}" +
     "#acc-gate input{width:100%;box-sizing:border-box;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}" +
     "#acc-gate .go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer}" +
@@ -37,6 +38,7 @@
     gate.id = "acc-gate";
     gate.innerHTML =
       '<form role="dialog" aria-modal="true" aria-labelledby="acc-title"><h2 id="acc-title"></h2><p id="acc-sub"></p>' +
+      '<p class="keep"><b>Tes scores sont conservés.</b> Ceux que tu as déjà faits sur cet appareil passent à ton nom.</p>' +
       '<label for="acc-user">Ton prénom ou ton pseudo</label><input id="acc-user" maxlength="20" autocomplete="username" autocapitalize="none">' +
       '<label for="acc-pin">Ton code PIN (4 à 8 chiffres)</label><input id="acc-pin" type="password" inputmode="numeric" maxlength="8">' +
       '<div class="msg" id="acc-msg" role="alert"></div><button class="go" type="submit"></button><button class="alt" type="button"></button></form>';
@@ -50,7 +52,7 @@
     function paint() {
       $("acc-title").textContent = create ? "Crée ton compte" : "Connecte-toi";
       $("acc-sub").textContent = create
-        ? "Il faut un compte pour utiliser le site. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement, y compris ceux déjà faits en invité ici. Ton compte marche sur cet appareil."
+        ? "Il faut un compte pour utiliser le site. C'est gratuit et sans email. Ton nom et tes scores seront visibles dans le classement."
         : "Entre ton pseudo et ton code PIN.";
       go.textContent = create ? "Créer mon compte" : "Me connecter";
       alt.textContent = create ? "J'ai déjà un compte sur cet appareil" : "Créer un nouveau compte";
