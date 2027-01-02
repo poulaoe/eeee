@@ -348,6 +348,15 @@
       border-left: 3px solid var(--warn);
     }
     
+    .people { background: var(--surface); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .people h2 { font-size: 1.1rem; color: var(--text); margin-bottom: 4px; }
+    .people .hint { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+    .person { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .person b { color: var(--text); overflow-wrap: anywhere; }
+    .person small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
+    .person .nb { text-align: right; white-space: nowrap; color: var(--text); font-weight: 700; }
+    .people .btn-done { margin-top: 10px; }
+
     .empty-state {
       background: var(--surface);
       padding: 40px;
@@ -404,6 +413,21 @@
     
     <div id="error-zone"></div>
     
+    <section class="people">
+      <h2>Qui utilise le site</h2>
+      <p class="hint" id="people-hint">Chargement...</p>
+      <div class="control-group" style="max-width:260px;margin-bottom:10px">
+        <label for="people-period">Période</label>
+        <select id="people-period">
+          <option value="7">7 derniers jours</option>
+          <option value="30" selected>30 derniers jours</option>
+          <option value="0">Depuis le début</option>
+        </select>
+      </div>
+      <div id="people-list"></div>
+      <button type="button" class="btn-done" id="people-more" hidden>Voir tout le monde</button>
+    </section>
+
     <div class="controls">
       <div class="control-group">
         <label for="filter-type">Type</label>
@@ -785,6 +809,47 @@
       window.location.href = 'index.html';
     }
     
+    // Qui utilise le site : compté à partir des résultats terminés envoyés au classement.
+    const PEOPLE_MAX = 1000;
+    let peopleRows = [], peopleAll = false;
+    async function loadPeople() {
+      try {
+        peopleRows = await window.QCM_REMOTE.fetchResults({ limit: PEOPLE_MAX }) || [];
+      } catch (e) { /* on garde la liste précédente */ }
+      renderPeople();
+    }
+    function renderPeople() {
+      const days = Number(document.getElementById('people-period').value);
+      const from = days ? Date.now() - days * 864e5 : 0;
+      const people = new Map();
+      peopleRows.forEach(r => {
+        const at = new Date(r.date).getTime();
+        if (!(at >= from)) return;
+        const name = String(r.user || 'Invité').trim(), key = name.toLowerCase();
+        const p = people.get(key) || { name, count: 0, last: 0, subjects: {} };
+        p.count++;
+        p.last = Math.max(p.last, at);
+        p.subjects[r.subject] = (p.subjects[r.subject] || 0) + 1;
+        people.set(key, p);
+      });
+      const list = [...people.values()].sort((a, b) => b.count - a.count || b.last - a.last);
+      const guests = list.filter(p => /^invité/i.test(p.name)).length;
+      document.getElementById('people-hint').textContent = !list.length
+        ? 'Aucun résultat sur cette période.'
+        : `${list.length} ${list.length > 1 ? 'personnes' : 'personne'}, dont ${guests} sans compte. Seuls les quiz terminés comptent.` +
+          (peopleRows.length >= PEOPLE_MAX ? ` Calculé sur les ${PEOPLE_MAX} derniers résultats.` : '');
+      document.getElementById('people-list').innerHTML = list.slice(0, peopleAll ? list.length : 10).map(p => {
+        const subjects = Object.keys(p.subjects).sort((a, b) => p.subjects[b] - p.subjects[a]);
+        const more = subjects.length > 3 ? ` et ${subjects.length - 3} de plus` : '';
+        return `<div class="person"><div><b>${escapeHtml(p.name)}</b><small>${escapeHtml(subjects.slice(0, 3).join(', ') + more)}</small></div>` +
+          `<div class="nb">${p.count} quiz<small>Dernier : ${new Date(p.last).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</small></div></div>`;
+      }).join('');
+      document.getElementById('people-more').hidden = peopleAll || list.length <= 10;
+    }
+    document.getElementById('people-period').addEventListener('change', renderPeople);
+    document.getElementById('people-more').addEventListener('click', () => { peopleAll = true; renderPeople(); });
+    loadPeople();
+
     // Filtres en temps réel
     document.getElementById('filter-type').addEventListener('change', renderFeedback);
     document.getElementById('filter-subject').addEventListener('change', renderFeedback);
